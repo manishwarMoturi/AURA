@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AURA dashboard mockup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#080F10}
+a{color:#2DD4BF;text-decoration:none}a:hover{color:#5EEAD4}
+.card{background:#101A1C;border:1px solid #234044;border-radius:8px;padding:14px;box-sizing:border-box;min-width:0}
+.h{margin:0;font-size:13px;font-weight:600;color:#E7F5F4;letter-spacing:.01em}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.btn{font:inherit;font-size:12px;color:#B5CACB;background:#0C1517;border:1px solid #234044;border-radius:6px;padding:6px 10px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#153436;border-color:#2DD4BF}
+.nav{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#8CA5A7}
+.nav:hover{background:#153436;color:#E7F5F4}
+.viz{background:radial-gradient(ellipse at 50% 45%,rgba(45,212,191,.10),transparent 65%),linear-gradient(rgba(45,212,191,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(45,212,191,.05) 1px,transparent 1px) 0 0/24px 24px,#0B1517;border:1px solid #1C3A3D;border-radius:8px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:12px}
+.t th{color:#8CA5A7;font-weight:500;text-align:left;padding:7px 8px;border-bottom:1px solid #234044}
+.t td{color:#D3E4E3;padding:8px;border-bottom:1px solid #18292B}
+.t tbody tr:last-child td{border-bottom:0}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px}
+@media (max-width:1100px){.g3{grid-template-columns:minmax(0,1fr)}}
+circle{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#080F10;color:#E7F5F4;font-family:Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap">
+
+<nav aria-label="Main" style="flex:0 0 64px;background:#080D0E;border-right:1px solid #1A3134;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0">
+<div aria-label="AURA" style="width:36px;height:36px;border-radius:8px;background:#102D30;border:1px solid #2DD4BF;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 0 14px rgba(45,212,191,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" aria-hidden="true"><path d="M12 3 3 20h18L12 3z"/><path d="M8 14h8"/></svg></div>
+<a class="nav" href="#" aria-label="Dashboard" title="Dashboard" style="background:#194443;color:#2DD4BF;box-shadow:0 0 0 1px #2DD4BF inset,0 0 12px rgba(45,212,191,.25)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></a>
+<a class="nav" href="#" aria-label="Employees" title="Employees"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg></a>
+<a class="nav" href="#" aria-label="Risk analytics" title="Risk analytics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M20 16v-3"/></svg></a>
+<a class="nav" href="#" aria-label="Behavioral intelligence" title="Behavioral intelligence"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="9" r="3"/><circle cx="16" cy="7" r="2"/><circle cx="15" cy="16" r="4"/><circle cx="6" cy="17" r="1.6"/></svg></a>
+<a class="nav" href="#" aria-label="Alerts" title="Alerts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></a>
+<a class="nav" href="#" aria-label="Multi-agent intelligence" title="Multi-agent intelligence"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.3 6.2 15.8M13 7.3l4.8 8.5M7.5 18h9"/></svg></a>
+<a class="nav" href="#" aria-label="Investigations" title="Investigations"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/></svg></a>
+<a class="nav" href="#" aria-label="Human-centered security" title="Human-centered security"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></a>
+<a class="nav" href="#" aria-label="Feedback learning" title="Feedback learning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></a>
+<a class="nav" href="#" aria-label="Threat frameworks" title="Threat frameworks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></a>
+<a class="nav" href="#" aria-label="Audit logs" title="Audit logs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 11h6M10 15h6"/></svg></a>
+<a class="nav" href="#" aria-label="Administration" title="Administration"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6"/><path d="M17 15v6M14 18h6"/></svg></a>
+<div style="flex:1"></div>
+<a class="nav" href="#" aria-label="Settings" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></a>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid #1A3134;background:#080F10">
+<div style="flex:1 1 220px;min-width:0">
+<h1 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em">Dashboard</h1>
+<p style="margin:2px 0 0;font-size:12px;color:#8CA5A7">Monitor, prioritise and review behavioural risk. Decision support only.</p>
+</div>
+<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#8CA5A7">Dataset
+<select class="btn" aria-label="Authorised dataset"><option>cert_r4.2</option></select></label>
+<button class="btn" type="button"><span style="color:#8CA5A7">Range</span> <span class="mono">2010-06-16 → 2011-01-11</span></button>
+<label style="display:flex;align-items:center;gap:6px;background:#0C1517;border:1px solid #234044;border-radius:6px;padding:0 10px;height:30px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8CA5A7" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg>
+<input aria-label="Search employees by code" placeholder="Employee code…" style="background:transparent;border:0;outline:0;color:#E7F5F4;font:inherit;font-size:12px;width:130px">
+</label>
+<button class="btn" type="button" style="display:flex;align-items:center;gap:6px">Review queue <span class="mono" style="background:#194443;color:#2DD4BF;border-radius:10px;padding:1px 7px;font-size:11px">24</span></button>
+<button class="btn" type="button" aria-label="Theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+<div style="display:flex;align-items:center;gap:8px;padding-left:8px;border-left:1px solid #234044">
+<div aria-hidden="true" style="width:30px;height:30px;border-radius:50%;background:#102D30;border:1px solid #2DD4BF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#2DD4BF">SA</div>
+<div style="font-size:12px;line-height:1.3"><div>Signed-in analyst</div><div class="mono" style="color:#2DD4BF;font-size:11px">senior_analyst</div></div>
+<button class="btn" type="button">Log out</button>
+</div>
+</header>
+
+<div role="note" style="margin:10px 20px 0;padding:7px 12px;border:1px dashed #2DD4BF;border-radius:6px;font-size:12px;color:#B5CACB;background:rgba(45,212,191,.05)"><strong style="color:#2DD4BF">Design mockup.</strong> All values are illustrative, shaped like the CERT r4.2 demonstration subset. The implemented dashboard reads every value from authorised API responses.</div>
+
+<div class="g3" style="padding:12px 20px 24px">
+
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h">Risk assessment overview</h2><span class="mono" style="font-size:11px;color:#8CA5A7">risk_v1.0</span></div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:12px"><span style="font-size:30px;font-weight:600">671</span><span style="font-size:12px;color:#8CA5A7">assessments (employee-days)</span></div>
+<div role="img" aria-label="Risk band distribution: low 542, medium 38, high 10, critical 3, not assessed 78" style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 12px;gap:2px">
+<div style="width:80.8%;background:#22C55E"></div><div style="width:5.7%;background:#EAB308"></div><div style="width:1.5%;background:#F97316;min-width:4px"></div><div style="width:.5%;background:#EF4444;min-width:4px"></div><div style="width:11.6%;background:repeating-linear-gradient(45deg,#64748B 0 3px,#3B4656 3px 6px)"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12px">
+<div style="display:flex;justify-content:space-between"><span><span style="color:#22C55E">●</span> Low</span><span class="mono">542</span></div>
+<div style="display:flex;justify-content:space-between"><span><span style="color:#EAB308">●</span> Medium</span><span class="mono">38</span></div>
+<div style="display:flex;justify-content:space-between"><span><span style="color:#F97316">▲</span> High</span><span class="mono">10</span></div>
+<div style="display:flex;justify-content:space-between"><span><span style="color:#EF4444">◆</span> Critical</span><span class="mono">3</span></div>
+<div style="display:flex;justify-content:space-between;grid-column:span 2;color:#B5CACB"><span><span style="color:#94A3B8">▨</span> Not assessed / incomplete, never shown as low</span><span class="mono">78</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid #18292B;font-size:12px;color:#8CA5A7"><span>Assessment coverage</span><span class="mono" style="color:#E7F5F4">88.4% · 593 / 671</span></div>
+</section>
+
+<section class="card">
+<h2 class="h">Agent intelligence</h2>
+<p style="margin:4px 0 10px;font-size:11px;color:#8CA5A7">Findings vs assessed with nothing notable vs insufficient history</p>
+<table class="t" style="font-size:12px">
+<thead><tr><th scope="col" style="width:46%">Agent</th><th scope="col" style="width:18%;text-align:right">Findings</th><th scope="col" style="width:18%;text-align:right">None</th><th scope="col" style="width:18%;text-align:right">No hist.</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight:500;color:#D3E4E3;padding:8px;border-bottom:1px solid #18292B"><span style="color:#22D3EE">●</span> Behavior</th><td class="mono" style="text-align:right">21</td><td class="mono" style="text-align:right;color:#8CA5A7">571</td><td class="mono" style="text-align:right;color:#8CA5A7">79</td></tr>
+<tr><th scope="row" style="font-weight:500;color:#D3E4E3;padding:8px;border-bottom:1px solid #18292B"><span style="color:#A855F7">●</span> Device</th><td class="mono" style="text-align:right">4</td><td class="mono" style="text-align:right;color:#8CA5A7">588</td><td class="mono" style="text-align:right;color:#8CA5A7">79</td></tr>
+<tr><th scope="row" style="font-weight:500;color:#D3E4E3;padding:8px;border-bottom:1px solid #18292B"><span style="color:#3B82F6">●</span> Communication</th><td class="mono" style="text-align:right">17</td><td class="mono" style="text-align:right;color:#8CA5A7">575</td><td class="mono" style="text-align:right;color:#8CA5A7">79</td></tr>
+<tr><th scope="row" style="font-weight:500;color:#D3E4E3;padding:8px"><span style="color:#F97316">●</span> File access</th><td class="mono" style="text-align:right">3</td><td class="mono" style="text-align:right;color:#8CA5A7">589</td><td class="mono" style="text-align:right;color:#8CA5A7">79</td></tr>
+</tbody>
+</table>
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px"><span style="color:#8CA5A7"><span style="color:#2DD4BF">●</span> Consensus complete</span><span class="mono">592 / 671</span></div>
+<div style="margin-top:6px;font-size:11px;color:#B5CACB;background:#0C1517;border:1px solid #18292B;border-radius:6px;padding:6px 8px">79 assessments lack enough history for any agent. Listed separately, never counted as normal.</div>
+</section>
+
+<section class="card">
+<h2 class="h">Alert sources</h2>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;font-size:12px">
+<div><div style="display:flex;justify-content:space-between"><span>XGBoost classifier flag</span><span class="mono">18</span></div><div style="height:6px;background:#18292B;border-radius:3px;margin-top:5px"><div style="width:75%;height:6px;background:#2DD4BF;border-radius:3px"></div></div></div>
+<div><div style="display:flex;justify-content:space-between"><span>Adaptive risk engine (missed by XGBoost)</span><span class="mono">6</span></div><div style="height:6px;background:#18292B;border-radius:3px;margin-top:5px"><div style="width:25%;height:6px;background:#22D3EE;border-radius:3px"></div></div></div>
+</div>
+<p style="margin:10px 0 0;font-size:11px;color:#8CA5A7">24 unique alerts. Scores prioritise review; they are not probabilities of intent.</p>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<section class="card" style="padding:16px;box-shadow:0 0 0 1px rgba(45,212,191,.08),0 0 30px rgba(45,212,191,.06)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px">
+<div style="flex:1 1 260px;min-width:0">
+<h2 style="margin:0;font-size:16px;font-weight:600">Behavioral Risk Intelligence</h2>
+<p style="margin:3px 0 0;font-size:12px;color:#8CA5A7">Explore domain-specific behavioral evidence and unusual activity.</p>
+</div>
+<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#8CA5A7">Risk band
+<select class="btn" value="{{ band }}" onChange="{{ setBand }}" aria-label="Filter by risk band"><option value="all">All</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label>
+<button class="btn" type="button" onClick="{{ toggleView }}" aria-pressed="{{ isTable }}">{{ viewLabel }}</button>
+<button class="btn" type="button" onClick="{{ reset }}">Reset</button>
+<button class="btn" type="button" aria-label="Full screen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div class="viz" style="margin-top:12px;position:relative">
+<sc-if value="{{ isClusters }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 800 290" role="img" aria-label="{{ vizLabel }}" style="display:block;width:100%;height:auto">
+<sc-for list="{{ bubbles }}" as="b" hint-placeholder-count="45">
+<circle cx="{{ b.x }}" cy="{{ b.y }}" r="{{ b.r }}" fill="{{ b.color }}" fill-opacity="{{ b.fop }}" stroke="{{ b.stroke }}" stroke-width="{{ b.sw }}" opacity="{{ b.op }}" onClick="{{ b.pick }}" style="cursor:pointer"></circle>
+</sc-for>
+</svg>
+</sc-if>
+<sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+<div style="max-height:290px;overflow:auto;padding:4px 8px">
+<table class="t">
+<thead><tr><th scope="col" style="width:20%">Employee</th><th scope="col" style="width:20%">Date</th><th scope="col" style="width:22%">Domain</th><th scope="col" style="width:16%;text-align:right">Strength</th><th scope="col" style="width:22%">Risk band</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="8">
+<tr><td class="mono"><button class="btn" type="button" onClick="{{ row.pick }}" style="padding:2px 6px">{{ row.emp }}</button></td><td class="mono">{{ row.dt }}</td><td><span style="color:{{ row.color }}">●</span> {{ row.label }}</td><td class="mono" style="text-align:right">{{ row.st }}</td><td style="color:{{ row.bandColor }}">{{ row.bandText }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px">
+<sc-for list="{{ domains }}" as="d" hint-placeholder-count="4">
+<button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.active }}" style="font:inherit;text-align:left;cursor:pointer;background:{{ d.bg }};border:1px solid {{ d.border }};border-radius:6px;padding:8px 10px;color:#E7F5F4;opacity:{{ d.op }}">
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:{{ d.color }};box-shadow:0 0 8px {{ d.color }}"></span>{{ d.label }}</div>
+<div style="display:flex;align-items:baseline;gap:5px;margin-top:4px"><span style="font-size:20px;font-weight:600">{{ d.shown }}</span><span style="font-size:11px;color:#8CA5A7">findings</span></div>
+<div style="font-size:11px;color:#8CA5A7;margin-top:2px">{{ d.sub }}</div>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top:10px;background:#0C1517;border:1px solid #18292B;border-radius:6px;padding:9px 12px;font-size:12px;min-height:38px;box-sizing:border-box">
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center">
+<span class="mono" style="color:#E7F5F4">{{ sel.emp }}</span><span class="mono" style="color:#8CA5A7">{{ sel.dt }}</span>
+<span><span style="color:{{ sel.color }}">●</span> {{ sel.label }}</span>
+<span style="color:#8CA5A7">strength <span class="mono" style="color:#E7F5F4">{{ sel.st }}</span></span>
+<span style="color:{{ sel.bandColor }}">{{ sel.bandText }}</span>
+<span class="mono" style="color:#8CA5A7">{{ sel.id }}</span>
+<a href="#" style="margin-left:auto">Open assessment →</a>
+<span style="flex-basis:100%;color:#B5CACB">{{ sel.finding }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}">
+<span style="color:#8CA5A7">Select a bubble to see its finding. <span class="mono" style="color:#B5CACB">{{ shownTotal }}</span> of 45 findings shown · not shown as bubbles: 2,323 assessed with nothing notable, 316 insufficient history, 0 failed. Counts are agent findings, not unique employees.</span>
+</sc-if>
+</div>
+
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid #18292B">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:12px">
+<h3 class="h" style="flex:1 1 180px">Behavioral activity trend · weekly</h3>
+<sc-for list="{{ domains }}" as="d" hint-placeholder-count="4"><span style="color:#B5CACB;opacity:{{ d.op }}"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{{ d.color }};margin-right:4px"></span>{{ d.label }}</span></sc-for>
+<span style="color:#B5CACB"><span style="display:inline-block;width:14px;height:2px;background:#8CA5A7;vertical-align:middle;margin-right:4px"></span>Assessed employee-days</span>
+</div>
+<svg viewBox="0 0 800 170" role="img" aria-label="Weekly agent findings by domain (bars, left axis) and assessed employee-days (line, right axis)" style="display:block;width:100%;height:auto;margin-top:6px">
+<sc-for list="{{ gridY }}" as="g" hint-placeholder-count="3"><line x1="40" x2="760" y1="{{ g.y }}" y2="{{ g.y }}" stroke="#18292B"></line><text x="32" y="{{ g.ty }}" text-anchor="end" font-size="10" fill="#8CA5A7" font-family="JetBrains Mono,monospace">{{ g.l }}</text><text x="768" y="{{ g.ty }}" font-size="10" fill="#8CA5A7" font-family="JetBrains Mono,monospace">{{ g.r }}</text></sc-for>
+<sc-for list="{{ bars }}" as="r" hint-placeholder-count="40"><rect x="{{ r.x }}" y="{{ r.y }}" width="12" height="{{ r.h }}" fill="{{ r.fill }}" opacity="{{ r.op }}" rx="1.5"></rect></sc-for>
+<path d="{{ linePath }}" fill="none" stroke="#8CA5A7" stroke-width="1.5" opacity=".85"></path>
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="7"><text x="{{ m.x }}" y="158" font-size="10" fill="#8CA5A7">{{ m.l }}</text></sc-for>
+<text x="40" y="8" font-size="10" fill="#8CA5A7">findings</text><text x="760" y="8" text-anchor="end" font-size="10" fill="#8CA5A7">employee-days</text>
+</svg>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+<div class="card" style="padding:10px 12px"><div style="font-size:11px;color:#8CA5A7">Monitored employees</div><div style="font-size:22px;font-weight:600;margin-top:2px">16</div></div>
+<div class="card" style="padding:10px 12px"><div style="font-size:11px;color:#8CA5A7">Daily activity records</div><div style="font-size:22px;font-weight:600;margin-top:2px">960</div></div>
+<div class="card" style="padding:10px 12px"><div style="font-size:11px;color:#8CA5A7">Open alerts</div><div style="font-size:22px;font-weight:600;margin-top:2px">24</div></div>
+<div class="card" style="padding:10px 12px"><div style="font-size:11px;color:#8CA5A7">High / critical days</div><div style="font-size:22px;font-weight:600;margin-top:2px"><span style="color:#F97316">10</span> <span style="color:#8CA5A7;font-size:16px">/</span> <span style="color:#EF4444">3</span></div></div>
+<div class="card" style="padding:10px 12px"><div style="font-size:11px;color:#8CA5A7">Investigations</div><div style="font-size:22px;font-weight:600;margin-top:2px">12</div></div>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h2 class="h">Recent alerts needing attention</h2><a href="#" style="font-size:12px">View all alerts →</a></div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:560px">
+<thead><tr><th scope="col" style="width:16%">Employee</th><th scope="col" style="width:15%">Activity date</th><th scope="col" style="width:22%">Source</th><th scope="col" style="width:13%">Risk band</th><th scope="col" style="width:12%;text-align:right">Score</th><th scope="col" style="width:22%">Review status</th></tr></thead>
+<tbody>
+<tr><td class="mono">EMP0011</td><td class="mono">2010-10-26</td><td>Adaptive risk engine</td><td><span style="color:#EF4444">◆ Critical</span></td><td class="mono" style="text-align:right">86.4</td><td><span style="font-size:11px;border:1px solid #234044;border-radius:10px;padding:2px 8px;color:#B5CACB">Open</span></td></tr>
+<tr><td class="mono">EMP0004</td><td class="mono">2010-10-19</td><td>XGBoost flag</td><td><span style="color:#F97316">▲ High</span></td><td class="mono" style="text-align:right">71.2</td><td><span style="font-size:11px;border:1px solid #EAB308;border-radius:10px;padding:2px 8px;color:#EAB308">Pending confirmation</span></td></tr>
+<tr><td class="mono">EMP0007</td><td class="mono">2010-09-30</td><td>XGBoost flag</td><td><span style="color:#EAB308">● Medium</span></td><td class="mono" style="text-align:right">44.8</td><td><span style="font-size:11px;border:1px solid #2DD4BF;border-radius:10px;padding:2px 8px;color:#2DD4BF">Under review</span></td></tr>
+<tr><td class="mono">EMP0002</td><td class="mono">2010-09-14</td><td>XGBoost flag</td><td><span style="color:#94A3B8">▨ Not assessed</span></td><td class="mono" style="text-align:right;color:#8CA5A7">n/a</td><td><span style="font-size:11px;border:1px solid #234044;border-radius:10px;padding:2px 8px;color:#B5CACB">Open</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h">Human-centered security</h2><a href="#" style="font-size:12px">Queues →</a></div>
+<div style="display:flex;flex-direction:column;margin-top:8px;font-size:12px">
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #18292B"><span>Alerts awaiting review</span><span class="mono" style="color:#2DD4BF">21</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #18292B"><span>Pending independent confirmation</span><span class="mono" style="color:#EAB308">2</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #18292B"><span>Unresolved disagreements</span><span class="mono" style="color:#F97316">1</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #18292B"><span>Completed decisions</span><span class="mono">3</span></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0"><span>Proposed actions awaiting approval</span><span class="mono">1</span></div>
+</div>
+<p style="margin:6px 0 0;font-size:11px;color:#8CA5A7">Escalation and confirmed violations need a second, independent senior reviewer. AURA never acts on employees.</p>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h">Recent investigations</h2><a href="#" style="font-size:12px">Open →</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+<article style="border:1px solid #18292B;border-radius:6px;padding:9px 10px;background:#0C1517">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span class="mono">EMP0011 · 2010-10-26</span><span style="font-size:10px;color:#2DD4BF;border:1px solid #2DD4BF;border-radius:10px;padding:1px 7px">detection-time</span></div>
+<p style="margin:5px 0 0;font-size:11px;color:#B5CACB">After-hours session with USB connect and removable-media copies inside the observed window.</p>
+</article>
+<article style="border:1px solid #18292B;border-radius:6px;padding:9px 10px;background:#0C1517">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span class="mono">EMP0004 · 2010-10-19</span><span style="font-size:10px;color:#22D3EE;border:1px solid #22D3EE;border-radius:10px;padding:1px 7px">retrospective ±3d</span></div>
+<p style="margin:5px 0 0;font-size:11px;color:#B5CACB">Email bursts to new external domains; 2 events after the assessed day, marked post-assessment.</p>
+</article>
+</div>
+</section>
+
+<section class="card">
+<h2 class="h">Threat framework intelligence</h2>
+<div style="font-size:11px;color:#8CA5A7;margin:10px 0 6px;text-transform:uppercase;letter-spacing:.06em">ATT&amp;CK candidate mappings</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+<div style="display:flex;justify-content:space-between;gap:8px"><span><span class="mono" style="color:#2DD4BF">T1052.001</span> Exfiltration over USB</span><span style="color:#8CA5A7">candidate</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span><span class="mono" style="color:#2DD4BF">T1567.002</span> Exfil. to cloud storage</span><span style="color:#8CA5A7">rejected</span></div>
+</div>
+<div style="font-size:11px;color:#8CA5A7;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em">NIST recommendations</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+<div><span class="mono" style="color:#22D3EE">SP 800-53 MP-7</span> Review removable-media authorisation</div>
+<div><span class="mono" style="color:#22D3EE">SP 800-61r3</span> Triage under the incident response plan</div>
+</div>
+<p style="margin:10px 0 0;font-size:11px;color:#B5CACB;background:#0C1517;border:1px solid #18292B;border-radius:6px;padding:6px 8px">Candidate mappings describe observed sequences. They do not confirm an attack or intent.</p>
+</section>
+</div>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  state = { domain: 'all', band: 'all', sel: null, view: 'clusters' };
+
+  data() {
+    if (this._d) return this._d;
+    const DOM = [
+      { k: 'behavior', label: 'Behavior', color: '#22D3EE', n: 21, sub: 'Logins, after-hours, browsing', finding: 'After-hours logons above the employee’s own 30-day baseline.' },
+      { k: 'device', label: 'Device', color: '#A855F7', n: 4, sub: 'USB, after-hours USB', finding: 'After-hours USB connections; none in the prior 30 days.' },
+      { k: 'communication', label: 'Communication', color: '#3B82F6', n: 17, sub: 'External email, attachments', finding: 'External recipients above the employee’s own baseline.' },
+      { k: 'file_access', label: 'File access', color: '#F97316', n: 3, sub: 'Removable-media copies', finding: 'Removable-media file copies above the employee’s own baseline.' }
+    ];
+    let seed = 20101;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const W = 800, H = 290, all = [];
+    DOM.forEach((d, i) => {
+      const cx = W * (i + 0.5) / 4, cy = H / 2, items = [];
+      for (let j = 0; j < d.n; j++) {
+        const st = Math.round((0.5 + 0.5 * rnd()) * 100) / 100;
+        const u = rnd();
+        const band = u < 0.4 ? 'low' : u < 0.7 ? 'medium' : u < 0.9 ? 'high' : 'critical';
+        const day = Math.floor(rnd() * 209);
+        const dt = new Date(Date.UTC(2010, 5, 16 + day)).toISOString().slice(0, 10);
+        const emp = 'EMP' + String(1 + Math.floor(rnd() * 16)).padStart(4, '0');
+        const id = 'ra-' + Math.floor(rnd() * 0xfffff).toString(16).padStart(5, '0');
+        items.push({ d, st, band, day, dt, emp, id, r: 22 * Math.sqrt(st) });
+      }
+      items.sort((a, b) => b.r - a.r);
+      items.forEach((b, j) => { const a = j * 2.39996, rr = 11 * Math.sqrt(j); b.x = cx + rr * Math.cos(a); b.y = cy + rr * Math.sin(a); });
+      for (let it = 0; it < 300; it++) {
+        for (const b of items) { b.x += (cx - b.x) * (it < 250 ? 0.012 : 0); b.y += (cy - b.y) * (it < 250 ? 0.012 : 0); }
+        const lo = W * i / 4 + 8, hi = W * (i + 1) / 4 - 8;
+        for (const b of items) { b.x = Math.min(Math.max(b.x, lo + b.r), hi - b.r); b.y = Math.min(Math.max(b.y, 8 + b.r), H - 8 - b.r); }
+        for (let pass = 0; pass < 3; pass++) for (let p = 0; p < items.length; p++) for (let q = p + 1; q < items.length; q++) {
+          const A = items[p], B = items[q];
+          const dx = B.x - A.x, dy = B.y - A.y, dist = Math.hypot(dx, dy) || 0.01, min = A.r + B.r + 2.5;
+          if (dist < min) { const m = (min - dist) / 2 / dist; A.x -= dx * m; A.y -= dy * m; B.x += dx * m; B.y += dy * m; }
+        }
+      }
+      items.forEach((b) => { b.x = Math.round(b.x * 10) / 10; b.y = Math.round(b.y * 10) / 10; });
+      all.push(...items);
+    });
+    all.forEach((b, i) => { b.key = i; });
+    const assessed = [];
+    for (let w = 0; w < 30; w++) assessed.push(16 + Math.floor(rnd() * 12));
+    this._d = { DOM, all, assessed };
+    return this._d;
+  }
+
+  renderVals() {
+    const { DOM, all, assessed } = this.data();
+    const s = this.state;
+    const BC = { low: '#22C55E', medium: '#EAB308', high: '#F97316', critical: '#EF4444' };
+    const BT = { low: '● Low', medium: '● Medium', high: '▲ High', critical: '◆ Critical' };
+    const visible = (b) => (s.domain === 'all' || s.domain === b.d.k) && (s.band === 'all' || s.band === b.band);
+    const pick = (b) => () => this.setState({ sel: this.state.sel === b.key ? null : b.key });
+    const bubbles = all.map((b) => ({
+      x: b.x, y: b.y, r: Math.round(b.r * 10) / 10, color: b.d.color,
+      fop: s.sel === b.key ? 0.85 : 0.5, op: visible(b) ? 1 : 0.12,
+      stroke: s.sel === b.key ? '#E7F5F4' : b.d.color, sw: s.sel === b.key ? 2.5 : 1, pick: pick(b)
+    }));
+    const shownTotal = all.filter(visible).length;
+    const domains = DOM.map((d) => {
+      const active = s.domain === d.k;
+      return {
+        label: d.label, color: d.color, sub: d.sub, active,
+        shown: all.filter((b) => b.d === d && visible(b)).length,
+        bg: active ? '#153436' : '#0C1517', border: active ? d.color : '#234044',
+        op: s.domain === 'all' || active ? 1 : 0.45,
+        pick: () => this.setState({ domain: this.state.domain === d.k ? 'all' : d.k, sel: null })
+      };
+    });
+    const row = (b) => ({ emp: b.emp, dt: b.dt, label: b.d.label, color: b.d.color, st: b.st.toFixed(2), id: b.id,
+      bandColor: BC[b.band], bandText: BT[b.band], finding: b.d.finding, pick: pick(b) });
+    const rows = all.filter(visible).sort((a, b) => b.st - a.st).map(row);
+    const selB = s.sel === null ? null : all[s.sel];
+
+    const x0 = 40, pw = 720 / 30, plotTop = 16, plotBot = 140;
+    const counts = [];
+    for (let w = 0; w < 30; w++) counts.push(DOM.map((d) => all.filter((b) => b.d === d && Math.floor(b.day / 7) === w).length));
+    const maxL = Math.max(4, ...counts.map((c) => c.reduce((a, v) => a + v, 0)));
+    const lmax = Math.ceil(maxL / 2) * 2, rmax = 30;
+    const yL = (v) => plotBot - (v / lmax) * (plotBot - plotTop);
+    const bars = [];
+    counts.forEach((c, w) => {
+      let acc = 0;
+      c.forEach((v, i) => {
+        if (!v) return;
+        const d = DOM[i];
+        bars.push({ x: Math.round(x0 + w * pw + (pw - 12) / 2), y: Math.round(yL(acc + v)), h: Math.round(yL(acc) - yL(acc + v)), fill: d.color,
+          op: s.domain === 'all' || s.domain === d.k ? 0.9 : 0.15 });
+        acc += v;
+      });
+    });
+    const linePath = assessed.map((v, w) => (w ? 'L' : 'M') + Math.round(x0 + w * pw + pw / 2) + ' ' + Math.round(plotBot - (v / rmax) * (plotBot - plotTop))).join(' ');
+    const gridY = [0, 0.5, 1].map((f) => ({ y: Math.round(plotBot - f * (plotBot - plotTop)), ty: Math.round(plotBot - f * (plotBot - plotTop)) + 3,
+      l: String(Math.round(f * lmax)), r: String(Math.round(f * rmax)) }));
+    const months = [];
+    let last = -1;
+    for (let w = 0; w < 30; w++) {
+      const dte = new Date(Date.UTC(2010, 5, 16 + w * 7));
+      if (dte.getUTCMonth() !== last) { last = dte.getUTCMonth(); months.push({ x: Math.round(x0 + w * pw + 2), l: dte.toLocaleString('en', { month: 'short', timeZone: 'UTC' }) }); }
+    }
+    return {
+      band: s.band, bubbles, domains, rows, shownTotal: String(shownTotal), bars, linePath, gridY, months,
+      isClusters: s.view === 'clusters', isTable: s.view === 'table', viewLabel: s.view === 'clusters' ? 'Table view' : 'Cluster view',
+      vizLabel: 'Domain-grouped evidence clusters: ' + domains.map((d) => d.label + ' ' + d.shown).join(', ') + ' findings',
+      hasSel: !!selB, noSel: !selB, sel: selB ? row(selB) : {},
+      setBand: (e) => this.setState({ band: e.target.value, sel: null }),
+      toggleView: () => this.setState({ view: this.state.view === 'clusters' ? 'table' : 'clusters' }),
+      reset: () => this.setState({ domain: 'all', band: 'all', sel: null, view: 'clusters' })
+    };
+  }
+}
+</script>
+</body>
+</html>

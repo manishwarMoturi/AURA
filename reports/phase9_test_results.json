@@ -1,0 +1,1406 @@
+{
+ "suites": {
+  "api_auth": {
+   "counts": {
+    "PASS": 22,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 0.28,
+   "tests": [
+    {
+     "test": "valid ES256 user token -> 200; role comes from aura_user_access, not user_metadata",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "user_id": "4cf99988-859d-5872-8092-7e02210ac6d6",
+      "role": "analyst",
+      "datasets": [
+       "cert_r4.2"
+      ],
+      "can_view_reviewed_incidents": false,
+      "permissions": [
+       "read_data",
+       "review_alerts",
+       "submit_feedback",
+       "run_investigations",
+       "persist_investigations",
+       "read_candidates"
+      ],
+      "permission_cache_ttl_sec": 30
+     },
+     "ms": 50.0
+    },
+    {
+     "test": "rejected: expired -> 401 (token_expired)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "token_expired",
+     "ms": 6.1
+    },
+    {
+     "test": "rejected: not yet valid (nbf) -> 401 (token_not_yet_valid)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "token_not_yet_valid",
+     "ms": 4.1
+    },
+    {
+     "test": "rejected: wrong issuer -> 401 (invalid_issuer)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "invalid_issuer",
+     "ms": 5.1
+    },
+    {
+     "test": "rejected: wrong audience -> 401 (invalid_audience)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "invalid_audience",
+     "ms": 6.8
+    },
+    {
+     "test": "rejected: anon role token -> 401 (not_a_user_session)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "not_a_user_session",
+     "ms": 10.2
+    },
+    {
+     "test": "rejected: service_role token -> 401 (not_a_user_session)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "not_a_user_session",
+     "ms": 4.0
+    },
+    {
+     "test": "rejected: anonymous sign-in -> 401 (anonymous_session)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "anonymous_session",
+     "ms": 3.8
+    },
+    {
+     "test": "rejected: missing exp -> 401 (missing_claim)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "missing_claim",
+     "ms": 5.3
+    },
+    {
+     "test": "rejected: missing sub -> 401 (missing_claim)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "missing_claim",
+     "ms": 4.5
+    },
+    {
+     "test": "rejected: unknown kid -> 401 (unknown_signing_key)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "unknown_signing_key",
+     "ms": 5.1
+    },
+    {
+     "test": "rejected: missing kid -> 401 (missing_key_id)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "missing_key_id",
+     "ms": 9.5
+    },
+    {
+     "test": "rejected: signed by another key -> 401 (invalid_signature)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "invalid_signature",
+     "ms": 5.5
+    },
+    {
+     "test": "rejected: HS256 (symmetric) token -> 401 (algorithm_not_allowed)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "algorithm_not_allowed",
+     "ms": 6.1
+    },
+    {
+     "test": "rejected: non-UUID subject, tampered payload, alg=none, malformed and missing tokens",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "sub": [
+       401,
+       "invalid_subject"
+      ],
+      "tampered": "invalid_signature",
+      "none": "algorithm_not_allowed",
+      "malformed": "malformed_token",
+      "missing": "missing_token",
+      "basic": "missing_token"
+     },
+     "ms": 15.9
+    },
+    {
+     "test": "401 responses carry WWW-Authenticate and never echo the token",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 8.1
+    },
+    {
+     "test": "verified user without an aura_user_access row -> 403 no_aura_access",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 5.1
+    },
+    {
+     "test": "JWKS: unknown kid triggers at most one refresh per min_refresh window (bounded)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "fetches_during_burst": 1,
+      "after_rotation": 2
+     },
+     "ms": 0.0
+    },
+    {
+     "test": "JWKS unavailable: fail closed (no keys cached -> 401); cached keys valid only within TTL",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 2.5
+    },
+    {
+     "test": "verifier refuses to be configured with HS*/none algorithms or without an issuer",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "permission revocation: reads see removal within TTL; writes (fresh check) immediately",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "read_within_ttl": 200,
+      "write_immediately": 403,
+      "read_after_ttl": 403,
+      "max_read_revocation_delay_sec": 30
+     },
+     "ms": 71.5
+    },
+    {
+     "test": "rate limit per principal: 429 with Retry-After",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      429,
+      429,
+      429
+     ],
+     "ms": 53.4
+    }
+   ]
+  },
+  "api_authorization": {
+   "counts": {
+    "PASS": 16,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 1
+   },
+   "elapsed_sec": 1.59,
+   "tests": [
+    {
+     "test": "role x read endpoints: analyst/senior/admin 200; auditor 403; analyst without datasets 403",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "analyst_a": [
+       200
+      ],
+      "senior_a": [
+       200
+      ],
+      "admin": [
+       200
+      ],
+      "auditor": [
+       403
+      ],
+      "analyst_none": [
+       403
+      ]
+     },
+     "ms": 403.7
+    },
+    {
+     "test": "audit logs: auditor/admin 200; analyst/senior 403; `details` never returned",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "auditor": 200,
+      "admin": 200,
+      "analyst_a": 403,
+      "senior_a": 403
+     },
+     "ms": 64.9
+    },
+    {
+     "test": "dataset isolation: analyst A never sees dataset B employees, alerts or counts",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "a_employees": 3,
+      "b_employees": 2
+     },
+     "ms": 40.3
+    },
+    {
+     "test": "object-level: foreign-dataset ids return 404 (not 403) for every object type",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "/employees/50d57d4a-127b-5a0b-81ed-ad3b7e7f003d": 404,
+      "/employees/50d57d4a-127b-5a0b-81ed-ad3b7e7f003d/risk-history": 404,
+      "/employees/50d57d4a-127b-5a0b-81ed-ad3b7e7f003d/activity?date_from=2010-01-01&date_to=2010-01-05": 404,
+      "/risk-assessments/39ca2f9b-2077-5e59-9548-7f10f10d4988": 404,
+      "/detections/6928eb89-0c52-5527-ada2-b0e9fdbe74bf": 404,
+      "/risk-assessments/39ca2f9b-2077-5e59-9548-7f10f10d4988/agents": 404,
+      "/alerts/c66dec4b-c3ca-5848-a572-3d147e56311a": 404,
+      "/alerts/c66dec4b-c3ca-5848-a572-3d147e56311a/feedback": 404,
+      "/alerts?employee_id=50d57d4a-127b-5a0b-81ed-ad3b7e7f003d": 404
+     },
+     "ms": 59.9
+    },
+    {
+     "test": "foreign-dataset writes refused: status change and feedback on dataset B alert -> 404, no row written",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 13.7
+    },
+    {
+     "test": "decision impersonation: DecisionIn has no analyst/proposer field (422 on extra fields); attribution comes from the verified sub (asserted on real SQL in test_phase9b_api_sql)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": 503,
+     "ms": 6.1
+    },
+    {
+     "test": "simulated RLS also blocks a forged analyst_id at the data layer (defence in depth)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "auditor cannot change alerts or submit feedback; analyst cannot read audit or manage access",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "auditor_patch": 403,
+      "auditor_feedback": 403,
+      "analyst_admin": 403,
+      "senior_admin": 403
+     },
+     "ms": 25.3
+    },
+    {
+     "test": "evidence resolution limited to senior_analyst/admin (analyst 403 before any lookup)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "analyst_a": 403,
+      "auditor": 403
+     },
+     "ms": 10.1
+    },
+    {
+     "test": "cross-user client isolation: 40 concurrent requests from A and B each see only their own data",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "requests": 40,
+      "cross_contamination": 0
+     },
+     "ms": 249.4
+    },
+    {
+     "test": "each request gets its own data client; the shared connection pool carries no credentials or cookies",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "requests_on_wire": 24,
+      "pool_default_auth_headers": 0,
+      "cookies_stored": 0
+     },
+     "ms": 545.9
+    },
+    {
+     "test": "dashboard cache is keyed by dataset scope: B never receives A's cached summary",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 14.9
+    },
+    {
+     "test": "admin: cannot modify/remove self; unknown dataset 422; extra fields 422; last admin protected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "self": 403,
+      "self_delete": 403,
+      "unknown_ds": 422,
+      "mass_assign": 422,
+      "cross_needs_senior": 422,
+      "downgrade_other_admin": 200
+     },
+     "ms": 44.8
+    },
+    {
+     "test": "admin: last-admin guard refuses downgrading/removing the only remaining admin (race simulation)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "downgrade": 409,
+      "delete": 409
+     },
+     "ms": 89.8
+    },
+    {
+     "test": "admin writes are attributed to the human actor in the audit trail",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "audit_rows": 1,
+      "actor": "service_role:api:d65e7280-9e98-5b5f-9dd8-aa11693f9567:admin-"
+     },
+     "ms": 0.0
+    },
+    {
+     "test": "no service-role fallback: a user backend failure is an error, never retried with the service key",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "status": 401,
+      "service_calls": 0
+     },
+     "ms": 15.3
+    },
+    {
+     "test": "11 identity-based authorization tests against LIVE Supabase RLS (analyst / senior analyst / auditor / outsider sessions)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "deferred: no Supabase Auth test accounts (see reports/auth_test_account_setup.md)",
+     "ms": 0
+    }
+   ]
+  },
+  "api_endpoints": {
+   "counts": {
+    "PASS": 29,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 6.5,
+   "tests": [
+    {
+     "test": "employees: deterministic keyset paging with tie-breaker; full walk = all rows once",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "pages": 3
+     },
+     "ms": 61.7
+    },
+    {
+     "test": "cursor validation: tampered, foreign-sort and garbage cursors -> 422",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "tampered": "invalid_cursor",
+      "other_sort": "cursor_sort_mismatch",
+      "garbage": "invalid_cursor"
+     },
+     "ms": 27.3
+    },
+    {
+     "test": "sort/limit/filter whitelists: unknown sort, limit 0/201, unknown status/source -> 422",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "employees?sort=password": 422,
+      "employees?limit=0": 422,
+      "employees?limit=201": 422,
+      "alerts?status=hacked": 422,
+      "alerts?source=x": 422,
+      "alerts?sort=risk_score;drop": 422
+     },
+     "ms": 55.1
+    },
+    {
+     "test": "risk history: newest first, paging stable, never fabricates a band for not_assessed days",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 20.3
+    },
+    {
+     "test": "dashboard: distinguishes assessed/unassessed days, bands incl. no_band, ML flags vs adaptive alerts",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "assessed_employee_days": 15,
+      "risk_bands": {
+       "low": 3,
+       "medium": 3,
+       "high": 3,
+       "critical": 3,
+       "no_band": 3
+      },
+      "ml_flags": 3
+     },
+     "ms": 12.8
+    },
+    {
+     "test": "latest employee risk = greatest activity_date; a not_assessed latest day is shown as null band",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 12.0
+    },
+    {
+     "test": "trends: bounded date range (> 92 days -> 422); per-day counts incl. no_band",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 11.1
+    },
+    {
+     "test": "responses never include directory_snapshot, raw event refs or audit details",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 28.9
+    },
+    {
+     "test": "status change without migration 009: fails closed (503 schema_not_ready), alert unchanged, no direct table update fallback",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "codes": [
+       503,
+       503,
+       503
+      ]
+     },
+     "ms": 34.9
+    },
+    {
+     "test": "CAS is enforced at the data layer: an update with a stale updated_at changes nothing",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "legacy feedback route retired: POST /alerts/{id}/feedback -> 410 use_structured_decisions, nothing stored",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 6.6
+    },
+    {
+     "test": "feedback does not change risk scores, alerts' risk_score or agent results",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 8.6
+    },
+    {
+     "test": "errors are problem+json with request_id and no internals (stack, SQL, keys)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 14.6
+    },
+    {
+     "test": "request id: valid X-Request-ID echoed, invalid replaced",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 10.3
+    },
+    {
+     "test": "body size limit 64 KB (413) and JSON-only bodies (415)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 5.1
+    },
+    {
+     "test": "security headers and no-store on authenticated responses",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 8.6
+    },
+    {
+     "test": "CORS: configured origin allowed; other origins get no CORS headers; no credentials",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 8.6
+    },
+    {
+     "test": "wildcard CORS and AURA_EXTERNAL_LLM_ALLOWED=true refuse to start",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "docs disabled in production settings (/docs and /openapi.json -> 404)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 78.4
+    },
+    {
+     "test": "investigation concurrency: <= 2 builds at once, 1 per user, extra requests 429 (no queueing)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "codes": [
+       429,
+       500,
+       429,
+       429,
+       500
+      ],
+      "peak_concurrent_builds": 2,
+      "slots": {
+       "granted": 2,
+       "rejected_global": 1,
+       "rejected_user": 2,
+       "running": 0,
+       "peak_running": 2
+      }
+     },
+     "ms": 1162.3
+    },
+    {
+     "test": "investigation deadline: timed-out build -> 504; its slot is held until the thread ends (no pile-up)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1984.6
+    },
+    {
+     "test": "investigation window: span > 30 days -> 422; detection_time ignores days_after",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 27.4
+    },
+    {
+     "test": "CERT CCL0068 2010-11-29: detection-time view has no post-assessment item and no exfiltration candidate; retrospective marks later evidence as post-assessment",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": {
+      "det_items": 20,
+      "retro_items": 88,
+      "retro_post": 68,
+      "latency_ms": 1251.2
+     },
+     "ms": 1594.9
+    },
+    {
+     "test": "CERT investigation identity matches the persisted Phase 8 timeline id for the same case",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": {
+      "timeline_key": "3df64f8ff1b58bf5"
+     },
+     "ms": 29.9
+    },
+    {
+     "test": "evidence: senior resolves a ref from a timeline built in this session; foreign refs and other employees refused",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": {
+      "resolved_stream": "logon"
+     },
+     "ms": 560.1
+    },
+    {
+     "test": "investigation cache hits are authorised: an auditor or outsider cannot reuse a cached build",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": {
+      "auditor": 403,
+      "outsider": 403,
+      "analyst_b": 404
+     },
+     "ms": 64.8
+    },
+    {
+     "test": "persistence: idempotent; a partial bundle (crash after the timeline) is reported incomplete and completed by a retry",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": {
+      "partial": {
+       "mappings": 4,
+       "recommendations": 0,
+       "expected_counts_recorded": true,
+       "complete": false
+      },
+      "retry": {
+       "mappings_created": 0,
+       "recommendations_created": 22
+      },
+      "final": {
+       "mappings": 4,
+       "recommendations": 22,
+       "expected_counts_recorded": true,
+       "complete": true
+      }
+     },
+     "ms": 145.1
+    },
+    {
+     "test": "persistence refused for a day without a risk assessment (409) and for auditors (403)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 35.0
+    },
+    {
+     "test": "connection drop: reads retried once on a fresh connection; writes never retried; timeouts not retried",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "read_attempts_after_drop": 2,
+      "write_attempts_after_drop": 1,
+      "read_attempts_persistent_failure": 2,
+      "timeout_attempts": 1
+     },
+     "ms": 484.9
+    }
+   ]
+  },
+  "api_contracts": {
+   "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 0.56,
+   "tests": [
+    {
+     "test": "OpenAPI generated and saved; every /api/v1 path versioned",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "paths": 55,
+      "operations": 59,
+      "schemas": 80
+     },
+     "ms": 0.0
+    },
+    {
+     "test": "every non-health operation declares the SupabaseBearer security requirement",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "input models forbid unknown fields; decision inputs carry no identity fields; access input has no user_id",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "output models exclude sensitive fields (directory_snapshot, supporting_event_refs, audit details)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.5
+    },
+    {
+     "test": "assessment schemas carry versions and the decision-support disclaimer; mappings carry limitations",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "list endpoints share the pagination contract {items, next_cursor, limit}",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "error responses documented with the problem+json model on protected detail endpoints",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "operations_with_problem_schema": 21
+     },
+     "ms": 0.0
+    },
+    {
+     "test": "synthetic request examples only (no CERT employee codes in examples)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "no scoring-configuration mutation, retraining, rescoring or deletion endpoints exist",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "Phase 9b surface: review/decision/action/candidate/analytics routes exist and are authenticated; no scoring-activation or publication route exists",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "phase9b_operations": 24,
+      "total_paths": 55
+     },
+     "ms": 0.0
+    }
+   ]
+  },
+  "api_live": {
+   "counts": {
+    "PASS": 17,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 1
+   },
+   "elapsed_sec": 70.82,
+   "tests": [
+    {
+     "test": "live JWKS: the project publishes an ES256 signing key that the verifier loads",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "keys": 1,
+      "alg": "ES256",
+      "issuer": "fmxmtoctobrvhunkrxkq.../auth/v1"
+     },
+     "ms": 1168.3
+    },
+    {
+     "test": "live: the project's publishable and secret keys are refused as bearer tokens",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "publishable": "malformed_token",
+      "secret": "malformed_token"
+     },
+     "ms": 0.0
+    },
+    {
+     "test": "dashboard summary on live data matches stored totals (service path)",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "employees": 16,
+      "assessed_employee_days": 671,
+      "unassessed_employee_days": 289,
+      "ml_flags": 21,
+      "risk_bands": {
+       "low": 542,
+       "medium": 38,
+       "high": 10,
+       "critical": 3,
+       "no_band": 78
+      },
+      "assessment_status": {
+       "complete": 592,
+       "incomplete": 79,
+       "not_assessed": 0
+      },
+      "alerts_by_source": {
+       "xgboost_threshold": 21,
+       "risk_engine": 3
+      }
+     },
+     "ms": 7711.4
+    },
+    {
+     "test": "employees: live keyset paging walks all 16 employees exactly once",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "employees": 16
+     },
+     "ms": 5078.8
+    },
+    {
+     "test": "risk history, assessment detail, detection and agents read back with versions (live)",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "history_days": 37,
+      "band": "critical",
+      "xgb": 0.9034
+     },
+     "ms": 15389.0
+    },
+    {
+     "test": "alerts list/detail on live data: 24 alerts, ETags present, transitions listed",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "alerts": 24
+     },
+     "ms": 5738.0
+    },
+    {
+     "test": "stored Phase 8 investigations readable with mappings/recommendations and bundle counts (live)",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "timelines": 12,
+      "bundle": {
+       "mappings": 2,
+       "recommendations": 4,
+       "expected_counts_recorded": false,
+       "complete": null
+      }
+     },
+     "ms": 13078.7
+    },
+    {
+     "test": "audit logs (admin, service path): paged, no details field; frameworks lookups resolve",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "technique": "Exfiltration over USB",
+      "nist": "Media Use"
+     },
+     "ms": 1573.8
+    },
+    {
+     "test": "live fixture: isolated aura_selftest_api employee, feature day, detection and alert created",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "dataset": "aura_selftest_api"
+     },
+     "ms": 1287.9
+    },
+    {
+     "test": "live atomic CAS: 8 concurrent status changes with one ETag -> exactly one 200, seven 412",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "codes": [
+       200,
+       412,
+       412,
+       412,
+       412,
+       412,
+       412,
+       412
+      ],
+      "final": "dismissed"
+     },
+     "ms": 2080.4
+    },
+    {
+     "test": "live 008: transition trigger installed; earlier alerts triggers and constraints all still present",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "alerts_triggers": [
+       "trg_alerts_risk_check",
+       "trg_alerts_timeline",
+       "trg_alerts_transition",
+       "trg_alerts_updated_at",
+       "trg_audit_alerts",
+       "trg_audit_alerts_risk"
+      ],
+      "alerts_constraints": 10
+     },
+     "ms": 194.0
+    },
+    {
+     "test": "live 008: verified backend (service_role + claim) may make any transition, incl. ones users are refused",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "service_path_transitions": [
+       "open",
+       "closed_policy_violation",
+       "open",
+       "dismissed",
+       "escalated",
+       "open"
+      ],
+      "note": "authenticated users get these refused by 008 (local 34/34)"
+     },
+     "ms": 1235.2
+    },
+    {
+     "test": "live 008: anonymous (publishable key) cannot change an alert status",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "anon_update": "APIError:42501",
+      "status_after": "open"
+     },
+     "ms": 2459.1
+    },
+    {
+     "test": "live feedback insert (service path) stores attribution from the principal, not the body",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "analyst_id": "principal sub"
+     },
+     "ms": 619.8
+    },
+    {
+     "test": "live: re-persisting an existing Phase 8 investigation creates nothing and is complete",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "result": {
+       "timeline_id": "93ef40a9-c08e-5085-ad36-29eb47b6e719",
+       "timeline_created": false,
+       "mappings_created": 0,
+       "recommendations_created": 0,
+       "expected_mappings": 3,
+       "expected_recommendations": 27,
+       "complete": true
+      },
+      "counts": {
+       "investigation_timelines": 12,
+       "attack_mappings": 33,
+       "security_recommendations": 187
+      }
+     },
+     "ms": 4884.8
+    },
+    {
+     "test": "live on-demand investigation through the API (local index) with latency",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "cold_ms": 1432.7,
+      "retrospective_ms": 1388.0,
+      "warm_cache_ms": 983.9,
+      "service_load_sec": 0.49
+     },
+     "ms": 3805.8
+    },
+    {
+     "test": "live fixture removed (cascade); demonstration alerts byte-identical; 12 timelines intact",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "alerts_unchanged": true,
+      "timelines": 12
+     },
+     "ms": 1029.5
+    },
+    {
+     "test": "11 identity-based authorization tests against LIVE Supabase RLS (real analyst / senior analyst / auditor / outsider sessions)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "deferred: no Supabase Auth test accounts",
+     "ms": 0
+    }
+   ],
+   "latency": {
+    "GET /api/v1/dashboard/summary": {
+     "n": 5,
+     "median_ms": 21.6,
+     "p95_ms": 22.2,
+     "max_ms": 1948.5
+    },
+    "dashboard_summary_uncached_ms": 1771.8,
+    "GET /api/v1/employees": {
+     "n": 5,
+     "median_ms": 611.4,
+     "p95_ms": 713.8,
+     "max_ms": 728.3
+    },
+    "GET /api/v1/employees/c3e8e3a4-c171-4c8b-a5d2-804a11a1276e/risk-history": {
+     "n": 5,
+     "median_ms": 512.0,
+     "p95_ms": 538.8,
+     "max_ms": 543.9
+    },
+    "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12": {
+     "n": 5,
+     "median_ms": 1124.1,
+     "p95_ms": 1129.0,
+     "max_ms": 1143.8
+    },
+    "GET /api/v1/detections/25ac89dc-1c56-40f6-94f3-bf126526c12d": {
+     "n": 5,
+     "median_ms": 486.3,
+     "p95_ms": 509.4,
+     "max_ms": 716.4
+    },
+    "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12/agents": {
+     "n": 5,
+     "median_ms": 717.2,
+     "p95_ms": 717.7,
+     "max_ms": 819.9
+    },
+    "GET /api/v1/alerts": {
+     "n": 5,
+     "median_ms": 446.3,
+     "p95_ms": 450.6,
+     "max_ms": 456.7
+    },
+    "GET /api/v1/alerts/8c12562c-b1b2-4318-b000-a265cc7a1864": {
+     "n": 5,
+     "median_ms": 419.2,
+     "p95_ms": 425.0,
+     "max_ms": 511.8
+    },
+    "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930": {
+     "n": 5,
+     "median_ms": 1045.0,
+     "p95_ms": 1065.4,
+     "max_ms": 1069.1
+    },
+    "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/attack-mappings": {
+     "n": 5,
+     "median_ms": 727.4,
+     "p95_ms": 729.8,
+     "max_ms": 785.6
+    },
+    "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/recommendations": {
+     "n": 5,
+     "median_ms": 794.0,
+     "p95_ms": 825.9,
+     "max_ms": 843.2
+    },
+    "GET /api/v1/audit-logs": {
+     "n": 5,
+     "median_ms": 197.5,
+     "p95_ms": 208.6,
+     "max_ms": 292.7
+    },
+    "GET /api/v1/frameworks/attack/T1052.001": {
+     "n": 5,
+     "median_ms": 6.2,
+     "p95_ms": 6.3,
+     "max_ms": 58.9
+    },
+    "GET /api/v1/frameworks/nist/sp800_53r5:MP-7": {
+     "n": 5,
+     "median_ms": 6.5,
+     "p95_ms": 7.0,
+     "max_ms": 400.4
+    },
+    "POST /api/v1/investigations": {
+     "cold_ms": 1432.7,
+     "retrospective_ms": 1388.0,
+     "warm_cache_ms": 983.9,
+     "service_load_sec": 0.49
+    }
+   },
+   "note": "service-path live tests; not user-RLS evidence"
+  }
+ },
+ "totals": {
+  "PASS": 94,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "DEFERRED": 2
+ },
+ "by_category": {
+  "synthetic_unit": {
+   "PASS": 71,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "supabase_live_user": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 2
+  },
+  "cert_integration": {
+   "PASS": 6,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "supabase_live_service": {
+   "PASS": 17,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  }
+ },
+ "regression_earlier_phases": {
+  "run": "2026-12-17, after installing the Phase 9 packages",
+  "suites": {
+   "test_input_validation": {
+    "note": "17 [PASS] lines, 0 failures",
+    "exit_code": 0,
+    "seconds": 10,
+    "pass": 17,
+    "fail": 0,
+    "blocked": 0
+   },
+   "test_tabular_models": {
+    "note": "prints 'OK:' lines; 3 checks, 0 failures",
+    "exit_code": 0,
+    "seconds": 11,
+    "pass": 3,
+    "fail": 0,
+    "blocked": 0
+   },
+   "test_detection_pipeline": {
+    "pass": 8,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 38
+   },
+   "test_behavioral_memory": {
+    "pass": 18,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 97
+   },
+   "test_ueba": {
+    "pass": 19,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 168
+   },
+   "test_semantic_memory": {
+    "pass": 17,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 42
+   },
+   "test_supabase": {
+    "pass": 47,
+    "fail": 0,
+    "blocked": 11,
+    "exit_code": 0,
+    "seconds": 55
+   },
+   "test_risk_scoring": {
+    "pass": 27,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 2
+   },
+   "test_risk_temporal": {
+    "pass": 10,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 1
+   },
+   "test_risk_integration": {
+    "pass": 21,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "note": "first regression run: 20 pass / 1 fail. The failure was a stale test pin (expected exactly 11 tables in aura_storage_usage; 005/006 legitimately added 6). Test changed to require the 11 post-004 tables; re-run 21/21"
+   },
+   "test_llm_router": {
+    "pass": 27,
+    "fail": 0,
+    "blocked": 3,
+    "exit_code": 0,
+    "seconds": 6
+   },
+   "test_llm_security": {
+    "pass": 33,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 33
+   },
+   "test_agents": {
+    "pass": 21,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 53
+   },
+   "test_agent_consensus": {
+    "pass": 19,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 58
+   },
+   "test_agent_orchestration": {
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "exit_code": 0,
+    "seconds": 61
+   },
+   "test_agent_persistence": {
+    "pass": 10,
+    "fail": 0,
+    "blocked": 5,
+    "exit_code": 0,
+    "seconds": 46
+   },
+   "test_event_store": {
+    "pass": 17,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 26
+   },
+   "test_timeline_builder": {
+    "pass": 26,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 6
+   },
+   "test_sequence_patterns": {
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 4
+   },
+   "test_attack_mapping": {
+    "pass": 18,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 6
+   },
+   "test_nist_recommendations": {
+    "pass": 11,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 7
+   },
+   "test_framework_narrative": {
+    "pass": 10,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 5
+   },
+   "test_timeline_persistence": {
+    "pass": 8,
+    "fail": 0,
+    "blocked": 4,
+    "deferred": 1,
+    "exit_code": 0,
+    "seconds": 65
+   },
+   "test_phase8_review": {
+    "pass": 14,
+    "fail": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "exit_code": 0,
+    "seconds": 41
+   }
+  },
+  "totals": {
+   "pass": 429,
+   "fail": 0,
+   "blocked": 23,
+   "deferred": 1
+  },
+  "blocked_explained": {
+   "test_supabase": "11 identity tests (deferred: no Auth accounts)",
+   "test_llm_router": "3 external-API checks (not authorized)",
+   "test_agent_persistence": "4 live 005 checks (offline run without --live; all passed live in Phase 7a) + 1 deferred identity set",
+   "test_timeline_persistence": "4 live checks (offline run; passed in Phase 8 with --live) + 1 deferred identity set"
+  }
+ },
+ "sql_local_validation": {
+  "script": "scripts/validate_migrations_local.py",
+  "passed": 329,
+  "total": 329,
+  "failed": 0,
+  "groups": {
+   "existing": 55,
+   "new": 56,
+   "004": 48,
+   "005": 56,
+   "006": 73,
+   "007": 7,
+   "008": 34
+  },
+  "note": "PostgreSQL 17.5 with simulated JWT claims; pgvector not validated locally",
+  "migration_008_sha256": "63f6d373c063893da0406ef992b7ec25b5ea0c59053e33e9efcf2d4aa77cd6da",
+  "migration_008_regression_check": "15 fail-closed checks run against the earlier 008 draft: 11 failed (incl. NULL-role reopen allowed, forged service_role claim bypass)",
+  "migration_008_prosrc_md5": "34dbd5a7abca69670b03ae1cccb51329"
+ },
+ "live_invariance": {
+  "artifact": "reports/live_invariance_phase9.json",
+  "all_unchanged": true,
+  "unchanged": "671 risk assessments (fingerprint), 24 alerts (fingerprint, all open), 3,355 agent/consensus rows, 12 timelines, 33 mappings, 187 recommendations, model and config file hashes",
+  "expected_fixture_changes": {
+   "audit_logs_added_since_phase7a_snapshot": 109,
+   "phase8_persistence": 35,
+   "phase9_api_live_fixture (aura-phase9-livetest + api-livetest:admin)": 30,
+   "phase5_test_supabase_live_selftest (regression run)": 16,
+   "llm_invocations": "1 row from the Phase 7a append-only self-test",
+   "note": "35 Phase 8 persistence + 74 self-test rows (aura-phase9-livetest 30, api-livetest:admin 12, aura-selftest 32); self-test records are deleted in their own namespaces, only append-only audit rows remain"
+  }
+ },
+ "security_validation_complete": false,
+ "security_validation_note": "11 identity-based live authorization tests are DEFERRED (no Supabase Auth test accounts). Service-role live tests (category supabase_live_service) are not user-RLS evidence.",
+ "migration_008_live": {
+  "deployed_by": "user (SQL Editor), 2026-12-17",
+  "sha256": "63f6d373c063893da0406ef992b7ec25b5ea0c59053e33e9efcf2d4aa77cd6da",
+  "verified_live": [
+   "trigger trg_alerts_transition installed",
+   "earlier alerts triggers and 10 constraints present",
+   "service_role+claim may make any transition (pipeline unblocked)",
+   "anon status update refused (42501)",
+   "test_supabase live 47/0 (11 deferred)",
+   "test_risk_integration live 21/0"
+  ],
+  "pending_user_query": "scripts/sql/verify_008_readonly.sql (SECURITY INVOKER, EXECUTE privileges, body md5, alerts policies/grants, 007 definition)",
+  "not_tested_live": "refusal of real signed-in users (needs Supabase Auth test accounts)"
+ }
+}

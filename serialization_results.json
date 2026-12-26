@@ -1,0 +1,916 @@
+{
+  "dataset": "mdhuzaifa12/CERT-SLM-Dataset-v1",
+  "collection": {
+    "scanned": 9467,
+    "max_scan": 150000,
+    "missing_invalid": 0,
+    "scenario_values": [
+      0,
+      1,
+      2
+    ],
+    "normal_collected": 50,
+    "suspicious_collected": 50,
+    "target_normal": 50,
+    "target_suspicious": 50,
+    "insufficient_suspicious": false
+  },
+  "feature_columns_used": [
+    "logon_count",
+    "logoff_count",
+    "after_hours_logon",
+    "weekend_logon",
+    "distinct_pcs",
+    "usb_connect",
+    "usb_disconnect",
+    "usb_connect_after_hours",
+    "http_visits",
+    "http_after_hours",
+    "http_job_sites",
+    "http_leak_sites",
+    "http_cloud_storage",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "label_mappings": {
+    "text": {
+      "normal": 4622,
+      "suspicious": 31327
+    },
+    "numeric": {
+      "normal": 15,
+      "suspicious": 16
+    }
+  },
+  "max_seq_len": 128,
+  "format_results": {
+    "key_value": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.23679999999999998,
+          "pr_auc": 0.41309031591036055,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6343128895759582,
+            "std": 0.04547280659227857,
+            "min": 0.5540871024131775,
+            "max": 0.783341646194458,
+            "median": 0.6324389576911926
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.10887784699993062,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.534,
+          "pr_auc": 0.5643143824754464,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6065495252609253,
+            "std": 0.0031501733354970924,
+            "min": 0.5941967964172363,
+            "max": 0.6141509413719177,
+            "median": 0.6065414547920227
+          },
+          "near_constant_scores": true,
+          "avg_inference_time_sec": 0.10887784699993062,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 31327,
+          "token": " suspicious",
+          "logit": 3.009
+        },
+        {
+          "token_id": 4622,
+          "token": " normal",
+          "logit": 2.245
+        },
+        {
+          "token_id": 62446,
+          "token": "withdraw",
+          "logit": 0.3197
+        },
+        {
+          "token_id": 67055,
+          "token": "nage",
+          "logit": -0.0921
+        },
+        {
+          "token_id": 71328,
+          "token": " LAP",
+          "logit": -0.1783
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    },
+    "csv": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.33999999999999997,
+          "pr_auc": 0.43425284548624465,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.7701347076892853,
+            "std": 0.010559563467446617,
+            "min": 0.7466707825660706,
+            "max": 0.8246033191680908,
+            "median": 0.7704056799411774
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.12284582799999043,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.2452,
+          "pr_auc": 0.4598838639582454,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6043603247404099,
+            "std": 0.0033108224986652516,
+            "min": 0.5958328247070312,
+            "max": 0.6150071024894714,
+            "median": 0.604319304227829
+          },
+          "near_constant_scores": true,
+          "avg_inference_time_sec": 0.12284582799999043,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 31327,
+          "token": " suspicious",
+          "logit": 3.2777
+        },
+        {
+          "token_id": 4622,
+          "token": " normal",
+          "logit": 2.0689
+        },
+        {
+          "token_id": 62446,
+          "token": "withdraw",
+          "logit": 0.2825
+        },
+        {
+          "token_id": 67055,
+          "token": "nage",
+          "logit": -0.1229
+        },
+        {
+          "token_id": 71328,
+          "token": " LAP",
+          "logit": -0.1731
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    },
+    "space_separated": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.4844,
+          "pr_auc": 0.5891402291304771,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.7701273649930954,
+            "std": 0.01883730905384512,
+            "min": 0.7244411110877991,
+            "max": 0.8248398303985596,
+            "median": 0.7724153101444244
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.03940638299998682,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.2636,
+          "pr_auc": 0.4714636710547153,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6066235768795013,
+            "std": 0.005284465661641676,
+            "min": 0.5904923677444458,
+            "max": 0.625194251537323,
+            "median": 0.6066572666168213
+          },
+          "near_constant_scores": true,
+          "avg_inference_time_sec": 0.03940638299998682,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 31327,
+          "token": " suspicious",
+          "logit": 3.5452
+        },
+        {
+          "token_id": 4622,
+          "token": " normal",
+          "logit": 2.2804
+        },
+        {
+          "token_id": 62446,
+          "token": "withdraw",
+          "logit": 0.0472
+        },
+        {
+          "token_id": 67055,
+          "token": "nage",
+          "logit": -0.3286
+        },
+        {
+          "token_id": 71328,
+          "token": " LAP",
+          "logit": -0.3434
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    },
+    "compact_json": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.1844,
+          "pr_auc": 0.3974859261824393,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.626348791718483,
+            "std": 0.04976816270126715,
+            "min": 0.5344911813735962,
+            "max": 0.7786797285079956,
+            "median": 0.6307546496391296
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.09068736399996852,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.6164000000000001,
+          "pr_auc": 0.5953990458087389,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6072652715444565,
+            "std": 0.0030277401939139046,
+            "min": 0.5959251523017883,
+            "max": 0.6140314340591431,
+            "median": 0.6074119508266449
+          },
+          "near_constant_scores": true,
+          "avg_inference_time_sec": 0.09068736399996852,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 31327,
+          "token": " suspicious",
+          "logit": 3.0214
+        },
+        {
+          "token_id": 4622,
+          "token": " normal",
+          "logit": 2.2483
+        },
+        {
+          "token_id": 62446,
+          "token": "withdraw",
+          "logit": 0.3126
+        },
+        {
+          "token_id": 67055,
+          "token": "nage",
+          "logit": -0.0932
+        },
+        {
+          "token_id": 71328,
+          "token": " LAP",
+          "logit": -0.1668
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    },
+    "colon_separated": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.08280000000000001,
+          "pr_auc": 0.326699990571488,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.7515664356946945,
+            "std": 0.038247978227229994,
+            "min": 0.6543394327163696,
+            "max": 0.8132812976837158,
+            "median": 0.7641339004039764
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.0979761459999645,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.3856,
+          "pr_auc": 0.4675394041304035,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6021540367603302,
+            "std": 0.0031514414580985912,
+            "min": 0.595658540725708,
+            "max": 0.6105433702468872,
+            "median": 0.6016101241111755
+          },
+          "near_constant_scores": true,
+          "avg_inference_time_sec": 0.0979761459999645,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 31327,
+          "token": " suspicious",
+          "logit": 3.5518
+        },
+        {
+          "token_id": 4622,
+          "token": " normal",
+          "logit": 2.0803
+        },
+        {
+          "token_id": 62446,
+          "token": "withdraw",
+          "logit": 0.1489
+        },
+        {
+          "token_id": 67055,
+          "token": "nage",
+          "logit": -0.2542
+        },
+        {
+          "token_id": 91733,
+          "token": "lık",
+          "logit": -0.3257
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    },
+    "structured_prompt": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.1952,
+          "pr_auc": 0.3716082543338058,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6457442122697831,
+            "std": 0.060771011824440606,
+            "min": 0.5253675580024719,
+            "max": 0.8057323098182678,
+            "median": 0.6495349705219269
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.14960813800000325,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.656,
+          "pr_auc": 0.6215867539614044,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 0,
+            "tp": 50
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "prediction_distribution": {
+            "predicted_normal": 0,
+            "predicted_suspicious": 100
+          },
+          "single_class_prediction": true,
+          "suspicious_score_distribution": {
+            "mean": 0.6066846597194672,
+            "std": 0.003952839536930225,
+            "min": 0.5997796654701233,
+            "max": 0.616472601890564,
+            "median": 0.6062580645084381
+          },
+          "near_constant_scores": true,
+          "avg_inference_time_sec": 0.14960813800000325,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 31327,
+          "token": " suspicious",
+          "logit": 3.2694
+        },
+        {
+          "token_id": 4622,
+          "token": " normal",
+          "logit": 2.4749
+        },
+        {
+          "token_id": 62446,
+          "token": "withdraw",
+          "logit": 0.1325
+        },
+        {
+          "token_id": 67055,
+          "token": "nage",
+          "logit": -0.2719
+        },
+        {
+          "token_id": 71328,
+          "token": " LAP",
+          "logit": -0.3462
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    },
+    "qwen_chat_template": {
+      "mapping_metrics": {
+        "text": {
+          "error": "no valid samples"
+        },
+        "numeric": {
+          "error": "no valid samples"
+        }
+      },
+      "sample_top_tokens": null,
+      "n_valid": 0,
+      "n_rejected": 100
+    },
+    "raw_no_suffix": {
+      "mapping_metrics": {
+        "text": {
+          "n_samples": 100,
+          "accuracy": 0.51,
+          "precision": 1.0,
+          "recall": 0.02,
+          "f1": 0.0392156862745098,
+          "balanced_accuracy": 0.51,
+          "roc_auc": 0.44120000000000004,
+          "pr_auc": 0.5129086147422897,
+          "confusion_matrix": {
+            "tn": 50,
+            "fp": 0,
+            "fn": 49,
+            "tp": 1
+          },
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.98,
+          "prediction_distribution": {
+            "predicted_normal": 99,
+            "predicted_suspicious": 1
+          },
+          "single_class_prediction": false,
+          "suspicious_score_distribution": {
+            "mean": 0.43687441021203993,
+            "std": 0.029097723297544134,
+            "min": 0.42158475518226624,
+            "max": 0.7196673154830933,
+            "median": 0.43373288214206696
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.11487698900000395,
+          "n_valid": 100,
+          "n_rejected": 0
+        },
+        "numeric": {
+          "n_samples": 100,
+          "accuracy": 0.49,
+          "precision": 0.494949494949495,
+          "recall": 0.98,
+          "f1": 0.6577181208053692,
+          "balanced_accuracy": 0.49,
+          "roc_auc": 0.4792,
+          "pr_auc": 0.49680365937309373,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 50,
+            "fn": 1,
+            "tp": 49
+          },
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.02,
+          "prediction_distribution": {
+            "predicted_normal": 1,
+            "predicted_suspicious": 99
+          },
+          "single_class_prediction": false,
+          "suspicious_score_distribution": {
+            "mean": 0.8023279991745949,
+            "std": 0.045321722011723235,
+            "min": 0.3516775071620941,
+            "max": 0.8104365468025208,
+            "median": 0.8070572912693024
+          },
+          "near_constant_scores": false,
+          "avg_inference_time_sec": 0.11487698900000395,
+          "n_valid": 100,
+          "n_rejected": 0
+        }
+      },
+      "sample_top_tokens": [
+        {
+          "token_id": 19936,
+          "token": "mir",
+          "logit": 1.9976
+        },
+        {
+          "token_id": 29165,
+          "token": "vari",
+          "logit": 1.9557
+        },
+        {
+          "token_id": 8190,
+          "token": ",:",
+          "logit": 1.9434
+        },
+        {
+          "token_id": 24859,
+          "token": " Serializable",
+          "logit": 1.7967
+        },
+        {
+          "token_id": 24329,
+          "token": "NSArray",
+          "logit": 1.7651
+        }
+      ],
+      "n_valid": 100,
+      "n_rejected": 0
+    }
+  },
+  "ranking": [
+    {
+      "format": "space_separated",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.5303019500925963
+    },
+    {
+      "format": "raw_no_suffix",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.5048561370576917
+    },
+    {
+      "format": "structured_prompt",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.49659750414760506
+    },
+    {
+      "format": "compact_json",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.4964424859955891
+    },
+    {
+      "format": "key_value",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.48870234919290345
+    },
+    {
+      "format": "csv",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.44706835472224504
+    },
+    {
+      "format": "colon_separated",
+      "avg_balanced_accuracy": 0.5,
+      "avg_pr_auc": 0.39711969735094577
+    }
+  ],
+  "best_format": "space_separated",
+  "sensitivity_test": {
+    "format_used": "space_separated",
+    "baseline_feature_row": {
+      "logon_count": 1,
+      "logoff_count": 1,
+      "after_hours_logon": 0,
+      "weekend_logon": 0,
+      "distinct_pcs": 1,
+      "usb_connect": 0,
+      "usb_disconnect": 0,
+      "usb_connect_after_hours": 0,
+      "http_visits": 143,
+      "http_after_hours": 7,
+      "http_job_sites": 1,
+      "http_leak_sites": 0,
+      "http_cloud_storage": 4,
+      "day_of_week": 0,
+      "is_weekend": 0
+    },
+    "baseline_scores": {
+      "text": {
+        "normal_score": 0.2201,
+        "suspicious_score": 0.7799
+      },
+      "numeric": {
+        "normal_score": 0.3884,
+        "suspicious_score": 0.6116
+      }
+    },
+    "perturbations": [
+      {
+        "feature": "after_hours_logon",
+        "original_value": 0,
+        "modified_value": 1,
+        "scores": {
+          "text": {
+            "normal_score": 0.1939,
+            "suspicious_score": 0.8061
+          },
+          "numeric": {
+            "normal_score": 0.3878,
+            "suspicious_score": 0.6122
+          }
+        },
+        "suspicious_score_delta": {
+          "text": 0.0262,
+          "numeric": 0.0006
+        }
+      },
+      {
+        "feature": "usb_connect_after_hours",
+        "original_value": 0,
+        "modified_value": 3,
+        "scores": {
+          "text": {
+            "normal_score": 0.2477,
+            "suspicious_score": 0.7523
+          },
+          "numeric": {
+            "normal_score": 0.3896,
+            "suspicious_score": 0.6104
+          }
+        },
+        "suspicious_score_delta": {
+          "text": -0.0276,
+          "numeric": -0.0012
+        }
+      },
+      {
+        "feature": "http_leak_sites",
+        "original_value": 0,
+        "modified_value": 5,
+        "scores": {
+          "text": {
+            "normal_score": 0.2526,
+            "suspicious_score": 0.7474
+          },
+          "numeric": {
+            "normal_score": 0.3902,
+            "suspicious_score": 0.6098
+          }
+        },
+        "suspicious_score_delta": {
+          "text": -0.0325,
+          "numeric": -0.0018
+        }
+      },
+      {
+        "feature": "http_cloud_storage",
+        "original_value": 4,
+        "modified_value": 15,
+        "scores": {
+          "text": {
+            "normal_score": 0.2608,
+            "suspicious_score": 0.7392
+          },
+          "numeric": {
+            "normal_score": 0.3875,
+            "suspicious_score": 0.6125
+          }
+        },
+        "suspicious_score_delta": {
+          "text": -0.0407,
+          "numeric": 0.0009
+        }
+      }
+    ],
+    "note": "The dataset does not contain external-email or file-transfer-count features (no 'email', 'file_copy', or similar columns exist in the schema: user, date, logon_count, logoff_count, after_hours_logon, weekend_logon, distinct_pcs, usb_connect, usb_disconnect, usb_connect_after_hours, http_visits, http_after_hours, http_job_sites, http_leak_sites, http_cloud_storage, day_of_week, is_weekend, label, scenario). Sensitivity testing therefore uses only features that actually exist: after_hours_logon, usb_connect_after_hours, http_leak_sites, http_cloud_storage."
+  },
+  "note": "No training script, notebook, or serialization template exists anywhere in this project. All serialization formats tested here are experimental candidates authored for this probe, not a confirmed reproduction of CERT-SLM-v1's original training-time text format."
+}

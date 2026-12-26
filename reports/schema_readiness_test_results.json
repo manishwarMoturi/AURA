@@ -1,0 +1,133 @@
+{
+ "tests": [
+  {
+   "name": "CRLF-stored bodies and the extensions.vector signature are accepted",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": "ok"
+  },
+  {
+   "name": "LF-stored bodies are accepted too",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": "ok"
+  },
+  {
+   "name": "a one-character body change is drift even with CRLF line endings",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": [
+    "body differs aura_submit_decision(uuid)"
+   ]
+  },
+  {
+   "name": "mixed line endings (not an all-LF or all-CRLF form of the reviewed body) are drift",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": [
+    "body differs aura_is_service()"
+   ]
+  },
+  {
+   "name": "a live function that still takes real[] (not extensions.vector) is drift",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": [
+    "missing match_behavioral_memory(extensions.vector,text,date)",
+    "unexpected function match_behavioral_memory(real[],text,date)"
+   ]
+  },
+  {
+   "name": "SECURITY DEFINER, search_path and EXECUTE privilege changes on any function are drift",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": {
+    "security_definer": "drift",
+    "config": "drift",
+    "anon_execute": "drift",
+    "service_execute": "drift",
+    "authenticated_execute": "drift"
+   }
+  },
+  {
+   "name": "an unexpected extra function, missing policy, extra policy or RLS change is drift",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": {
+    "extra_function": [
+     "unexpected function aura_backdoor(uuid)"
+    ],
+    "missing_policy": [
+     "missing policy alerts.alerts_select"
+    ],
+    "extra_policy": [
+     "unexpected policy alerts.alerts_update_anything"
+    ],
+    "rls_disabled": [
+     "rls disabled on alert_decisions"
+    ]
+   }
+  },
+  {
+   "name": "missing security controls are incompatible regardless of the manifest",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": {
+    "status_maintenance_guard": "incompatible",
+    "config_publication_frozen": "incompatible",
+    "open_privilege": "incompatible",
+    "missing_rpc": "incompatible"
+   }
+  },
+  {
+   "name": "a manifest without line-ending variants still requires the exact recorded md5",
+   "layer": "unit",
+   "status": "PASS",
+   "detail": 13
+  },
+  {
+   "name": "live Supabase report vs the reviewed local manifest: ok",
+   "layer": "live_readonly",
+   "status": "PASS",
+   "detail": {
+    "status": "ok",
+    "problems": [],
+    "drift": [],
+    "compared_with_local_manifest": true,
+    "environment": "deployed"
+   }
+  },
+  {
+   "name": "live report: the CRLF acceptance is what makes it pass (raw md5 comparison would not)",
+   "layer": "live_readonly",
+   "status": "PASS",
+   "detail": {
+    "functions_differing_only_in_line_endings": 26,
+    "examples": [
+     "aura_audit_row()",
+     "aura_is_service()",
+     "aura_audit_actor()",
+     "aura_audit_config()",
+     "aura_current_role()"
+    ]
+   }
+  },
+  {
+   "name": "tampered copies of the live report are refused (body, definer, anon grant, guard, extra function)",
+   "layer": "live_readonly",
+   "status": "PASS",
+   "detail": {
+    "rpc_body": "drift",
+    "helper_body_001_008": "drift",
+    "rpc_not_definer": "drift",
+    "helper_anon_execute": "drift",
+    "guard_missing": "incompatible",
+    "extra_function": "drift",
+    "policy_removed": "drift"
+   }
+  }
+ ],
+ "PASS": 12,
+ "FAIL": 0,
+ "BLOCKED": 0
+}

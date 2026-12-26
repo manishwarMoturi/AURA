@@ -1,0 +1,136 @@
+{
+ "attack_version": "20.1",
+ "attack_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+ "mapping_table_version": "attack_mapping_table_v1.1",
+ "rules": [
+  {
+   "rule_id": "M-USB-01",
+   "observed_if_candidate": "Files were recorded as copied to removable media while a USB connection was open on the same computer.",
+   "required_unobserved": [
+    "authorisation status of the copy",
+    "identity and ownership of the device",
+    "file names, contents and sensitivity",
+    "whether the data left organisational control"
+   ],
+   "limitations": [
+    "CERT device records carry no device identifier.",
+    "Copying files to removable media is common in ordinary work."
+   ],
+   "technique_id": "T1052.001",
+   "technique_name": "Exfiltration over USB",
+   "tactics": [
+    "exfiltration"
+   ],
+   "is_subtechnique": true,
+   "reference_url": "https://attack.mitre.org/techniques/T1052/001",
+   "official_description_first_paragraph": "Adversaries may attempt to exfiltrate data over a USB connected physical device. In certain circumstances, such as an air-gapped network compromise, exfiltration could occur via a USB device introduced by a user. The USB device could be used as the final exfiltration point or to hop between otherwise disconnected systems.(Citation: A USB data exfiltration case study)",
+   "subset_detection_time_counts": {
+    "candidate_mapping": 77,
+    "context_only": 0,
+    "no_mapping": 21
+   }
+  },
+  {
+   "rule_id": "M-STAGE-01",
+   "required_unobserved": [
+    "files collected into a local directory or archive before transfer",
+    "local file creation / file paths"
+   ],
+   "limitations": [
+    "CERT file.csv records only copies to removable media, without paths; ordinary copying is not staging."
+   ],
+   "technique_id": "T1074.001",
+   "technique_name": "Local Data Staging",
+   "tactics": [
+    "collection"
+   ],
+   "is_subtechnique": true,
+   "reference_url": "https://attack.mitre.org/techniques/T1074/001",
+   "official_description_first_paragraph": "Adversaries may stage collected data in a central location or directory on the local system prior to Exfiltration. Data may be kept in separate files or combined into one file through techniques such as [Archive Collected Data](https://attack.mitre.org/techniques/T1560). Interactive command shells may be used, and common functionality within [cmd](https://attack.mitre.org/software/S0106) and bash may be used to copy data into a staging location.",
+   "subset_detection_time_counts": {
+    "candidate_mapping": 0,
+    "context_only": 0,
+    "no_mapping": 77
+   }
+  },
+  {
+   "rule_id": "M-CLOUD-01",
+   "observed_if_context": "A cloud-storage-category website was visited close in time to a removable-media copy.",
+   "required_unobserved": [
+    "an upload or transfer to the service",
+    "what was transferred",
+    "the request method / bytes sent"
+   ],
+   "limitations": [
+    "The web log records visits, not uploads.",
+    "The cloud-storage category is a URL keyword rule (url_category_fx_v1.1) that is imperfect."
+   ],
+   "technique_id": "T1567.002",
+   "technique_name": "Exfiltration to Cloud Storage",
+   "tactics": [
+    "exfiltration"
+   ],
+   "is_subtechnique": true,
+   "reference_url": "https://attack.mitre.org/techniques/T1567/002",
+   "official_description_first_paragraph": "Adversaries may exfiltrate data to a cloud storage service rather than over their primary command and control channel. Cloud storage services allow for the storage, edit, and retrieval of data from a remote cloud storage server over the Internet.",
+   "subset_detection_time_counts": {
+    "candidate_mapping": 0,
+    "context_only": 6,
+    "no_mapping": 219
+   }
+  },
+  {
+   "rule_id": "M-EMAIL-01",
+   "observed_if_context": "An email with attachments to an external recipient followed USB or removable-media activity within the rule window.",
+   "required_unobserved": [
+    "a link between the copied files and the attachments",
+    "attachment names and contents",
+    "a non-standard transfer protocol"
+   ],
+   "limitations": [
+    "External email with attachments is common in ordinary work.",
+    "Email is the organisation's normal channel; the data shows no alternative protocol."
+   ],
+   "technique_id": "T1048",
+   "technique_name": "Exfiltration Over Alternative Protocol",
+   "tactics": [
+    "exfiltration"
+   ],
+   "is_subtechnique": false,
+   "reference_url": "https://attack.mitre.org/techniques/T1048",
+   "official_description_first_paragraph": "Adversaries may steal data by exfiltrating it over a different protocol than that of the existing command and control channel. The data may also be sent to an alternate network location from the main command and control server.",
+   "subset_detection_time_counts": {
+    "candidate_mapping": 0,
+    "context_only": 28,
+    "no_mapping": 340
+   }
+  },
+  {
+   "rule_id": "M-ACCT-01",
+   "required_unobserved": [
+    "use of another person's credentials",
+    "which computers are assigned to the employee",
+    "authentication anomalies"
+   ],
+   "limitations": [
+    "After-hours logons and use of several computers are common and do not by themselves indicate account misuse."
+   ],
+   "technique_id": "T1078",
+   "technique_name": "Valid Accounts",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ],
+   "is_subtechnique": false,
+   "reference_url": "https://attack.mitre.org/techniques/T1078",
+   "official_description_first_paragraph": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop.(Citation: volexity_0day_sophos_FW) Compromised credentials may also grant an adversary increased privilege to specific systems or access to restricted areas of the network. Adversaries may choose not to use malware or tools in conjunction with the legitimate access those credentials provide to make it harder to detect their presence.",
+   "subset_detection_time_counts": {
+    "candidate_mapping": 0,
+    "context_only": 0,
+    "no_mapping": 129
+   }
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+  "assumptions": {
+    "working_hours": "8:00-17:00, after-hours otherwise",
+    "timezone": "naive, no conversion applied (source has no tz info)",
+    "url_categorization": "Simple substring keyword heuristic on the URL field. This is NOT the original categorization rule (unknown/unrecoverable) — it is this project's own approximation, documented as such.",
+    "day_of_week_convention": "pandas .dt.dayofweek: Monday=0 ... Sunday=6 (assumption, not verified against HF encoding)"
+  },
+  "n_user_days_extracted": 986,
+  "data_source_limitation": "Extracted only from the 70 known-insider observable event files, which contain exclusively flagged events on a subset of their incident days, not full daily activity logs for any user. This is NOT a valid general-population daily feature extraction.",
+  "distribution_comparison": {
+    "logon_count": {
+      "hf_training_distribution": {
+        "mean": 1.4357530746440816,
+        "median": 1.0,
+        "max": 9.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.10040567951318459,
+        "median": 0.0,
+        "max": 2.0
+      },
+      "mean_ratio_extracted_over_hf": 0.06993241476294579
+    },
+    "logoff_count": {
+      "hf_training_distribution": {
+        "mean": 1.1775647682042083,
+        "median": 1.0,
+        "max": 8.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.10040567951318459,
+        "median": 0.0,
+        "max": 2.0
+      },
+      "mean_ratio_extracted_over_hf": 0.085265526130086
+    },
+    "after_hours_logon": {
+      "hf_training_distribution": {
+        "mean": 0.4294478187391429,
+        "median": 0.0,
+        "max": 8.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.10040567951318459,
+        "median": 0.0,
+        "max": 2.0
+      },
+      "mean_ratio_extracted_over_hf": 0.23380181510288087
+    },
+    "weekend_logon": {
+      "hf_training_distribution": {
+        "mean": 0.03690127449906627,
+        "median": 0.0,
+        "max": 8.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.007099391480730223,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "mean_ratio_extracted_over_hf": 0.19238878811380516
+    },
+    "distinct_pcs": {
+      "hf_training_distribution": {
+        "mean": 1.1659677001204765,
+        "median": 1.0,
+        "max": 7.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 1.0608519269776877,
+        "median": 1.0,
+        "max": 6.0
+      },
+      "mean_ratio_extracted_over_hf": 0.909846753789211
+    },
+    "usb_connect": {
+      "hf_training_distribution": {
+        "mean": 0.6110566571884493,
+        "median": 0.0,
+        "max": 14.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 1.4137931034482758,
+        "median": 0.0,
+        "max": 12.0
+      },
+      "mean_ratio_extracted_over_hf": 2.3136857880794897
+    },
+    "usb_disconnect": {
+      "hf_training_distribution": {
+        "mean": 0.607202520993258,
+        "median": 0.0,
+        "max": 14.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 1.4107505070993915,
+        "median": 0.0,
+        "max": 12.0
+      },
+      "mean_ratio_extracted_over_hf": 2.3233607541544705
+    },
+    "usb_connect_after_hours": {
+      "hf_training_distribution": {
+        "mean": 0.04485077699662971,
+        "median": 0.0,
+        "max": 10.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.24239350912778904,
+        "median": 0.0,
+        "max": 6.0
+      },
+      "mean_ratio_extracted_over_hf": 5.404443921807722
+    },
+    "http_visits": {
+      "hf_training_distribution": {
+        "mean": 85.38910970840271,
+        "median": 95.0,
+        "max": 475.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 3.9148073022312375,
+        "median": 3.0,
+        "max": 10.0
+      },
+      "mean_ratio_extracted_over_hf": 0.045846681334423156
+    },
+    "http_after_hours": {
+      "hf_training_distribution": {
+        "mean": 4.970187286064248,
+        "median": 0.0,
+        "max": 322.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.5405679513184585,
+        "median": 0.0,
+        "max": 5.0
+      },
+      "mean_ratio_extracted_over_hf": 0.10876208887221211
+    },
+    "http_job_sites": {
+      "hf_training_distribution": {
+        "mean": 2.7007956434397196,
+        "median": 0.0,
+        "max": 287.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 1.6754563894523327,
+        "median": 1.0,
+        "max": 8.0
+      },
+      "mean_ratio_extracted_over_hf": 0.6203565951100543
+    },
+    "http_leak_sites": {
+      "hf_training_distribution": {
+        "mean": 7.070537624271631e-05,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.06997971602434078,
+        "median": 0.0,
+        "max": 2.0
+      },
+      "mean_ratio_extracted_over_hf": 989.7368452451975
+    },
+    "http_cloud_storage": {
+      "hf_training_distribution": {
+        "mean": 1.865393600192984,
+        "median": 0.0,
+        "max": 120.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "mean_ratio_extracted_over_hf": 0.0
+    },
+    "day_of_week": {
+      "hf_training_distribution": {
+        "mean": 2.0578051110282365,
+        "median": 2.0,
+        "max": 6.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 2.106490872210953,
+        "median": 2.0,
+        "max": 6.0
+      },
+      "mean_ratio_extracted_over_hf": 1.0236590729227948
+    },
+    "is_weekend": {
+      "hf_training_distribution": {
+        "mean": 0.022018485989937654,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "extracted_from_available_raw_data": {
+        "mean": 0.012170385395537525,
+        "median": 0.0,
+        "max": 1.0
+      },
+      "mean_ratio_extracted_over_hf": 0.5527348883615039
+    }
+  },
+  "conclusion": "Feature means extracted from the available raw data are drastically lower than the HF training distribution for every count-based feature (http_visits, usb_connect, logon_count, etc.), confirming these per-insider observable files are sparse flagged-event excerpts, not complete daily logs. Feature compatibility with the trained models is UNVERIFIED and, based on this evidence, should be assumed INCOMPATIBLE until full general-population raw logs (logon.csv, device.csv, http.csv, email.csv, file.csv) are obtained and the same extraction logic is validated against them."
+}

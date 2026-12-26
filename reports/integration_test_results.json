@@ -1,0 +1,3310 @@
+{
+  "phase": "Supabase integration, persistent behavioral memory, personalised UEBA",
+  "suites": {
+    "supabase": {
+      "summary": {
+        "suite": "supabase",
+        "n_tests": 58,
+        "n_pass": 47,
+        "n_fail": 0,
+        "n_blocked": 11,
+        "by_category": {
+          "synthetic_unit": {
+            "pass": 28,
+            "fail": 0,
+            "blocked": 0
+          },
+          "supabase_live": {
+            "pass": 18,
+            "fail": 0,
+            "blocked": 11
+          },
+          "local_postgres": {
+            "pass": 1,
+            "fail": 0,
+            "blocked": 0
+          }
+        },
+        "elapsed_sec": 60.98,
+        "rss_mb": 642.0
+      },
+      "tests": [
+        {
+          "test": "credentials read from .env; repr/describe never expose keys",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "{'supabase_url': '<set, 40 chars>', 'supabase_secret_key': '<set, 41 chars>', 'db_backend': 'supabase', 'supabase_publishable_key': '<set, 46 chars>', 'database_url': '<missing>'}"
+        },
+        {
+          "test": ".env is git-ignored and .env.example is not",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": ".env ignored=True; .env.example tracked=True"
+        },
+        {
+          "test": "missing credentials raise MissingCredentials",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "MissingCredentials: SUPABASE_URL and/or the requested Supabase key are not set in .env"
+        },
+        {
+          "test": "network failure is retried then raised as DatabaseUnavailable (no secret in message)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "DatabaseUnavailable after retries in 8.0s"
+        },
+        {
+          "test": "SQLSTATE mapping: missing table / 42501 / unique / FK / CHECK",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "{\"PGRST205\": \"SchemaNotReady\", \"42501\": \"PermissionDenied\", \"23505\": \"ConstraintViolation\", \"23503\": \"ConstraintViolation\", \"23514\": \"ConstraintViolation\"}"
+        },
+        {
+          "test": "live connection to Supabase authenticates with the secret key",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "{'authenticated': True, 'schema_ready': True, 'latency_sec': 3.377}"
+        },
+        {
+          "test": "invalid key is rejected and mapped to InvalidCredentials",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "InvalidCredentials: authentication rejected by Supabase (None)."
+        },
+        {
+          "test": "AURA schema present and recognised by PostgREST",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "all 9 AURA tables reachable through PostgREST"
+        },
+        {
+          "test": "schema report: 9 tables with RLS, pgvector, vector(384), HNSW cosine index, RPCs, no anon grants",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "{\"nine_tables\": true, \"rls_all\": true, \"vector_extension\": true, \"embedding_vector384\": true, \"hnsw_cosine\": true, \"rpc_match\": true, \"rpc_storage\": true, \"anon_grants_zero\": true, \"composite_fks\": true, \"no_memory_table_policy\": true}"
+        },
+        {
+          "test": "employee upsert is idempotent (namespaced identity)",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "2 selftest employees after 3 upserts"
+        },
+        {
+          "test": "daily upsert idempotent; a second extraction version coexists without overwrite",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "v1 rows=7 (logons 2), v2 rows=1"
+        },
+        {
+          "test": "server CHECKs reject negative count and day_of_week/date mismatch",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "negative: ConstraintViolation: constraint violation (23514): {'message': 'new ro | dow: ConstraintViolation: constraint violation (23514): {'message': 'new ro"
+        },
+        {
+          "test": "baseline storage + future-history baseline rejected",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "ok row stored (1); leaking row: ConstraintViolation: constraint violation (23514): {'message': 'new row for rela"
+        },
+        {
+          "test": "pgvector insert of real MiniLM embeddings; DB cosine == local cosine",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "5 vectors stored; max |db-local| cosine = 5.96e-08; same ranking=True"
+        },
+        {
+          "test": "RPC filters: future days, other dataset, template and extraction version",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "before 06-03 -> ['2010-06-01', '2010-06-02'] (one row per version only); other dataset -> 0"
+        },
+        {
+          "test": "composite FKs: cross-employee detection and alert rejected",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "detection: ConstraintViolation: constraint violation (23503): {'message': 'insert | alert: ConstraintViolation: constraint violation (23503): {'message': 'insert"
+        },
+        {
+          "test": "alert insert-if-absent preserves analyst status on re-ingestion",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "status after re-ingestion=under_review; alerts=1"
+        },
+        {
+          "test": "RPC feedback cutoff: future feedback invisible to historical replay",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "{\"2010-06-05\": [], \"2010-06-06\": [\"false_positive\"], \"2010-06-30\": [\"true_positive\"], \"2010-06-30 cutoff 06-10\": [\"false_positive\"], \"2010-06-06 cutoff 2030 (clamped)\": [\"false_positive\"]}"
+        },
+        {
+          "test": "audit rows written by triggers (employees/daily/detection/alert status/feedback) with actor header",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "32 selftest audit rows; kinds=[('alerts', 'insert'), ('alerts', 'update'), ('analyst_feedback', 'insert'), ('behavioral_baselines', 'insert'), ('behavioral_memory', 'insert'), ('daily_activity_features', 'insert'), ('daily_activity_features', 'update'), ('detection_results', 'insert'), ('employees', 'insert'), ('employees', 'update')]"
+        },
+        {
+          "test": "audit log: service_role cannot UPDATE or DELETE audit rows",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "update: PermissionDenied: permission denied (42501): {'message': 'pe | delete: PermissionDenied: permission denied (42501): {'message': 'pe"
+        },
+        {
+          "test": "anonymous (publishable key) cannot read AURA tables or call the RPC",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "{\"employees\": \"PermissionDenied\", \"daily_activity_features\": \"PermissionDenied\", \"behavioral_baselines\": \"PermissionDenied\", \"behavioral_memory\": \"PermissionDenied\", \"detection_results\": \"PermissionDenied\", \"alerts\": \"PermissionDenied\", \"analyst_feedback\": \"PermissionDenied\", \"audit_logs\": \"PermissionDenied\", \"aura_user_access\": \"PermissionDenied\", \"rpc\": \"PermissionDenied\"}"
+        },
+        {
+          "test": "storage usage via aura_storage_usage()",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "total=45,244,416 bytes"
+        },
+        {
+          "test": "self-test namespace cleaned up",
+          "category": "supabase_live",
+          "status": "pass",
+          "detail": "selftest employees and cascaded rows deleted (audit rows remain, append-only)"
+        },
+        {
+          "test": "analyst reads only employees of datasets granted to it",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "unauthorised authenticated user (no access row) sees no employee data",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "analyst cannot SELECT behavioral_memory directly (RPC only)",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "analyst same-employee RPC allowed; cross-employee scopes refused",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "analyst RPC with an unauthorised source dataset refused",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "senior analyst with grant may use historical_patterns in its dataset",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "analyst cannot submit feedback as another analyst; own feedback accepted",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "analyst may change alerts.status but not risk_score",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "analyst cannot read or write audit logs",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "auditor reads audit logs but no employee data",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "access-permission changes are audited",
+          "category": "supabase_live",
+          "status": "blocked",
+          "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+        },
+        {
+          "test": "SQL migrations, constraints and RLS validated on real PostgreSQL",
+          "category": "local_postgres",
+          "status": "pass",
+          "detail": "159/159 migration/RLS assertions passed on PostgreSQL 17.5  (pgvector NOT validated locally)"
+        },
+        {
+          "test": "same source_user_id in two datasets -> two employees",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "test": "duplicate daily record (same version) updates in place",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "rows=1"
+        },
+        {
+          "test": "a new extraction version never overwrites the old one; reads are version-filtered",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "v1 row untouched (5 logons), v2 row stored separately (9 logons)"
+        },
+        {
+          "test": "invalid daily row rejected: negative count",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['logon_count=-1 must be a non-negative integer or NULL (stream missing)', 'after_hours_logon > l"
+        },
+        {
+          "test": "invalid daily row rejected: fractional count",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['usb_connect=1.5 must be a non-negative integer or NULL (stream missing)']"
+        },
+        {
+          "test": "invalid daily row rejected: boolean as count",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['usb_connect=True must be a non-negative integer or NULL (stream missing)']"
+        },
+        {
+          "test": "invalid daily row rejected: weekend flag inconsistent",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['is_weekend inconsistent with day_of_week']"
+        },
+        {
+          "test": "invalid daily row rejected: after-hours > logons",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['after_hours_logon > logon_count']"
+        },
+        {
+          "test": "invalid daily row rejected: day_of_week does not match date",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['day_of_week does not match activity_date']"
+        },
+        {
+          "test": "invalid daily row rejected: bad completeness status",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['completeness_status invalid']"
+        },
+        {
+          "test": "unknown employee rejected (foreign key)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: foreign key: employee 973c0a6e-ec20-43b4-a6be-7da9d5f492d4 does not exist"
+        },
+        {
+          "test": "baselines are keyed by extraction version (no mixing / no overwrite)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "two baselines, one per version"
+        },
+        {
+          "test": "BaselineService refuses history that mixes extraction versions",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ValueError: history contains incompatible feature_extraction_version(s) ['selftest_fx_v2']; expected only selftest_fx_v1"
+        },
+        {
+          "test": "detection referencing another employee's daily record is rejected",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: dr_daily_feature_same_employee_date: daily record belongs to another employee or date"
+        },
+        {
+          "test": "detection referencing a daily record of another date is rejected",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: dr_daily_feature_same_employee_date: daily record belongs to another employee or date"
+        },
+        {
+          "test": "detections keyed by extraction/model/threshold version",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "2 -> 4"
+        },
+        {
+          "test": "alert referencing another employee's detection is rejected",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: alerts_detection_same_employee: detection belongs to another employee"
+        },
+        {
+          "test": "alert dated before its activity day is rejected",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: alert created_at precedes its activity date"
+        },
+        {
+          "test": "re-ingestion returns the existing alert and preserves review status and feedback",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "second create returned existing alert; status=under_review"
+        },
+        {
+          "test": "feedback dated before its alert is rejected",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "ConstraintViolation: feedback reviewed_at precedes alert creation"
+        },
+        {
+          "test": "local audit emulation covers ingestion, detection, alert status change and feedback",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "{\"employees\": [\"insert\"], \"daily_activity_features\": [\"insert\", \"update\"], \"behavioral_baselines\": [\"insert\"], \"detection_results\": [\"insert\"], \"alerts\": [\"insert\", \"update\"], \"analyst_feedback\": [\"insert\"]}"
+        },
+        {
+          "test": "storage usage estimate available",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "local JSON payload estimate (no Postgres overhead/indexes)"
+        },
+        {
+          "test": "no Supabase key appears in any report, log or local snapshot",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "files containing a key: []"
+        }
+      ],
+      "live_connection": {
+        "authenticated": true,
+        "schema_ready": true,
+        "latency_sec": 3.377
+      },
+      "live_tables": {
+        "employees": "ok",
+        "daily_activity_features": "ok",
+        "behavioral_baselines": "ok",
+        "behavioral_memory": "ok",
+        "detection_results": "ok",
+        "alerts": "ok",
+        "analyst_feedback": "ok",
+        "audit_logs": "ok",
+        "aura_user_access": "ok"
+      },
+      "schema_ready": true,
+      "live_schema_report": {
+        "tables": {
+          "alerts": true,
+          "employees": true,
+          "audit_logs": true,
+          "analyst_feedback": true,
+          "aura_user_access": true,
+          "behavioral_memory": true,
+          "detection_results": true,
+          "behavioral_baselines": true,
+          "daily_activity_features": true
+        },
+        "indexes": [
+          "alerts_one_per_detection",
+          "alerts_pkey",
+          "analyst_feedback_pkey",
+          "audit_logs_pkey",
+          "aura_user_access_pkey",
+          "bb_unique",
+          "behavioral_baselines_pkey",
+          "behavioral_memory_pkey",
+          "bm_unique",
+          "daf_id_employee_date_uq",
+          "daf_unique_day",
+          "daily_activity_features_pkey",
+          "detection_results_pkey",
+          "dr_id_employee_uq",
+          "dr_unique",
+          "employees_pkey",
+          "employees_source_identity_uq",
+          "idx_alerts_employee",
+          "idx_alerts_status",
+          "idx_audit_created",
+          "idx_audit_resource",
+          "idx_bb_employee_date",
+          "idx_bm_embedding_hnsw",
+          "idx_bm_employee_date",
+          "idx_daf_employee_version_date",
+          "idx_dr_employee_date",
+          "idx_dr_suspicious",
+          "idx_feedback_alert"
+        ],
+        "policies": [
+          "alerts.alerts_select",
+          "alerts.alerts_update_status",
+          "analyst_feedback.feedback_insert_own",
+          "analyst_feedback.feedback_select",
+          "audit_logs.audit_select_auditors",
+          "behavioral_baselines.bb_select",
+          "daily_activity_features.daf_select",
+          "detection_results.dr_select",
+          "employees.employees_select"
+        ],
+        "triggers": [
+          "trg_alerts_timeline",
+          "trg_alerts_updated_at",
+          "trg_audit_alerts",
+          "trg_audit_append_only",
+          "trg_audit_bb_ins",
+          "trg_audit_bm_ins",
+          "trg_audit_daf_ins",
+          "trg_audit_daf_upd",
+          "trg_audit_detection",
+          "trg_audit_employees_ins",
+          "trg_audit_employees_upd",
+          "trg_audit_feedback",
+          "trg_audit_no_truncate",
+          "trg_audit_user_access",
+          "trg_daf_updated_at",
+          "trg_employees_updated_at",
+          "trg_feedback_timeline"
+        ],
+        "functions": [
+          "aura_audit_actor",
+          "aura_audit_row",
+          "aura_audit_statement",
+          "aura_block_audit_mutation",
+          "aura_can_access_dataset",
+          "aura_can_access_employee",
+          "aura_can_view_cross_employee",
+          "aura_check_alert_timeline",
+          "aura_check_feedback_timeline",
+          "aura_current_role",
+          "aura_is_service",
+          "aura_schema_report",
+          "aura_set_updated_at",
+          "aura_storage_usage",
+          "match_behavioral_memory"
+        ],
+        "hnsw_index": "CREATE INDEX idx_bm_embedding_hnsw ON public.behavioral_memory USING hnsw (embedding extensions.vector_cosine_ops)",
+        "constraints": {
+          "bb_unique": "u",
+          "bm_unique": "u",
+          "dr_unique": "u",
+          "alerts_pkey": "p",
+          "daf_unique_day": "u",
+          "employees_pkey": "p",
+          "audit_logs_pkey": "p",
+          "bb_window_bounds": "c",
+          "dr_id_employee_uq": "u",
+          "alerts_status_check": "c",
+          "dr_score_iff_scored": "c",
+          "bb_no_future_history": "c",
+          "bb_obs_within_window": "c",
+          "daf_dow_matches_date": "c",
+          "analyst_feedback_pkey": "p",
+          "aura_user_access_pkey": "p",
+          "bb_stats_only_when_ok": "c",
+          "behavioral_memory_pkey": "p",
+          "daf_weekend_consistent": "c",
+          "detection_results_pkey": "p",
+          "alerts_employee_id_fkey": "f",
+          "alerts_risk_score_check": "c",
+          "daf_id_employee_date_uq": "u",
+          "dr_threshold_iff_scored": "c",
+          "alerts_one_per_detection": "u",
+          "aua_cross_requires_senior": "c",
+          "behavioral_baselines_pkey": "p",
+          "daf_after_hours_le_logons": "c",
+          "daf_completeness_is_object": "c",
+          "daily_activity_features_pkey": "p",
+          "employees_source_dataset_fmt": "c",
+          "employees_source_identity_uq": "u",
+          "employees_source_user_id_fmt": "c",
+          "alerts_detection_same_employee": "f",
+          "analyst_feedback_alert_id_fkey": "f",
+          "daf_http_after_hours_le_visits": "c",
+          "aura_user_access_app_role_check": "c",
+          "behavioral_memory_summary_check": "c",
+          "daf_usb_after_hours_le_connects": "c",
+          "analyst_feedback_analyst_id_check": "c",
+          "behavioral_baselines_status_check": "c",
+          "behavioral_memory_employee_id_fkey": "f",
+          "detection_results_employee_id_fkey": "f",
+          "analyst_feedback_review_notes_check": "c",
+          "dr_daily_feature_same_employee_date": "f",
+          "behavioral_baselines_day_scope_check": "c",
+          "analyst_feedback_review_outcome_check": "c",
+          "behavioral_baselines_employee_id_fkey": "f",
+          "detection_results_xgboost_score_check": "c",
+          "behavioral_baselines_window_days_check": "c",
+          "detection_results_classification_check": "c",
+          "behavioral_baselines_min_required_check": "c",
+          "daily_activity_features_employee_id_fkey": "f",
+          "daily_activity_features_is_weekend_check": "c",
+          "behavioral_baselines_n_observations_check": "c",
+          "daily_activity_features_day_of_week_check": "c",
+          "daily_activity_features_http_visits_check": "c",
+          "daily_activity_features_logon_count_check": "c",
+          "daily_activity_features_usb_connect_check": "c",
+          "daily_activity_features_distinct_pcs_check": "c",
+          "daily_activity_features_logoff_count_check": "c",
+          "daily_activity_features_weekend_logon_check": "c",
+          "daily_activity_features_http_job_sites_check": "c",
+          "daily_activity_features_usb_disconnect_check": "c",
+          "daily_activity_features_http_leak_sites_check": "c",
+          "daily_activity_features_http_after_hours_check": "c",
+          "daily_activity_features_after_hours_logon_check": "c",
+          "daily_activity_features_http_cloud_storage_check": "c",
+          "daily_activity_features_completeness_status_check": "c",
+          "daily_activity_features_usb_connect_after_hours_check": "c"
+        },
+        "embedding_type": "extensions.vector(384)",
+        "vector_extension": "0.8.2",
+        "anon_table_grants": 0
+      },
+      "live_schema_checks": {
+        "nine_tables": true,
+        "rls_all": true,
+        "vector_extension": true,
+        "embedding_vector384": true,
+        "hnsw_cosine": true,
+        "rpc_match": true,
+        "rpc_storage": true,
+        "anon_grants_zero": true,
+        "composite_fks": true,
+        "no_memory_table_policy": true
+      },
+      "live_cosine_comparison": {
+        "db": {
+          "2010-06-01": 0.86857,
+          "2010-06-03": 0.640501,
+          "2010-06-05": 0.603469,
+          "2010-06-04": 0.521474,
+          "2010-06-02": 0.502337
+        },
+        "local": {
+          "2010-06-01": 0.86857,
+          "2010-06-02": 0.502337,
+          "2010-06-03": 0.640501,
+          "2010-06-04": 0.521474,
+          "2010-06-05": 0.603469
+        },
+        "max_abs_diff": 5.960464877219351e-08
+      },
+      "live_feedback_cutoff_cases": {
+        "2010-06-05": [],
+        "2010-06-06": [
+          "false_positive"
+        ],
+        "2010-06-30": [
+          "true_positive"
+        ],
+        "2010-06-30 cutoff 06-10": [
+          "false_positive"
+        ],
+        "2010-06-06 cutoff 2030 (clamped)": [
+          "false_positive"
+        ]
+      },
+      "live_storage_usage": {
+        "method": "pg_total_relation_size via aura_storage_usage()",
+        "tables": {
+          "behavioral_baselines": 32292864,
+          "behavioral_memory": 6750208,
+          "daily_activity_features": 3350528,
+          "detection_results": 2129920,
+          "audit_logs": 491520,
+          "alerts": 114688,
+          "analyst_feedback": 49152,
+          "employees": 49152,
+          "aura_user_access": 16384
+        },
+        "total_bytes": 45244416
+      }
+    },
+    "behavioral_memory": {
+      "summary": {
+        "suite": "behavioral_memory",
+        "n_tests": 18,
+        "n_pass": 18,
+        "n_fail": 0,
+        "n_blocked": 0,
+        "by_category": {
+          "synthetic_unit": {
+            "pass": 10,
+            "fail": 0,
+            "blocked": 0
+          },
+          "cert_r4.2_records": {
+            "pass": 8,
+            "fail": 0,
+            "blocked": 0
+          }
+        },
+        "elapsed_sec": 89.0,
+        "rss_mb": 377.7
+      },
+      "tests": [
+        {
+          "test": "current-day and future rows never enter the baseline",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "dropped=3"
+        },
+        {
+          "test": "7-day window covers exactly D-7..D-1",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "7"
+        },
+        {
+          "test": "cold start: insufficient history yields no statistics (no fabrication)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "insufficient_history"
+        },
+        {
+          "test": "missing stream days excluded; observed zero-activity days counted as zeros",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "n=16 missing=4 zf=0.5"
+        },
+        {
+          "test": "zero-variance features flagged explicitly",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "zero_variance"
+        },
+        {
+          "test": "mean/std/median/MAD match numpy reference",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "median=2.0 mad=1.4826"
+        },
+        {
+          "test": "activity trend (least-squares slope) detects an increase",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "2.9999999999999996"
+        },
+        {
+          "test": "minimum-history requirement is configurable",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "default=ok strict=insufficient_history"
+        },
+        {
+          "test": "baseline row whose history reaches the evaluated day is rejected",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "bb_no_future_history: history_end must be < baseline_date"
+        },
+        {
+          "test": "weekend/weekday stratified baselines use only matching days",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "8"
+        },
+        {
+          "test": "repository-backed baselines equal full-history computation (strictly prior)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "1008 baselines checked, 0 mismatches"
+        },
+        {
+          "test": "mutating the evaluated day and all future days does not change its baseline",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "evaluated 2010-10-07; mutated 15 current/future rows; baselines unchanged=True"
+        },
+        {
+          "test": "repeated ingestion of the same days is idempotent (no duplicate rows)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "before={'employees': 16, 'daily_activity_features': 960, 'behavioral_baselines': 6720, 'behavioral_memory': 960, 'detection_results': 671, 'alerts': 21, 'analyst_feedback': 0, 'risk_scoring_config': 0, 'risk_assessments': 0} after={'employees': 16, 'daily_activity_features': 960, 'behavioral_baselines': 6720, 'behavioral_memory': 960, 'detection_results': 671, 'alerts': 21, 'analyst_feedback': 0, 'risk_scoring_config': 0, 'risk_assessments': 0}"
+        },
+        {
+          "test": "first ingested day of each employee is a cold start with no statistics",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "16 employees' first day checked; failures=[]"
+        },
+        {
+          "test": "30-day baselines become available once enough history exists",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "16/16 employees have an ok 30-day baseline after 20 days"
+        },
+        {
+          "test": "real zero-variance metrics occur and are labelled",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "65771/110880 metric-baselines are zero-variance (handled explicitly)"
+        },
+        {
+          "test": "non-ingested stream on real days is stored as NULL and excluded from baselines",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "http n=3 logon n=13 missing=10"
+        },
+        {
+          "test": "baseline computation latency",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "47.4 ms per employee-day (7 baselines x 21 metrics)"
+        }
+      ],
+      "baseline_build_ms_per_day": 47.39,
+      "baseline_counts": {
+        "rows": 6720,
+        "ok": 5280,
+        "insufficient_history": 1440
+      }
+    },
+    "ueba": {
+      "summary": {
+        "suite": "ueba",
+        "n_tests": 19,
+        "n_pass": 19,
+        "n_fail": 0,
+        "n_blocked": 0,
+        "by_category": {
+          "synthetic_unit": {
+            "pass": 11,
+            "fail": 0,
+            "blocked": 0
+          },
+          "cert_r4.2_records": {
+            "pass": 8,
+            "fail": 0,
+            "blocked": 0
+          }
+        },
+        "elapsed_sec": 99.12,
+        "rss_mb": 870.5
+      },
+      "tests": [
+        {
+          "test": "zero-inflated count history gives a finite, capped score",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "method=standard_z (MAD=0, zero-inflated history) + scale floor z=10.0"
+        },
+        {
+          "test": "constant (zero-variance) history + new value -> 'novel', no division by zero",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "USB device connections: 4 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. USB storage use is often legitimate (backups, presentations, approved transfers)."
+        },
+        {
+          "test": "constant history + same value -> no deviation",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "constant_history"
+        },
+        {
+          "test": "extreme values are capped at |z|=10 (never infinite)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "z=10.0"
+        },
+        {
+          "test": "weekend-activity metric is not applied on weekdays",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "not_applicable"
+        },
+        {
+          "test": "missing current stream is reported as missing, not scored as zero",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "current_stream_missing"
+        },
+        {
+          "test": "cold start: no deviations and no fabricated historical values",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "{'n_metrics': 13, 'n_scored': 0, 'n_insufficient_history': 10, 'n_stream_missing': 2, 'n_notable_increases': 0, 'notable_metrics': [], 'max_abs_z': None}"
+        },
+        {
+          "test": "decreases are reported but not flagged as notable",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "z=-4.0 band=mild"
+        },
+        {
+          "test": "scale floor prevents tiny spreads from inflating z (1 -> 2 logons not notable)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "z=2.0 method=standard_z (MAD=0, zero-inflated history) + scale floor"
+        },
+        {
+          "test": "job-search deviation carries the legitimacy + imperfect-mapping caveat",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "idence of wrongdoing. Job searching is a legitimate personal activity and is not evidence of malicious intent. This feature's raw-log mapping matched the training data on only 60.8% of validated days."
+        },
+        {
+          "test": "no NaN/Inf anywhere in a UEBA result",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "{'n_metrics': 13, 'n_scored': 10, 'n_insufficient_history': 0, 'n_stream_missing': 2, 'n_notable_increases': 3, 'notable_metrics': ['logon_count', 'usb_connect', 'http_visits'], 'max_abs_z': 10.0}"
+        },
+        {
+          "test": "all 671 stored UEBA profiles on real days are finite",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "671 stored analyses checked; non-finite=0"
+        },
+        {
+          "test": "descriptive comparison: ground-truth suspicious days vs other days (labels used only here)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "{\"normal_user_day\": {\"n_days\": 516, \"share_with_>=1_notable_ueba_increase\": 0.0465, \"mean_notable_ueba_increases\": 0.047, \"xgb_suspicious_rate\": 0.0058, \"not_scored\": 0}, \"insider_other_day\": {\"n_days\": 127, \"share_with_>=1_notable_ueba_increase\": 0.0709, \"mean_notable_ueba_increases\": 0.071, \"xgb_suspicious_rate\": 0.0472, \"not_scored\": 0}, \"gt_suspicious_day\": {\"n_days\": 28, \"share_with_>=1_notable_ueba_increase\": 0.2857, \"mean_notable_ueba_increases\": 0.607, \"xgb_suspicious_rate\": 0.4286, \"not_scored\": 0}}"
+        },
+        {
+          "test": "per-insider breakdown (scenario 1/1/2/3)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "{\"BTL0226\": {\"gt_days_in_window_active\": 7, \"gt_days_with_notable_ueba\": 3, \"gt_days_xgb_suspicious\": 3, \"other_days_with_notable_ueba\": 4, \"other_days\": 36}, \"BDV0168\": {\"gt_days_in_window_active\": 8, \"gt_days_with_notable_ueba\": 2, \"gt_days_xgb_suspicious\": 1, \"other_days_with_notable_ueba\": 2, \"other_days\": 34}, \"CCL0068\": {\"gt_days_in_window_active\": 11, \"gt_days_with_notable_ueba\": 1, \"gt_days_xgb_suspicious\": 8, \"other_days_with_notable_ueba\": 3, \"other_days\": 26}, \"BBS0039\": {\"gt_days_in_window_active\": 2, \"gt_days_with_notable_ueba\": 2, \"gt_days_xgb_suspicious\": 0, \"other_days_with_not"
+        },
+        {
+          "test": "integrated analysis returns all required sections (normal + unusual example)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "unusual=BDV0168@2010-07-30 notable=['logon_count', 'after_hours_logon', 'usb_connect', 'usb_connect_after_hours', 'removable_media_file_copies'] xgb=normal; normal=JCR0921@2010-08-12 xgb=normal"
+        },
+        {
+          "test": "scores kept separate (no combined risk score) and XGBoost threshold unchanged",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "threshold=0.927122175693512"
+        },
+        {
+          "test": "real day with http+email not ingested: XGBoost not scored, metrics marked missing",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "classification=not_scored missing_metrics=['distinct_pcs', 'http_visits', 'emails_sent', 'external_recipient_count', 'after_hours_email_count', 'new_external_domain_count', 'http_job_sites']"
+        },
+        {
+          "test": "real cold-start employee-day: no personalised deviations, explicit warning",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "{'n_metrics': 13, 'n_scored': 0, 'n_insufficient_history': 12, 'n_stream_missing': 0, 'n_notable_increases': 0, 'notable_metrics': [], 'max_abs_z': None}"
+        },
+        {
+          "test": "integrated analysis latency (model + baselines + UEBA + semantic retrieval)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "293 ms per integrated analysis over 17 real days"
+        }
+      ],
+      "cert_descriptive_by_group": {
+        "normal_user_day": {
+          "n_days": 516,
+          "share_with_>=1_notable_ueba_increase": 0.0465,
+          "mean_notable_ueba_increases": 0.047,
+          "xgb_suspicious_rate": 0.0058,
+          "not_scored": 0,
+          "most_common_notable_metrics": [
+            [
+              "external_recipient_count",
+              13
+            ],
+            [
+              "http_job_sites",
+              8
+            ],
+            [
+              "distinct_pcs",
+              1
+            ],
+            [
+              "logon_count",
+              1
+            ],
+            [
+              "after_hours_logon",
+              1
+            ]
+          ]
+        },
+        "insider_other_day": {
+          "n_days": 127,
+          "share_with_>=1_notable_ueba_increase": 0.0709,
+          "mean_notable_ueba_increases": 0.071,
+          "xgb_suspicious_rate": 0.0472,
+          "not_scored": 0,
+          "most_common_notable_metrics": [
+            [
+              "http_job_sites",
+              5
+            ],
+            [
+              "external_recipient_count",
+              4
+            ]
+          ]
+        },
+        "gt_suspicious_day": {
+          "n_days": 28,
+          "share_with_>=1_notable_ueba_increase": 0.2857,
+          "mean_notable_ueba_increases": 0.607,
+          "xgb_suspicious_rate": 0.4286,
+          "not_scored": 0,
+          "most_common_notable_metrics": [
+            [
+              "usb_connect",
+              4
+            ],
+            [
+              "http_job_sites",
+              3
+            ],
+            [
+              "usb_connect_after_hours",
+              3
+            ],
+            [
+              "removable_media_file_copies",
+              3
+            ],
+            [
+              "logon_count",
+              2
+            ]
+          ]
+        }
+      },
+      "cert_per_insider": {
+        "BTL0226": {
+          "gt_days_in_window_active": 7,
+          "gt_days_with_notable_ueba": 3,
+          "gt_days_xgb_suspicious": 3,
+          "other_days_with_notable_ueba": 4,
+          "other_days": 36
+        },
+        "BDV0168": {
+          "gt_days_in_window_active": 8,
+          "gt_days_with_notable_ueba": 2,
+          "gt_days_xgb_suspicious": 1,
+          "other_days_with_notable_ueba": 2,
+          "other_days": 34
+        },
+        "CCL0068": {
+          "gt_days_in_window_active": 11,
+          "gt_days_with_notable_ueba": 1,
+          "gt_days_xgb_suspicious": 8,
+          "other_days_with_notable_ueba": 3,
+          "other_days": 26
+        },
+        "BBS0039": {
+          "gt_days_in_window_active": 2,
+          "gt_days_with_notable_ueba": 2,
+          "gt_days_xgb_suspicious": 0,
+          "other_days_with_notable_ueba": 0,
+          "other_days": 31
+        }
+      },
+      "example_unusual_analysis": {
+        "employee": {
+          "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+          "source_dataset": "cert_r4.2",
+          "source_user_id": "BDV0168",
+          "role": "Salesman",
+          "department": "2 - Sales"
+        },
+        "activity_date": "2010-07-30",
+        "current_features": {
+          "logon_count": 3,
+          "logoff_count": 3,
+          "after_hours_logon": 1,
+          "weekend_logon": 0,
+          "distinct_pcs": 1,
+          "usb_connect": 6,
+          "usb_disconnect": 6,
+          "usb_connect_after_hours": 6,
+          "http_visits": 170,
+          "http_after_hours": 61,
+          "http_job_sites": 15,
+          "http_leak_sites": 1,
+          "http_cloud_storage": 0,
+          "day_of_week": 4,
+          "is_weekend": 0
+        },
+        "email_evidence": {
+          "emails_sent": 15,
+          "total_recipients": 30,
+          "external_recipient_count": 22,
+          "emails_with_external_recipients": 10,
+          "attachment_count": 4,
+          "total_size_bytes": 433736,
+          "after_hours_email_count": 0,
+          "new_external_domain_count": 0,
+          "email_history_days_before": 207
+        },
+        "file_evidence": {
+          "removable_media_file_copies": 15,
+          "after_hours_file_copies": 15,
+          "extension_counts": {
+            ".doc": 8,
+            ".jpg": 2,
+            ".pdf": 4,
+            ".zip": 1
+          }
+        },
+        "data_completeness": {
+          "streams": {
+            "logon": true,
+            "device": true,
+            "http": true,
+            "email": true,
+            "file": true
+          },
+          "status": "complete",
+          "activity_present": true
+        },
+        "supervised": {
+          "status": "scored",
+          "xgboost": {
+            "score": 0.04349,
+            "classification": "normal",
+            "threshold": 0.927122175693512,
+            "score_note": "Model output at the validation-tuned ~1% FPR threshold; not a calibrated probability of malicious intent."
+          },
+          "isolation_forest_experimental": {
+            "anomaly_score": 0.69918,
+            "note": "Unsupervised score; higher means more anomalous relative to normal training records. Not a calibrated probability and not combined with the supervised scores above."
+          },
+          "benchmark_random_forest": {
+            "suspicious_probability": 0.68191,
+            "predicted_label": "normal",
+            "threshold_used": 0.9301861824217247
+          },
+          "shap": {
+            "method": "SHAP (TreeExplainer) on XGBoost, top 5 by |SHAP|",
+            "top_contributing_features": [
+              {
+                "feature": "http_visits",
+                "value": 170.0,
+                "shap_value": -3.34169
+              },
+              {
+                "feature": "http_leak_sites",
+                "value": 1.0,
+                "shap_value": 3.02574
+              },
+              {
+                "feature": "http_job_sites",
+                "value": 15.0,
+                "shap_value": -1.57887
+              },
+              {
+                "feature": "after_hours_logon",
+                "value": 1.0,
+                "shap_value": -0.90157
+              },
+              {
+                "feature": "http_after_hours",
+                "value": 61.0,
+                "shap_value": -0.87308
+              }
+            ],
+            "disclaimer": "Feature attributions describe model sensitivity, not evidence of intent or wrongdoing."
+          },
+          "inference_latency_sec": 0.134596
+        },
+        "classification": "normal",
+        "threshold": {
+          "value": 0.927122175693512,
+          "version": "xgb_fpr_1pct_validation_v1"
+        },
+        "behavioral_deviations": {
+          "ueba_version": "ueba_v1.0",
+          "activity_date": "2010-07-30",
+          "day_type": "weekday",
+          "metrics": [
+            {
+              "metric": "logon_count",
+              "label": "Logons",
+              "represents": "login frequency",
+              "current_value": 3.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 1.0,
+                "mean": 0.955,
+                "std": 0.213,
+                "mad_scaled": 0.0,
+                "p90": 1.0,
+                "max": 1.0,
+                "zero_fraction": 0.045,
+                "trend": "flat"
+              },
+              "delta_vs_median": 2.0,
+              "empirical_exceedance": 0.0435,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+              "z_score": 4.0,
+              "z_capped": false,
+              "direction": "increase",
+              "band": "notable",
+              "notable": true,
+              "explanation": "Logons: 3 today vs a typical 1 (median of 22 prior weekdays in the last 30 days; historical max 1). Deviation score +4.0 (standard_z (MAD=0, zero-inflated history) + scale floor). Prior days at or above today's value: 4% (smoothed). Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing."
+            },
+            {
+              "metric": "after_hours_logon",
+              "label": "After-hours logons",
+              "represents": "after-hours logins",
+              "current_value": 1.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 1.0,
+              "empirical_exceedance": 0.0435,
+              "status": "ok",
+              "method": "novel_vs_constant_history",
+              "z_score": null,
+              "direction": "increase",
+              "band": "notable",
+              "notable": true,
+              "explanation": "After-hours logons: 1 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. Working late or early can have ordinary explanations (deadlines, time zones, shift changes)."
+            },
+            {
+              "metric": "weekend_logon",
+              "label": "Weekend logons",
+              "represents": "weekend activity",
+              "current_value": 0.0,
+              "status": "not_applicable",
+              "explanation": "Evaluated only on weekend days."
+            },
+            {
+              "metric": "distinct_pcs",
+              "label": "Distinct computers used",
+              "represents": "distinct computer usage",
+              "current_value": 1.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 1.0,
+                "mean": 0.955,
+                "std": 0.213,
+                "mad_scaled": 0.0,
+                "p90": 1.0,
+                "max": 1.0,
+                "zero_fraction": 0.045,
+                "trend": "flat"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 0.9565,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+              "z_score": 0.0,
+              "z_capped": false,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Distinct computers used: 1 today vs a typical 1 (median of 22 prior weekdays in the last 30 days; historical max 1). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history) + scale floor)."
+            },
+            {
+              "metric": "usb_connect",
+              "label": "USB device connections",
+              "represents": "USB connection frequency",
+              "current_value": 6.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 6.0,
+              "empirical_exceedance": 0.0435,
+              "status": "ok",
+              "method": "novel_vs_constant_history",
+              "z_score": null,
+              "direction": "increase",
+              "band": "notable",
+              "notable": true,
+              "explanation": "USB device connections: 6 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. USB storage use is often legitimate (backups, presentations, approved transfers)."
+            },
+            {
+              "metric": "usb_connect_after_hours",
+              "label": "After-hours USB connections",
+              "represents": "after-hours USB activity",
+              "current_value": 6.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 6.0,
+              "empirical_exceedance": 0.0435,
+              "status": "ok",
+              "method": "novel_vs_constant_history",
+              "z_score": null,
+              "direction": "increase",
+              "band": "notable",
+              "notable": true,
+              "explanation": "After-hours USB connections: 6 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. After-hours USB use alone is not evidence of wrongdoing."
+            },
+            {
+              "metric": "http_visits",
+              "label": "Web visits",
+              "represents": "web browsing volume",
+              "current_value": 170.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 162.0,
+                "mean": 154.318,
+                "std": 34.5,
+                "mad_scaled": 0.0,
+                "p90": 162.0,
+                "max": 162.0,
+                "zero_fraction": 0.045,
+                "trend": "flat"
+              },
+              "delta_vs_median": 8.0,
+              "empirical_exceedance": 0.0435,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history)",
+              "z_score": 0.232,
+              "z_capped": false,
+              "direction": "increase",
+              "band": "none",
+              "notable": false,
+              "explanation": "Web visits: 170 today vs a typical 162 (median of 22 prior weekdays in the last 30 days; historical max 162). Deviation score +0.2 (standard_z (MAD=0, zero-inflated history)). Prior days at or above today's value: 4% (smoothed)."
+            },
+            {
+              "metric": "emails_sent",
+              "label": "Emails sent",
+              "represents": "email volume",
+              "current_value": 15.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 15.0,
+                "mean": 14.091,
+                "std": 3.265,
+                "mad_scaled": 0.0,
+                "p90": 15.0,
+                "max": 15.0,
+                "zero_fraction": 0.045,
+                "trend": "flat"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 0.8696,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history)",
+              "z_score": 0.0,
+              "z_capped": false,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Emails sent: 15 today vs a typical 15 (median of 22 prior weekdays in the last 30 days; historical max 15). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history))."
+            },
+            {
+              "metric": "external_recipient_count",
+              "label": "External email recipients",
+              "represents": "external email recipients",
+              "current_value": 22.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 12.0,
+                "mean": 13.227,
+                "std": 10.392,
+                "mad_scaled": 11.119,
+                "p90": 24.0,
+                "max": 36.0,
+                "zero_fraction": 0.045,
+                "trend": "flat"
+              },
+              "delta_vs_median": 10.0,
+              "empirical_exceedance": 0.2609,
+              "status": "ok",
+              "method": "robust_z (median/MAD)",
+              "z_score": 0.899,
+              "z_capped": false,
+              "direction": "increase",
+              "band": "none",
+              "notable": false,
+              "explanation": "External email recipients: 22 today vs a typical 12 (median of 22 prior weekdays in the last 30 days; historical max 36). Deviation score +0.9 (robust_z (median/MAD)). Prior days at or above today's value: 26% (smoothed)."
+            },
+            {
+              "metric": "removable_media_file_copies",
+              "label": "Files copied to removable media",
+              "represents": "files copied to removable media",
+              "current_value": 15.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 15.0,
+              "empirical_exceedance": 0.0435,
+              "status": "ok",
+              "method": "novel_vs_constant_history",
+              "z_score": null,
+              "direction": "increase",
+              "band": "notable",
+              "notable": true,
+              "explanation": "Files copied to removable media: 15 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. Copying files to removable media can be part of normal work."
+            },
+            {
+              "metric": "after_hours_email_count",
+              "label": "After-hours emails",
+              "represents": "after-hours email",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "After-hours emails: 0 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "new_external_domain_count",
+              "label": "Previously unseen external recipient domains",
+              "represents": "previously unseen external recipient domains",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Previously unseen external recipient domains: 0 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "http_job_sites",
+              "label": "Job-site keyword web visits",
+              "represents": "job-site keyword browsing (imperfect HTTP mapping)",
+              "current_value": 15.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "weekday",
+                "n_observations": 22,
+                "median": 12.5,
+                "mean": 12.409,
+                "std": 8.905,
+                "mad_scaled": 7.413,
+                "p90": 20.800000000000004,
+                "max": 39.0,
+                "zero_fraction": 0.091,
+                "trend": "flat"
+              },
+              "delta_vs_median": 2.5,
+              "empirical_exceedance": 0.3478,
+              "status": "ok",
+              "method": "robust_z (median/MAD)",
+              "z_score": 0.337,
+              "z_capped": false,
+              "direction": "increase",
+              "band": "none",
+              "notable": false,
+              "explanation": "Job-site keyword web visits: 15 today vs a typical 12.5 (median of 22 prior weekdays in the last 30 days; historical max 39). Deviation score +0.3 (robust_z (median/MAD)). Prior days at or above today's value: 35% (smoothed)."
+            }
+          ],
+          "summary": {
+            "n_metrics": 13,
+            "n_scored": 12,
+            "n_insufficient_history": 0,
+            "n_stream_missing": 0,
+            "n_notable_increases": 5,
+            "notable_metrics": [
+              "logon_count",
+              "after_hours_logon",
+              "usb_connect",
+              "usb_connect_after_hours",
+              "removable_media_file_copies"
+            ],
+            "max_abs_z": 4.0
+          },
+          "data_completeness": {
+            "logon": true,
+            "device": true,
+            "http": true,
+            "email": true,
+            "file": true
+          },
+          "disclaimer": "Deviations compare this employee with their own history. They are statistical observations, not evidence of intent, and are not combined with the XGBoost score."
+        },
+        "historical_context": {
+          "7d": {
+            "n_observations": 7,
+            "status": "ok",
+            "metrics": {
+              "logon_count": {
+                "mean": 0.71,
+                "median": 1.0,
+                "trend": "increasing"
+              },
+              "after_hours_logon": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "usb_connect": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "http_visits": {
+                "mean": 114.71,
+                "median": 162.0,
+                "trend": "increasing"
+              },
+              "emails_sent": {
+                "mean": 10.14,
+                "median": 15.0,
+                "trend": "increasing"
+              },
+              "external_recipient_count": {
+                "mean": 8.29,
+                "median": 7.0,
+                "trend": "decreasing"
+              },
+              "removable_media_file_copies": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              }
+            }
+          },
+          "30d": {
+            "n_observations": 30,
+            "status": "ok",
+            "metrics": {
+              "logon_count": {
+                "mean": 0.7,
+                "median": 1.0,
+                "trend": "flat"
+              },
+              "after_hours_logon": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "usb_connect": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "http_visits": {
+                "mean": 113.17,
+                "median": 162.0,
+                "trend": "flat"
+              },
+              "emails_sent": {
+                "mean": 10.33,
+                "median": 15.0,
+                "trend": "flat"
+              },
+              "external_recipient_count": {
+                "mean": 9.7,
+                "median": 6.0,
+                "trend": "flat"
+              },
+              "removable_media_file_copies": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              }
+            }
+          },
+          "90d": {
+            "n_observations": 44,
+            "status": "ok",
+            "metrics": {
+              "logon_count": {
+                "mean": 0.7,
+                "median": 1.0,
+                "trend": "flat"
+              },
+              "after_hours_logon": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "usb_connect": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "http_visits": {
+                "mean": 113.98,
+                "median": 162.0,
+                "trend": "flat"
+              },
+              "emails_sent": {
+                "mean": 10.34,
+                "median": 15.0,
+                "trend": "flat"
+              },
+              "external_recipient_count": {
+                "mean": 8.84,
+                "median": 6.0,
+                "trend": "flat"
+              },
+              "removable_media_file_copies": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              }
+            }
+          }
+        },
+        "similar_historical_activity": {
+          "same_employee": [
+            {
+              "memory_id": 7934,
+              "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+              "source_user_id": "BDV0168",
+              "activity_date": "2010-06-29",
+              "summary": "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, one external recipient, several attachments.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-06-29",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 162,
+                  "email": 15,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.8691
+            },
+            {
+              "memory_id": 7947,
+              "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+              "source_user_id": "BDV0168",
+              "activity_date": "2010-07-12",
+              "summary": "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes several job-search site visits. Several emails sent, one external recipient, several attachments.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-07-12",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 162,
+                  "email": 14,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.8689
+            },
+            {
+              "memory_id": 7962,
+              "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+              "source_user_id": "BDV0168",
+              "activity_date": "2010-07-27",
+              "summary": "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, several attachments.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-07-27",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 162,
+                  "email": 15,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.859
+            }
+          ],
+          "feedback_cutoff_utc": "2010-07-30T00:00:00+00:00",
+          "reviewed_incidents": [],
+          "historical_patterns": [
+            {
+              "memory_id": 7815,
+              "employee_id": "98d62b28-4d96-4fa0-9747-b480f7a8c609",
+              "source_user_id": "BBS0039",
+              "activity_date": "2010-07-13",
+              "summary": "Weekday activity. Several logons, a few outside working hours. Used several different computers. Heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, one attachment.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-07-13",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 12,
+                  "device": 0,
+                  "http": 114,
+                  "email": 11,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.892
+            },
+            {
+              "memory_id": 7803,
+              "employee_id": "98d62b28-4d96-4fa0-9747-b480f7a8c609",
+              "source_user_id": "BBS0039",
+              "activity_date": "2010-07-01",
+              "summary": "Weekday activity. A few logons, a few outside working hours. Used a few different computers. Heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, one attachment.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-07-01",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 8,
+                  "device": 0,
+                  "http": 114,
+                  "email": 11,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.8878
+            },
+            {
+              "memory_id": 7814,
+              "employee_id": "98d62b28-4d96-4fa0-9747-b480f7a8c609",
+              "source_user_id": "BBS0039",
+              "activity_date": "2010-07-12",
+              "summary": "Weekday activity. A few logons, one outside working hours. Used a few different computers. Heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, a few attachments.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-07-12",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 4,
+                  "device": 0,
+                  "http": 114,
+                  "email": 11,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.8862
+            }
+          ]
+        },
+        "activity_summary": "Weekday activity. A few logons, one outside working hours. Several removable USB device connections, several after hours. Several files copied to removable media (archive, document, image), several after hours. Very heavy web browsing, many visits after hours. Includes several job-search site visits, one leak-related site visit. Several emails sent, many external recipients, a few attachments.",
+        "evidence_references": {
+          "source": "cert_r4.2 raw logs (ids are the original CERT event ids)",
+          "cap_per_stream": 20,
+          "logon": {
+            "n": 6,
+            "ids": [
+              "{V0D0-T6IT16IA-1346XAMX}",
+              "{E5Z8-M5ZP32BX-6662OQQQ}",
+              "{A3J2-J3XP81NN-6860WWWG}",
+              "{C5T0-S9JF94QM-1081CYRU}",
+              "{N2V7-L0SV52SI-0770UHNW}",
+              "{L4L3-X6WU68LU-5259EBYN}"
+            ]
+          },
+          "device": {
+            "n": 12,
+            "ids": [
+              "{C0O2-U8QV79FP-3878TWBS}",
+              "{Z4J5-I2PP00QZ-1877AVVJ}",
+              "{N4I2-F4WO00JP-0670ADCT}",
+              "{S9J3-N0BE53KO-1417IACS}",
+              "{G8S6-I1UI99LW-5906QHAF}",
+              "{V8S8-V6PP26OG-8507YVJA}",
+              "{U5M8-Y3KQ06TN-7282EOEK}",
+              "{D3V0-A1YL50VV-9593SQZN}",
+              "{F2V5-Z2IL30RE-5857MKEC}",
+              "{U3D6-R0OY80QU-7452KNGW}",
+              "{A9P7-Q1LR28YZ-1188RVYV}",
+              "{F8O0-R3QY89LS-1747DJSB}"
+            ]
+          },
+          "http": {
+            "n": 170,
+            "ids_after_hours": [
+              "{K2D0-Z3HX14RH-8796POMM}",
+              "{N2C7-X0FP12FH-5398TXYG}",
+              "{W3S9-R4JD92BH-8704SDRI}",
+              "{N7I4-P8SJ50MR-2354MSUF}",
+              "{J3U5-G8TS21GH-5928UVQI}",
+              "{M4P5-E2XE54GS-2542YYWB}",
+              "{U5G5-R0YW47FU-8625JGHS}",
+              "{L4J9-S7DW58DV-1873VCWW}",
+              "{A1N9-Q0QH40KW-1790TNNT}",
+              "{C6O5-A4II52NJ-1243HFRY}",
+              "{R5R7-B2FX48XZ-9394YTGV}",
+              "{N6H9-Z0RP18DO-6231GMYE}",
+              "{C3Z2-Q6WW84XV-5630HSCH}",
+              "{B1Y0-P6MT13FD-0592CWVR}",
+              "{Q2U6-E2ZZ42QE-7767VEZR}",
+              "{V4J8-S6JG60TO-4277KFTN}",
+              "{A2E7-D3FE80WL-5707YZMG}",
+              "{B4Z5-A8WM72AN-6030DIWY}",
+              "{O8J5-E2CI50XU-1315RDJC}",
+              "{P8P1-L2PP01PR-0353EVME}"
+            ],
+            "ids_category_keyword_match": [
+              "{M4P5-E2XE54GS-2542YYWB}",
+              "{R9E4-H2NZ53EZ-1744MFZA}",
+              "{A1S4-E9FX95TW-1917YDEM}",
+              "{T6P9-K1QT54CF-3369TDPR}",
+              "{S0Z7-M8NN78SS-8576QYON}",
+              "{B8B7-P4VG89PE-5933RVCC}",
+              "{V9D5-E8EC06ZF-2436TSIR}",
+              "{U3L4-Z5WO68NR-5228YQKZ}",
+              "{N2V8-P6YC15VH-8765RWVA}",
+              "{T2B2-B5YB01CV-9575XZNU}",
+              "{V0A9-E5ZG65UM-4228TVSO}",
+              "{F8O8-A9XR64AA-1685FOVJ}",
+              "{T2Z3-S0FW40SY-7537STKJ}",
+              "{L5J2-J3UG18BF-7966HXUV}",
+              "{I8N6-U2ZZ74YG-8052WLBW}",
+              "{S6U1-V3TO37LT-1615KEZI}"
+            ]
+          },
+          "email": {
+            "n": 15,
+            "ids_external": [
+              "{H9O9-G8FE68ET-1219BFSA}",
+              "{A6N9-Y3YJ05RK-9041IBRN}",
+              "{L0W6-K7VG09TY-8732IFGO}",
+              "{N0B0-Q9GX58RN-2313SQBK}",
+              "{A7E8-J4KZ91SU-3922FZYA}",
+              "{X3Y8-Y2KC90PV-5605GFRT}",
+              "{E1V8-X3QB21NR-3281YWOM}",
+              "{C8E7-Z4EM43IV-7051XMVQ}",
+              "{K0R6-Q8DZ76GA-6326NCQH}",
+              "{C6T9-H0DG39BZ-5842QLXY}"
+            ]
+          },
+          "file": {
+            "n": 15,
+            "ids": [
+              "{E3N1-N1YC79IB-8214XHJC}",
+              "{Q1G0-D8DN43LP-5764CRGG}",
+              "{H3A1-U2PT42KU-5247HWSZ}",
+              "{T8F4-M4DL63YJ-9808CYWW}",
+              "{E6F7-O5BR56BF-8907QZDT}",
+              "{L7P6-S1SI58KY-7896BYWQ}",
+              "{C1E9-D7QU44XU-4773QMQJ}",
+              "{S1I0-T8EA46ZV-9482IXZD}",
+              "{Q6R1-D2JN63SS-5195DSMM}",
+              "{Q2O4-Z2IO73TW-5707BAQH}",
+              "{O2J1-H1LI69NO-0784VYZV}",
+              "{Z3U6-X5XR93DS-7269ITNJ}",
+              "{Y1S7-G2RX05CM-4596KCIG}",
+              "{T1E6-H7AI00LS-3043SWUD}",
+              "{P3I6-N2LX39NZ-9495YESP}"
+            ]
+          }
+        },
+        "data_quality_warnings": [
+          "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days), http_job_sites (60.8% exact match on validated raw r4.2 days), http_cloud_storage (85.4% exact match on validated raw r4.2 days). These feed the XGBoost model; treat their contributions with caution.",
+          "Raw CERT r4.2 and the model's training dataset share provenance; these results are not independent external validation."
+        ],
+        "feature_compatibility": {
+          "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+          "matches_service_version": true,
+          "imperfect_features": {
+            "http_after_hours": 0.731,
+            "http_job_sites": 0.608,
+            "http_cloud_storage": 0.854
+          },
+          "original_training_definitions": "unavailable; compatibility verified only on 10/15 features exactly and 2 more at 96.9%"
+        },
+        "versions": {
+          "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+          "threshold": "xgb_fpr_1pct_validation_v1",
+          "baseline": "stat_baseline_v1.0",
+          "ueba": "ueba_v1.0",
+          "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+          "embedding_model": "all-MiniLM-L6-v2_local_norm384"
+        },
+        "separation_note": "XGBoost, Isolation Forest, UEBA deviations and semantic similarity are reported separately and are NOT combined into a risk score. Outputs support human review only; they are not evidence of intent and must not drive employment or disciplinary decisions.",
+        "timing_sec": {
+          "model": 0.1348,
+          "baselines_and_ueba": 0.0636,
+          "semantic_retrieval": 0.1311,
+          "total": 0.3308
+        }
+      },
+      "example_normal_analysis": {
+        "employee": {
+          "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+          "source_dataset": "cert_r4.2",
+          "source_user_id": "JCR0921",
+          "role": "Physicist",
+          "department": "1 - Research"
+        },
+        "activity_date": "2010-08-12",
+        "current_features": {
+          "logon_count": 1,
+          "logoff_count": 1,
+          "after_hours_logon": 0,
+          "weekend_logon": 0,
+          "distinct_pcs": 1,
+          "usb_connect": 0,
+          "usb_disconnect": 0,
+          "usb_connect_after_hours": 0,
+          "http_visits": 95,
+          "http_after_hours": 0,
+          "http_job_sites": 0,
+          "http_leak_sites": 0,
+          "http_cloud_storage": 6,
+          "day_of_week": 3,
+          "is_weekend": 0
+        },
+        "email_evidence": {
+          "emails_sent": 9,
+          "total_recipients": 21,
+          "external_recipient_count": 2,
+          "emails_with_external_recipients": 2,
+          "attachment_count": 0,
+          "total_size_bytes": 297835,
+          "after_hours_email_count": 0,
+          "new_external_domain_count": 0,
+          "email_history_days_before": 220
+        },
+        "file_evidence": {
+          "removable_media_file_copies": 0,
+          "after_hours_file_copies": 0,
+          "extension_counts": {}
+        },
+        "data_completeness": {
+          "streams": {
+            "logon": true,
+            "device": true,
+            "http": true,
+            "email": true,
+            "file": true
+          },
+          "status": "complete",
+          "activity_present": true
+        },
+        "supervised": {
+          "status": "scored",
+          "xgboost": {
+            "score": 0.01922,
+            "classification": "normal",
+            "threshold": 0.927122175693512,
+            "score_note": "Model output at the validation-tuned ~1% FPR threshold; not a calibrated probability of malicious intent."
+          },
+          "isolation_forest_experimental": {
+            "anomaly_score": 0.33876,
+            "note": "Unsupervised score; higher means more anomalous relative to normal training records. Not a calibrated probability and not combined with the supervised scores above."
+          },
+          "benchmark_random_forest": {
+            "suspicious_probability": 0.06317,
+            "predicted_label": "normal",
+            "threshold_used": 0.9301861824217247
+          },
+          "shap": {
+            "method": "SHAP (TreeExplainer) on XGBoost, top 5 by |SHAP|",
+            "top_contributing_features": [
+              {
+                "feature": "usb_connect",
+                "value": 0.0,
+                "shap_value": -1.43514
+              },
+              {
+                "feature": "http_cloud_storage",
+                "value": 6.0,
+                "shap_value": -1.10116
+              },
+              {
+                "feature": "usb_disconnect",
+                "value": 0.0,
+                "shap_value": -0.78693
+              },
+              {
+                "feature": "http_visits",
+                "value": 95.0,
+                "shap_value": -0.61785
+              },
+              {
+                "feature": "after_hours_logon",
+                "value": 0.0,
+                "shap_value": 0.438
+              }
+            ],
+            "disclaimer": "Feature attributions describe model sensitivity, not evidence of intent or wrongdoing."
+          },
+          "inference_latency_sec": 0.099501
+        },
+        "classification": "normal",
+        "threshold": {
+          "value": 0.927122175693512,
+          "version": "xgb_fpr_1pct_validation_v1"
+        },
+        "behavioral_deviations": {
+          "ueba_version": "ueba_v1.0",
+          "activity_date": "2010-08-12",
+          "day_type": "weekday",
+          "metrics": [
+            {
+              "metric": "logon_count",
+              "label": "Logons",
+              "represents": "login frequency",
+              "current_value": 1.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 1.0,
+                "mean": 0.8,
+                "std": 0.422,
+                "mad_scaled": 0.0,
+                "p90": 1.0,
+                "max": 1.0,
+                "zero_fraction": 0.2,
+                "trend": "decreasing"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 0.8182,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+              "z_score": 0.0,
+              "z_capped": false,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Logons: 1 today vs a typical 1 (median of 10 prior days in the last 30 days; historical max 1). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history) + scale floor)."
+            },
+            {
+              "metric": "after_hours_logon",
+              "label": "After-hours logons",
+              "represents": "after-hours logins",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "After-hours logons: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "weekend_logon",
+              "label": "Weekend logons",
+              "represents": "weekend activity",
+              "current_value": 0.0,
+              "status": "not_applicable",
+              "explanation": "Evaluated only on weekend days."
+            },
+            {
+              "metric": "distinct_pcs",
+              "label": "Distinct computers used",
+              "represents": "distinct computer usage",
+              "current_value": 1.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 1.0,
+                "mean": 0.8,
+                "std": 0.422,
+                "mad_scaled": 0.0,
+                "p90": 1.0,
+                "max": 1.0,
+                "zero_fraction": 0.2,
+                "trend": "decreasing"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 0.8182,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+              "z_score": 0.0,
+              "z_capped": false,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Distinct computers used: 1 today vs a typical 1 (median of 10 prior days in the last 30 days; historical max 1). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history) + scale floor)."
+            },
+            {
+              "metric": "usb_connect",
+              "label": "USB device connections",
+              "represents": "USB connection frequency",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "USB device connections: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "usb_connect_after_hours",
+              "label": "After-hours USB connections",
+              "represents": "after-hours USB activity",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "After-hours USB connections: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "http_visits",
+              "label": "Web visits",
+              "represents": "web browsing volume",
+              "current_value": 95.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 95.0,
+                "mean": 76.0,
+                "std": 40.056,
+                "mad_scaled": 0.0,
+                "p90": 95.0,
+                "max": 95.0,
+                "zero_fraction": 0.2,
+                "trend": "decreasing"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 0.8182,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history)",
+              "z_score": 0.0,
+              "z_capped": false,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Web visits: 95 today vs a typical 95 (median of 10 prior days in the last 30 days; historical max 95). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history))."
+            },
+            {
+              "metric": "emails_sent",
+              "label": "Emails sent",
+              "represents": "email volume",
+              "current_value": 9.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 9.0,
+                "mean": 6.9,
+                "std": 3.755,
+                "mad_scaled": 0.0,
+                "p90": 9.0,
+                "max": 9.0,
+                "zero_fraction": 0.2,
+                "trend": "flat"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 0.7273,
+              "status": "ok",
+              "method": "standard_z (MAD=0, zero-inflated history)",
+              "z_score": 0.0,
+              "z_capped": false,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Emails sent: 9 today vs a typical 9 (median of 10 prior days in the last 30 days; historical max 9). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history))."
+            },
+            {
+              "metric": "external_recipient_count",
+              "label": "External email recipients",
+              "represents": "external email recipients",
+              "current_value": 2.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 6.5,
+                "mean": 6.1,
+                "std": 4.864,
+                "mad_scaled": 6.672,
+                "p90": 11.1,
+                "max": 12.0,
+                "zero_fraction": 0.2,
+                "trend": "flat"
+              },
+              "delta_vs_median": -4.5,
+              "empirical_exceedance": 0.7273,
+              "status": "ok",
+              "method": "robust_z (median/MAD)",
+              "z_score": -0.674,
+              "z_capped": false,
+              "direction": "decrease",
+              "band": "none",
+              "notable": false,
+              "explanation": "External email recipients: 2 today vs a typical 6.5 (median of 10 prior days in the last 30 days; historical max 12). Deviation score -0.7 (robust_z (median/MAD))."
+            },
+            {
+              "metric": "removable_media_file_copies",
+              "label": "Files copied to removable media",
+              "represents": "files copied to removable media",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Files copied to removable media: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "after_hours_email_count",
+              "label": "After-hours emails",
+              "represents": "after-hours email",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "After-hours emails: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "new_external_domain_count",
+              "label": "Previously unseen external recipient domains",
+              "represents": "previously unseen external recipient domains",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 0.0,
+                "mean": 0.0,
+                "std": 0.0,
+                "mad_scaled": 0.0,
+                "p90": 0.0,
+                "max": 0.0,
+                "zero_fraction": 1.0,
+                "trend": "insufficient_points"
+              },
+              "delta_vs_median": 0.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "constant_history",
+              "z_score": null,
+              "direction": "none",
+              "band": "none",
+              "notable": false,
+              "explanation": "Previously unseen external recipient domains: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+            },
+            {
+              "metric": "http_job_sites",
+              "label": "Job-site keyword web visits",
+              "represents": "job-site keyword browsing (imperfect HTTP mapping)",
+              "current_value": 0.0,
+              "historical": {
+                "window_days": 30,
+                "day_scope": "all",
+                "n_observations": 10,
+                "median": 1.0,
+                "mean": 1.5,
+                "std": 1.78,
+                "mad_scaled": 1.483,
+                "p90": 4.1,
+                "max": 5.0,
+                "zero_fraction": 0.4,
+                "trend": "flat"
+              },
+              "delta_vs_median": -1.0,
+              "empirical_exceedance": 1.0,
+              "status": "ok",
+              "method": "robust_z (median/MAD)",
+              "z_score": -0.674,
+              "z_capped": false,
+              "direction": "decrease",
+              "band": "none",
+              "notable": false,
+              "explanation": "Job-site keyword web visits: 0 today vs a typical 1 (median of 10 prior days in the last 30 days; historical max 5). Deviation score -0.7 (robust_z (median/MAD))."
+            }
+          ],
+          "summary": {
+            "n_metrics": 13,
+            "n_scored": 12,
+            "n_insufficient_history": 0,
+            "n_stream_missing": 0,
+            "n_notable_increases": 0,
+            "notable_metrics": [],
+            "max_abs_z": 0.674
+          },
+          "data_completeness": {
+            "logon": true,
+            "device": true,
+            "http": true,
+            "email": true,
+            "file": true
+          },
+          "disclaimer": "Deviations compare this employee with their own history. They are statistical observations, not evidence of intent, and are not combined with the XGBoost score."
+        },
+        "historical_context": {
+          "7d": {
+            "n_observations": 7,
+            "status": "ok",
+            "metrics": {
+              "logon_count": {
+                "mean": 0.71,
+                "median": 1.0,
+                "trend": "increasing"
+              },
+              "after_hours_logon": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "usb_connect": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "http_visits": {
+                "mean": 67.86,
+                "median": 95.0,
+                "trend": "increasing"
+              },
+              "emails_sent": {
+                "mean": 6.43,
+                "median": 9.0,
+                "trend": "increasing"
+              },
+              "external_recipient_count": {
+                "mean": 5.57,
+                "median": 5.0,
+                "trend": "flat"
+              },
+              "removable_media_file_copies": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              }
+            }
+          },
+          "30d": {
+            "n_observations": 10,
+            "status": "ok",
+            "metrics": {
+              "logon_count": {
+                "mean": 0.8,
+                "median": 1.0,
+                "trend": "decreasing"
+              },
+              "after_hours_logon": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "usb_connect": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              },
+              "http_visits": {
+                "mean": 76.0,
+                "median": 95.0,
+                "trend": "decreasing"
+              },
+              "emails_sent": {
+                "mean": 6.9,
+                "median": 9.0,
+                "trend": "flat"
+              },
+              "external_recipient_count": {
+                "mean": 6.1,
+                "median": 6.5,
+                "trend": "flat"
+              },
+              "removable_media_file_copies": {
+                "mean": 0.0,
+                "median": 0.0,
+                "trend": "insufficient_points"
+              }
+            }
+          },
+          "90d": {
+            "n_observations": 10,
+            "status": "insufficient_history",
+            "metrics": {}
+          }
+        },
+        "similar_historical_activity": {
+          "same_employee": [
+            {
+              "memory_id": 8289,
+              "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+              "source_user_id": "JCR0921",
+              "activity_date": "2010-08-10",
+              "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes several cloud-storage site visits. Several emails sent, a few external recipients.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-08-10",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 95,
+                  "email": 9,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 1.0
+            },
+            {
+              "memory_id": 8283,
+              "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+              "source_user_id": "JCR0921",
+              "activity_date": "2010-08-04",
+              "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes a few job-search site visits, several cloud-storage site visits. Several emails sent, several external recipients, several attachments.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-08-04",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 95,
+                  "email": 9,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.9714
+            },
+            {
+              "memory_id": 8285,
+              "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+              "source_user_id": "JCR0921",
+              "activity_date": "2010-08-06",
+              "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes a few job-search site visits, several cloud-storage site visits. Several emails sent, a few external recipients, several attachments.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-08-06",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 95,
+                  "email": 9,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.9705
+            }
+          ],
+          "feedback_cutoff_utc": "2010-08-12T00:00:00+00:00",
+          "reviewed_incidents": [],
+          "historical_patterns": [
+            {
+              "memory_id": 8230,
+              "employee_id": "bd023e77-3401-4837-9d19-2a79302029c2",
+              "source_user_id": "HKB0418",
+              "activity_date": "2010-08-11",
+              "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes several cloud-storage site visits. Several emails sent, a few external recipients.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-08-11",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 95,
+                  "email": 9,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 1.0
+            },
+            {
+              "memory_id": 8229,
+              "employee_id": "bd023e77-3401-4837-9d19-2a79302029c2",
+              "source_user_id": "HKB0418",
+              "activity_date": "2010-08-10",
+              "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes a few cloud-storage site visits. Several emails sent, several external recipients.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-08-10",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 95,
+                  "email": 9,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.9994
+            },
+            {
+              "memory_id": 8523,
+              "employee_id": "286b0a96-e90f-482a-b4f7-3fe3044df3fd",
+              "source_user_id": "RJB0088",
+              "activity_date": "2010-08-04",
+              "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes one cloud-storage site visit. Several emails sent, one external recipient.",
+              "evidence_refs": {
+                "daily_activity_date": "2010-08-04",
+                "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+                "event_counts": {
+                  "logon": 2,
+                  "device": 0,
+                  "http": 95,
+                  "email": 9,
+                  "file": 0
+                }
+              },
+              "review_outcome": null,
+              "reviewed_at": null,
+              "similarity": 0.9897
+            }
+          ]
+        },
+        "activity_summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes several cloud-storage site visits. Several emails sent, a few external recipients.",
+        "evidence_references": {
+          "source": "cert_r4.2 raw logs (ids are the original CERT event ids)",
+          "cap_per_stream": 20,
+          "logon": {
+            "n": 2,
+            "ids": [
+              "{G2J2-G9GI93UO-2038QIVC}",
+              "{L7U5-A3FV29DI-4027SBXD}"
+            ]
+          },
+          "device": {
+            "n": 0,
+            "ids": []
+          },
+          "http": {
+            "n": 95,
+            "ids_after_hours": [],
+            "ids_category_keyword_match": [
+              "{L0A7-J9KL07LS-6886ZMWI}",
+              "{F9Z7-O1AK12OO-2140DLRL}",
+              "{G5Y4-H5SA58EU-6446XETV}",
+              "{F0L7-B6RY79DL-7296HQTP}",
+              "{V8O8-E8HA64ED-9891RMEX}",
+              "{G5Z2-O2RG60FI-2464QJVF}"
+            ]
+          },
+          "email": {
+            "n": 9,
+            "ids_external": [
+              "{L2F2-M5LI18NW-9784ALPC}",
+              "{B7Y3-F5JR55AU-0608KNTD}"
+            ]
+          },
+          "file": {
+            "n": 0,
+            "ids": []
+          }
+        },
+        "data_quality_warnings": [
+          "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days), http_job_sites (60.8% exact match on validated raw r4.2 days), http_cloud_storage (85.4% exact match on validated raw r4.2 days). These feed the XGBoost model; treat their contributions with caution.",
+          "Raw CERT r4.2 and the model's training dataset share provenance; these results are not independent external validation."
+        ],
+        "feature_compatibility": {
+          "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+          "matches_service_version": true,
+          "imperfect_features": {
+            "http_after_hours": 0.731,
+            "http_job_sites": 0.608,
+            "http_cloud_storage": 0.854
+          },
+          "original_training_definitions": "unavailable; compatibility verified only on 10/15 features exactly and 2 more at 96.9%"
+        },
+        "versions": {
+          "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+          "threshold": "xgb_fpr_1pct_validation_v1",
+          "baseline": "stat_baseline_v1.0",
+          "ueba": "ueba_v1.0",
+          "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+          "embedding_model": "all-MiniLM-L6-v2_local_norm384"
+        },
+        "separation_note": "XGBoost, Isolation Forest, UEBA deviations and semantic similarity are reported separately and are NOT combined into a risk score. Outputs support human review only; they are not evidence of intent and must not drive employment or disciplinary decisions.",
+        "timing_sec": {
+          "model": 0.0996,
+          "baselines_and_ueba": 0.0491,
+          "semantic_retrieval": 0.0884,
+          "total": 0.2379
+        }
+      },
+      "integrated_analysis_ms_per_day": 293.2
+    },
+    "semantic_memory": {
+      "summary": {
+        "suite": "semantic_memory",
+        "n_tests": 17,
+        "n_pass": 17,
+        "n_fail": 0,
+        "n_blocked": 0,
+        "by_category": {
+          "synthetic_unit": {
+            "pass": 7,
+            "fail": 0,
+            "blocked": 0
+          },
+          "cert_r4.2_records": {
+            "pass": 10,
+            "fail": 0,
+            "blocked": 0
+          }
+        },
+        "elapsed_sec": 56.26,
+        "rss_mb": 733.9
+      },
+      "tests": [
+        {
+          "test": "MiniLM loaded once on CPU and reused",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "first=31.35s second=0.01ms device=cpu"
+        },
+        {
+          "test": "embeddings are 384-d and L2-normalised",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "shape=(1, 384)"
+        },
+        {
+          "test": "summaries and embeddings are deterministic",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "Weekday activity. A few logons, all during working hours. A few removable USB device connections, during working hours. Heavy web browsing, all during working hours. A few emails sent, internal recipients only."
+        },
+        {
+          "test": "summary distinguishes unavailable streams from zero activity",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "Weekday activity. One logon, all during working hours. Web activity not available. Email activity not available."
+        },
+        {
+          "test": "stored summaries contain no user IDs, addresses, URLs, PCs, file names or raw numbers",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "960 stored summaries; with ids/addresses/urls/digits: 0"
+        },
+        {
+          "test": "960 stored vectors are 384-d unit vectors",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "shape=(960, 384) norm range=1.00000-1.00000"
+        },
+        {
+          "test": "same-employee retrieval never returns current/future or other employees' days",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "80 queries; future/other-employee results=0"
+        },
+        {
+          "test": "date filter is enforced inside the repository query (not only post-filtered)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "23 results, all before date"
+        },
+        {
+          "test": "retrieval never crosses source datasets (identical vector planted in cert_r5.2)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "50 cert_r4.2 results; cross-dataset results=0"
+        },
+        {
+          "test": "template / extraction-version isolation: other versions coexist and are never retrieved",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "rows 960->966 (6 other-version rows coexist); other-version results returned=0"
+        },
+        {
+          "test": "AccessContext: analyst same-employee only; senior cross-employee; wrong dataset and auditor denied",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "{\"analyst_same_employee\": \"allowed(5)\", \"analyst_historical_patterns\": \"denied\", \"analyst_reviewed_incidents\": \"denied\", \"senior_historical_patterns\": \"allowed(5)\", \"other_dataset_senior_same_employee\": \"denied\", \"auditor_same_employee\": \"denied\"}"
+        },
+        {
+          "test": "repository-level refusal of cross-employee scope (mirrors RPC)",
+          "category": "synthetic_unit",
+          "status": "pass",
+          "detail": "repository refuses cross-employee scope for a caller without the permission (mirrors RPC 42501)"
+        },
+        {
+          "test": "'reviewed incidents' scope only returns days whose alert has analyst feedback",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "before feedback=0 after=1"
+        },
+        {
+          "test": "future analyst feedback never influences historical retrieval (cutoff <= evaluated day start)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "{\"eval_on_feedback1_day (same-day feedback invisible)\": [], \"eval_day_after_feedback1\": [\"false_positive\"], \"eval_after_feedback2\": [\"true_positive\"], \"explicit_earlier_cutoff\": [\"false_positive\"], \"future_cutoff_clamped\": [\"false_positive\"]}"
+        },
+        {
+          "test": "descriptive check: an after-hours-USB query retrieves USB-heavy days",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "top-10: 10 mention USB activity; 1 are ground-truth suspicious days (descriptive)"
+        },
+        {
+          "test": "descriptive: best same-employee similarity on suspicious vs other days (labels used only here)",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "{\"gt_suspicious_day\": {\"n\": 28, \"median_top1_similarity\": 0.9981, \"p10_top1_similarity\": 0.9342}, \"other_day\": {\"n\": 298, \"median_top1_similarity\": 1.0, \"p10_top1_similarity\": 0.9947}}"
+        },
+        {
+          "test": "retrieval and embedding latency",
+          "category": "cert_r4.2_records",
+          "status": "pass",
+          "detail": "33.2 ms/query (embed + search); 97 summaries/s embedding"
+        }
+      ],
+      "minilm_load_sec": 1.534,
+      "example_summaries": [
+        "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Several emails sent, a few external recipients, a few attachments.",
+        "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes one job-search site visit. Several emails sent, several external recipients, a few attachments.",
+        "Weekday activity. A few logons, one outside working hours. Very heavy web browsing, a few visits after hours. Includes a few job-search site visits. Several emails sent, many external recipients, one attachment."
+      ],
+      "feedback_replay_cases": {
+        "eval_on_feedback1_day (same-day feedback invisible)": [],
+        "eval_day_after_feedback1": [
+          "false_positive"
+        ],
+        "eval_after_feedback2": [
+          "true_positive"
+        ],
+        "explicit_earlier_cutoff": [
+          "false_positive"
+        ],
+        "future_cutoff_clamped": [
+          "false_positive"
+        ]
+      },
+      "example_semantic_retrieval": {
+        "query": "Weekday activity. A few logons, one outside working hours. Several removable USB device connections, several after hours. Several files copied to removable media (document), several after hours.",
+        "results": [
+          {
+            "source_user_id": "BTL0226",
+            "activity_date": "2010-10-08",
+            "similarity": 0.9542,
+            "summary": "Weekday activity. A few logons, one outside working hours. A few removable USB device connections, a few after hours. A few files copied to removable media (document, image), a few after hours. Heavy web browsing, one visit after hours. Several emails sent, several external recipients, a few attachments.",
+            "is_ground_truth_suspicious_day (eval only)": true
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-09-20",
+            "similarity": 0.9518,
+            "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. Several files copied to removable media (document). Moderate web browsing, all during working hours. A few emails sent, a few external recipients, one attachment.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-09-23",
+            "similarity": 0.951,
+            "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. Several files copied to removable media (archive, document, image). Moderate web browsing, all during working hours. A few emails sent, several external recipients.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-08-12",
+            "similarity": 0.9507,
+            "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. A few files copied to removable media (document). Moderate web browsing, all during working hours. A few emails sent, a few external recipients.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-09-08",
+            "similarity": 0.9481,
+            "summary": "Weekday activity. A few logons, one outside working hours. One removable USB device connection, during working hours. A few files copied to removable media (document, image). Moderate web browsing, all during working hours. A few emails sent, internal recipients only.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-08-13",
+            "similarity": 0.9465,
+            "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. Several files copied to removable media (archive, document). Moderate web browsing, all during working hours. A few emails sent, internal recipients only.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-09-29",
+            "similarity": 0.9408,
+            "summary": "Weekday activity. One logon, all during working hours. A few removable USB device connections, during working hours. One file copied to removable media (document). Moderate web browsing, all during working hours. A few emails sent, several external recipients.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CCL0068",
+            "activity_date": "2010-11-24",
+            "similarity": 0.9391,
+            "summary": "Weekday activity. One logon, all during working hours. A few removable USB device connections, during working hours. One file copied to removable media (document). Heavy web browsing, all during working hours. Several emails sent, several external recipients, a few attachments.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CFM0767",
+            "activity_date": "2010-08-11",
+            "similarity": 0.9371,
+            "summary": "Weekday activity. A few logons, all during working hours. A few removable USB device connections, during working hours. A few files copied to removable media (document, image). Moderate web browsing, all during working hours. A few emails sent, one external recipient, a few attachments.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          },
+          {
+            "source_user_id": "CCL0068",
+            "activity_date": "2010-12-10",
+            "similarity": 0.9355,
+            "summary": "Weekday activity. One logon, all during working hours. A few removable USB device connections, during working hours. A few files copied to removable media (document, image). Heavy web browsing, all during working hours. Several emails sent, several external recipients, a few attachments.",
+            "is_ground_truth_suspicious_day (eval only)": false
+          }
+        ]
+      },
+      "novelty_top1_same_employee_similarity": {
+        "gt_suspicious_day": {
+          "n": 28,
+          "median_top1_similarity": 0.9981,
+          "p10_top1_similarity": 0.9342
+        },
+        "other_day": {
+          "n": 298,
+          "median_top1_similarity": 1.0,
+          "p10_top1_similarity": 0.9947
+        }
+      },
+      "retrieval_ms_per_query": 33.2,
+      "embedding_texts_per_sec": 97.4
+    }
+  },
+  "totals": {
+    "pass": 101,
+    "fail": 0,
+    "blocked": 11
+  },
+  "by_category": {
+    "synthetic_unit": {
+      "pass": 56,
+      "fail": 0,
+      "blocked": 0
+    },
+    "supabase_live": {
+      "pass": 18,
+      "fail": 0,
+      "blocked": 11
+    },
+    "local_postgres": {
+      "pass": 1,
+      "fail": 0,
+      "blocked": 0
+    },
+    "cert_r4.2_records": {
+      "pass": 26,
+      "fail": 0,
+      "blocked": 0
+    }
+  },
+  "category_definitions": {
+    "synthetic_unit": "Synthetic unit test (hand-built inputs, no CERT records)",
+    "cert_r4.2_records": "Test on real CERT r4.2 records (bounded subset, LocalRepository backend)",
+    "supabase_live": "Live call to the configured Supabase project",
+    "local_postgres": "Real PostgreSQL 17 (throwaway cluster) running the SQL migrations"
+  },
+  "seed_summary_local": {
+    "n_employees": 16,
+    "n_daily_rows": 960,
+    "n_baseline_rows": 6720,
+    "n_baseline_ok": 5280,
+    "n_memories": 960,
+    "n_analyzed": 671,
+    "n_xgb_suspicious": 21,
+    "n_alerts": 0,
+    "timings_sec": {
+      "employees": 0.0,
+      "daily_features": 0.41,
+      "baselines": 79.51,
+      "embeddings": 9.24,
+      "minilm_load": 0.9,
+      "analysis": 196.03
+    },
+    "total_sec": 285.24,
+    "rss_mb": 790.5,
+    "backend": "local",
+    "table_counts_before": {
+      "employees": 0,
+      "daily_activity_features": 0,
+      "behavioral_baselines": 0,
+      "behavioral_memory": 0,
+      "detection_results": 0,
+      "alerts": 0,
+      "analyst_feedback": 0,
+      "audit_logs": 0
+    },
+    "runs": [
+      {
+        "run": 1,
+        "table_counts": {
+          "employees": 16,
+          "daily_activity_features": 960,
+          "behavioral_baselines": 6720,
+          "behavioral_memory": 960,
+          "detection_results": 671,
+          "alerts": 21,
+          "analyst_feedback": 0,
+          "audit_logs": 696
+        },
+        "n_new_alerts": 21,
+        "total_sec": 322.97
+      },
+      {
+        "run": 2,
+        "table_counts": {
+          "employees": 16,
+          "daily_activity_features": 960,
+          "behavioral_baselines": 6720,
+          "behavioral_memory": 960,
+          "detection_results": 671,
+          "alerts": 21,
+          "analyst_feedback": 0,
+          "audit_logs": 698
+        },
+        "n_new_alerts": 0,
+        "total_sec": 285.24
+      }
+    ],
+    "table_counts": {
+      "employees": 16,
+      "daily_activity_features": 960,
+      "behavioral_baselines": 6720,
+      "behavioral_memory": 960,
+      "detection_results": 671,
+      "alerts": 21,
+      "analyst_feedback": 0,
+      "audit_logs": 698
+    },
+    "storage": {
+      "method": "local JSON payload estimate (no Postgres overhead/indexes)",
+      "tables": {
+        "employees": 6352,
+        "daily_activity_features": 1627674,
+        "behavioral_baselines": 35789422,
+        "behavioral_memory": 2200791,
+        "detection_results": 2591069,
+        "alerts": 15689,
+        "analyst_feedback": 0,
+        "audit_logs": 235404
+      },
+      "total_bytes": 42466401
+    },
+    "snapshot": "data\\processed\\local_db\\aura_local_db.json"
+  },
+  "seed_summary_supabase": {
+    "n_employees": 16,
+    "n_daily_rows": 960,
+    "n_baseline_rows": 6720,
+    "n_baseline_ok": 5280,
+    "n_memories": 960,
+    "n_analyzed": 671,
+    "n_xgb_suspicious": 21,
+    "n_alerts": 0,
+    "timings_sec": {
+      "employees": 0.29,
+      "daily_features": 1.74,
+      "baselines": 87.0,
+      "embeddings": 10.89,
+      "minilm_load": 1.11,
+      "analysis": 1231.58
+    },
+    "total_sec": 1331.64,
+    "rss_mb": 167.4,
+    "backend": "supabase",
+    "table_counts_before": {
+      "employees": 0,
+      "daily_activity_features": 0,
+      "behavioral_baselines": 0,
+      "behavioral_memory": 0,
+      "detection_results": 0,
+      "alerts": 0,
+      "analyst_feedback": 0,
+      "audit_logs": 16,
+      "aura_user_access": 0
+    },
+    "runs": [
+      {
+        "run": 1,
+        "table_counts": {
+          "employees": 16,
+          "daily_activity_features": 960,
+          "behavioral_baselines": 6720,
+          "behavioral_memory": 960,
+          "detection_results": 671,
+          "alerts": 21,
+          "analyst_feedback": 0,
+          "audit_logs": 727,
+          "aura_user_access": 0
+        },
+        "n_new_alerts": 21,
+        "total_sec": 1472.54
+      },
+      {
+        "run": 2,
+        "table_counts": {
+          "employees": 16,
+          "daily_activity_features": 960,
+          "behavioral_baselines": 6720,
+          "behavioral_memory": 960,
+          "detection_results": 671,
+          "alerts": 21,
+          "analyst_feedback": 0,
+          "audit_logs": 730,
+          "aura_user_access": 0
+        },
+        "n_new_alerts": 0,
+        "total_sec": 1331.64
+      }
+    ],
+    "table_counts": {
+      "employees": 16,
+      "daily_activity_features": 960,
+      "behavioral_baselines": 6720,
+      "behavioral_memory": 960,
+      "detection_results": 671,
+      "alerts": 21,
+      "analyst_feedback": 0,
+      "audit_logs": 730,
+      "aura_user_access": 0
+    },
+    "storage": {
+      "method": "pg_total_relation_size via aura_storage_usage()",
+      "tables": {
+        "behavioral_baselines": 32292864,
+        "behavioral_memory": 6750208,
+        "daily_activity_features": 3350528,
+        "detection_results": 2121728,
+        "audit_logs": 483328,
+        "alerts": 114688,
+        "analyst_feedback": 49152,
+        "employees": 49152,
+        "aura_user_access": 16384
+      },
+      "total_bytes": 45228032
+    }
+  },
+  "migration_validation_local": {
+    "environment": "throwaway local PostgreSQL cluster (initdb), removed after run",
+    "postgres_version": "PostgreSQL 17.5 on x86_64-windows, compiled by msvc-19.43.34808, 64-bit",
+    "port": 55432,
+    "shimmed": [
+      "Supabase roles anon/authenticated/service_role",
+      "auth.uid()/auth.role()",
+      "Supabase default privileges for API roles (tables, sequences, functions)",
+      "pgvector type -> real[] with a SQL cosine operator; extension + HNSW index lines skipped"
+    ],
+    "not_validated_locally": [
+      "create extension vector",
+      "HNSW index on extensions.vector",
+      "pgvector <=> operator and vector(384) type",
+      "notify pgrst (no-op locally)",
+      "PostgREST request handling / real JWT claims"
+    ],
+    "pgvector_validated": false,
+    "n_tests": 159,
+    "n_passed": 159,
+    "n_failed": 0,
+    "by_group": {
+      "existing": {
+        "passed": 55,
+        "failed": 0
+      },
+      "new": {
+        "passed": 56,
+        "failed": 0
+      },
+      "004": {
+        "passed": 48,
+        "failed": 0
+      }
+    },
+    "elapsed_sec": 51.2,
+    "n_results": 159
+  },
+  "cert_subset_manifest": {
+    "employees": [
+      "BAH0875",
+      "BAK0964",
+      "BBS0039",
+      "BCB0679",
+      "BDV0168",
+      "BTL0226",
+      "CCL0068",
+      "CFM0767",
+      "HDL0748",
+      "HKB0418",
+      "JCR0921",
+      "KSP0966",
+      "NCO0666",
+      "NMC0486",
+      "RJB0088",
+      "WVB0539"
+    ],
+    "insiders": [
+      "BTL0226",
+      "BDV0168",
+      "CCL0068",
+      "BBS0039"
+    ],
+    "normal_users": [
+      "BAH0875",
+      "BAK0964",
+      "BCB0679",
+      "CFM0767",
+      "HDL0748",
+      "HKB0418",
+      "JCR0921",
+      "KSP0966",
+      "NCO0666",
+      "NMC0486",
+      "RJB0088",
+      "WVB0539"
+    ],
+    "windows": {
+      "BDV0168": [
+        "2010-06-16",
+        "2010-08-14"
+      ],
+      "BTL0226": [
+        "2010-08-23",
+        "2010-10-21"
+      ],
+      "CCL0068": [
+        "2010-11-13",
+        "2011-01-11"
+      ],
+      "BBS0039": [
+        "2010-06-29",
+        "2010-08-27"
+      ],
+      "BAH0875": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "BAK0964": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "BCB0679": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "CFM0767": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "HDL0748": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "HKB0418": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "JCR0921": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "KSP0966": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "NCO0666": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "NMC0486": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "RJB0088": [
+        "2010-08-02",
+        "2010-09-30"
+      ],
+      "WVB0539": [
+        "2010-08-02",
+        "2010-09-30"
+      ]
+    },
+    "n_user_days": 960,
+    "n_active_user_days": 671,
+    "n_ground_truth_suspicious_days": 57,
+    "scan_stats": {
+      "logon.csv": {
+        "rows_scanned": 854859,
+        "rows_for_users": 12333,
+        "sec": 0.5
+      },
+      "device.csv": {
+        "rows_scanned": 405380,
+        "rows_for_users": 2059,
+        "sec": 0.3
+      },
+      "file.csv": {
+        "rows_scanned": 445581,
+        "rows_for_users": 1449,
+        "sec": 0.8
+      },
+      "email.csv": {
+        "rows_scanned": 2629979,
+        "rows_for_users": 44673,
+        "sec": 5.4
+      },
+      "http.csv": {
+        "rows_scanned": 28434423,
+        "rows_kept": 67779,
+        "sec": 50.1,
+        "peak_rss_mb_during_scan": 2901.2
+      }
+    },
+    "elapsed_sec": 75.4,
+    "final_rss_mb": 176.7,
+    "notes": [
+      "Raw logs read with column selection; http.csv streamed via pyarrow (content column never converted).",
+      "No email bodies, file contents, URLs, file names or e-mail addresses are retained in outputs.",
+      "Ground truth is kept in ground_truth_eval_only.parquet and never joined into feature records."
+    ]
+  }
+}

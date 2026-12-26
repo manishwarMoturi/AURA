@@ -1,0 +1,307 @@
+{
+ "rss_before_app_mb": 62.0,
+ "app_create_sec": 0.009,
+ "rss_idle_after_startup_mb": 63.9,
+ "local_processing_latency": {
+  "GET /me": {
+   "n": 40,
+   "median_ms": 18.42,
+   "p95_ms": 23.47,
+   "max_ms": 33.69
+  },
+  "GET /employees": {
+   "n": 40,
+   "median_ms": 22.23,
+   "p95_ms": 27.64,
+   "max_ms": 57.46
+  },
+  "GET /employees/{id}": {
+   "n": 40,
+   "median_ms": 20.12,
+   "p95_ms": 27.04,
+   "max_ms": 34.6
+  },
+  "GET /risk-history": {
+   "n": 40,
+   "median_ms": 15.72,
+   "p95_ms": 25.79,
+   "max_ms": 26.54
+  },
+  "GET /risk-assessments/{id}": {
+   "n": 40,
+   "median_ms": 11.18,
+   "p95_ms": 14.99,
+   "max_ms": 50.53
+  },
+  "GET /alerts": {
+   "n": 40,
+   "median_ms": 14.63,
+   "p95_ms": 19.25,
+   "max_ms": 63.88
+  },
+  "GET /alerts/{id}": {
+   "n": 40,
+   "median_ms": 14.13,
+   "p95_ms": 17.29,
+   "max_ms": 59.36
+  },
+  "GET /dashboard/summary (uncached)": {
+   "n": 40,
+   "median_ms": 15.71,
+   "p95_ms": 18.53,
+   "max_ms": 20.23
+  }
+ },
+ "local_processing_note": "in-memory data and synthetic ES256 tokens: API-side cost only (auth, validation, serialisation); add Supabase round trips for live latency",
+ "investigation_first_call_ms": 3115.4,
+ "investigation_service_load_sec": 2.47,
+ "investigation_sequential_cold_cache": {
+  "n": 18,
+  "median_ms": 349.84,
+  "p95_ms": 396.51,
+  "max_ms": 411.28
+ },
+ "investigation_warm_cache": {
+  "n": 10,
+  "median_ms": 67.95,
+  "p95_ms": 97.65,
+  "max_ms": 352.63
+ },
+ "investigation_concurrent_3_users": {
+  "status_codes": {
+   "200": 8,
+   "429": 4
+  },
+  "latency_200": {
+   "n": 8,
+   "median_ms": 513.48,
+   "p95_ms": 566.44,
+   "max_ms": 628.6
+  },
+  "slots": {
+   "granted": 37,
+   "rejected_global": 4,
+   "rejected_user": 0,
+   "running": 0,
+   "peak_running": 2
+  }
+ },
+ "peak_rss_mb": 672.9,
+ "uvicorn_one_worker": {
+  "startup_to_ready_sec": 3.28,
+  "idle_rss_mb": 65.7,
+  "processes": 2,
+  "unauthenticated_me": 401,
+  "problem_json": "application/problem+json",
+  "health_latency": {
+   "n": 30,
+   "median_ms": 2.87,
+   "p95_ms": 4.67,
+   "max_ms": 6.4
+  },
+  "docs_status": 200
+ },
+ "live_supabase_latency": {
+  "GET /api/v1/dashboard/summary": {
+   "n": 5,
+   "median_ms": 11.0,
+   "p95_ms": 11.8,
+   "max_ms": 1769.1
+  },
+  "dashboard_summary_uncached_ms": 1769.6,
+  "GET /api/v1/employees": {
+   "n": 5,
+   "median_ms": 622.4,
+   "p95_ms": 715.1,
+   "max_ms": 718.5
+  },
+  "GET /api/v1/employees/c3e8e3a4-c171-4c8b-a5d2-804a11a1276e/risk-history": {
+   "n": 5,
+   "median_ms": 445.0,
+   "p95_ms": 486.5,
+   "max_ms": 486.6
+  },
+  "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12": {
+   "n": 5,
+   "median_ms": 1035.7,
+   "p95_ms": 1105.6,
+   "max_ms": 1124.4
+  },
+  "GET /api/v1/detections/25ac89dc-1c56-40f6-94f3-bf126526c12d": {
+   "n": 5,
+   "median_ms": 409.6,
+   "p95_ms": 454.4,
+   "max_ms": 512.4
+  },
+  "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12/agents": {
+   "n": 5,
+   "median_ms": 617.6,
+   "p95_ms": 711.8,
+   "max_ms": 718.5
+  },
+  "GET /api/v1/alerts": {
+   "n": 5,
+   "median_ms": 408.2,
+   "p95_ms": 512.4,
+   "max_ms": 515.8
+  },
+  "GET /api/v1/alerts/8c12562c-b1b2-4318-b000-a265cc7a1864": {
+   "n": 5,
+   "median_ms": 409.3,
+   "p95_ms": 410.6,
+   "max_ms": 430.9
+  },
+  "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930": {
+   "n": 5,
+   "median_ms": 1023.8,
+   "p95_ms": 1027.2,
+   "max_ms": 1028.5
+  },
+  "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/attack-mappings": {
+   "n": 5,
+   "median_ms": 818.4,
+   "p95_ms": 819.1,
+   "max_ms": 822.5
+  },
+  "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/recommendations": {
+   "n": 5,
+   "median_ms": 819.1,
+   "p95_ms": 820.9,
+   "max_ms": 821.1
+  },
+  "GET /api/v1/audit-logs": {
+   "n": 5,
+   "median_ms": 204.6,
+   "p95_ms": 210.0,
+   "max_ms": 308.0
+  },
+  "GET /api/v1/frameworks/attack/T1052.001": {
+   "n": 5,
+   "median_ms": 10.3,
+   "p95_ms": 11.0,
+   "max_ms": 37.8
+  },
+  "GET /api/v1/frameworks/nist/sp800_53r5:MP-7": {
+   "n": 5,
+   "median_ms": 9.0,
+   "p95_ms": 9.2,
+   "max_ms": 550.4
+  },
+  "POST /api/v1/investigations": {
+   "cold_ms": 1025.2,
+   "retrospective_ms": 1450.9,
+   "warm_cache_ms": 870.5,
+   "service_load_sec": 0.2
+  }
+ },
+ "live_supabase_latency_before_connection_reuse": {
+  "GET /api/v1/dashboard/summary": {
+   "n": 5,
+   "median_ms": 13.7,
+   "p95_ms": 23.3,
+   "max_ms": 7157.9
+  },
+  "dashboard_summary_uncached_ms": 6918.5,
+  "GET /api/v1/employees": {
+   "n": 5,
+   "median_ms": 1253.1,
+   "p95_ms": 1264.4,
+   "max_ms": 1297.0
+  },
+  "GET /api/v1/employees/c3e8e3a4-c171-4c8b-a5d2-804a11a1276e/risk-history": {
+   "n": 5,
+   "median_ms": 1145.9,
+   "p95_ms": 1355.1,
+   "max_ms": 1392.4
+  },
+  "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12": {
+   "n": 5,
+   "median_ms": 2040.3,
+   "p95_ms": 2070.3,
+   "max_ms": 2149.8
+  },
+  "GET /api/v1/detections/25ac89dc-1c56-40f6-94f3-bf126526c12d": {
+   "n": 5,
+   "median_ms": 1348.3,
+   "p95_ms": 1419.0,
+   "max_ms": 1438.2
+  },
+  "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12/agents": {
+   "n": 5,
+   "median_ms": 1642.8,
+   "p95_ms": 1649.4,
+   "max_ms": 1733.3
+  },
+  "GET /api/v1/alerts": {
+   "n": 5,
+   "median_ms": 1049.5,
+   "p95_ms": 1077.6,
+   "max_ms": 1145.1
+  },
+  "GET /api/v1/alerts/8c12562c-b1b2-4318-b000-a265cc7a1864": {
+   "n": 5,
+   "median_ms": 981.1,
+   "p95_ms": 1018.9,
+   "max_ms": 1029.6
+  },
+  "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930": {
+   "n": 5,
+   "median_ms": 1604.5,
+   "p95_ms": 1667.1,
+   "max_ms": 1740.3
+  },
+  "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/attack-mappings": {
+   "n": 5,
+   "median_ms": 1431.7,
+   "p95_ms": 1433.5,
+   "max_ms": 1434.3
+  },
+  "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/recommendations": {
+   "n": 5,
+   "median_ms": 1380.8,
+   "p95_ms": 1413.6,
+   "max_ms": 1491.8
+  },
+  "GET /api/v1/audit-logs": {
+   "n": 5,
+   "median_ms": 819.5,
+   "p95_ms": 822.8,
+   "max_ms": 929.3
+  },
+  "GET /api/v1/frameworks/attack/T1052.001": {
+   "n": 5,
+   "median_ms": 11.1,
+   "p95_ms": 12.3,
+   "max_ms": 58.6
+  },
+  "GET /api/v1/frameworks/nist/sp800_53r5:MP-7": {
+   "n": 5,
+   "median_ms": 8.7,
+   "p95_ms": 10.4,
+   "max_ms": 609.0
+  },
+  "POST /api/v1/investigations": {
+   "cold_ms": 1848.8,
+   "retrospective_ms": 1884.1,
+   "warm_cache_ms": 1599.9,
+   "service_load_sec": 0.22
+  }
+ },
+ "supabase_single_query_round_trip_ms": {
+  "new_tls_client_per_query_median": 1120,
+  "shared_pool_median": 208,
+  "n": 6
+ },
+ "db_round_trips_per_request": {
+  "GET /me": 0,
+  "GET /dashboard/summary (uncached)": 25,
+  "GET /employees": 2,
+  "GET /employees/{id}": 2,
+  "GET /employees/{id}/risk-history": 2,
+  "GET /risk-assessments/{id}": 5,
+  "GET /risk-assessments/{id}/agents": 3,
+  "GET /alerts": 2,
+  "GET /alerts/{id}": 2,
+  "note": "counted with the in-memory backend after the 30 s principal cache is warm; a cold principal adds 1 privileged lookup"
+ }
+}

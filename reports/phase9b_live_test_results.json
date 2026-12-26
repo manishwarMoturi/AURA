@@ -1,0 +1,115 @@
+{
+ "suites": {
+  "phase9b_live": {
+   "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 12
+   },
+   "elapsed_sec": 2.69,
+   "tests": [
+    {
+     "test": "readiness: schema_009 = ok on the live project (function bodies match the reviewed manifest)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "real JWTs: every test account is verified via JWKS; outsider (no access row) gets 403 on data routes",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "routine decision by the analyst: effective, alert closed, feedback attributed to the verified analyst",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "two-person: analyst proposal pending; analyst cannot confirm; SENIOR confirms; SENIOR cannot confirm own",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "disagreement: SENIOR disagrees, analyst/SENIOR cannot resolve, SENIOR2 resolves (third independent person)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "stale evidence: re-ingested daily features -> confirmation 412; proposer voids; fresh review possible",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "idempotent replay after access revocation is refused (API and direct RPC)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "direct PostgREST bypass with the analyst token: alerts.status update, analyst_feedback insert, decision insert, helper RPCs all refused",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "auditor: reads decisions/history/analytics, every write refused",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "advisory action: proposed by analyst, approved by SENIOR, completion reported_not_verified",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "candidates: admin-only review; simulated candidates cannot be approved (if SENIOR2 is an admin)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    },
+    {
+     "test": "invariance: 24 demo alerts (status, updated_at), 671 assessments, agent/investigation counts unchanged",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)",
+     "ms": 0
+    }
+   ],
+   "executed": false,
+   "reason": "migration 009 not deployed; test accounts missing in .env: ANALYST, SENIOR, SENIOR2, AUDITOR, OUTSIDER; dry run (pass --execute)"
+  }
+ },
+ "totals": {
+  "PASS": 0,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "DEFERRED": 12
+ },
+ "by_category": {
+  "supabase_live_user": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 12
+  }
+ }
+}

@@ -1,0 +1,1006 @@
+{
+ "runs": [
+  {
+   "rows": [
+    {
+     "run": 1,
+     "case": "normal_day",
+     "employee": "JCR0921",
+     "date": "2010-08-12",
+     "mode": "detection_time",
+     "timeline_id": "4620b6f9-1447-5072-b750-0f0ad5902930",
+     "timeline_key": "5499996d5115d27415038b86c7a648839fc7378dc3b404ac89f5b2d78083eee0",
+     "risk_assessment_id": "f8697a87-a1ca-4324-8e0a-c6dcc98e6341",
+     "risk_band": "low",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 93,
+     "n_patterns": 0,
+     "n_mappings": 2,
+     "n_recommendations": 4,
+     "mappings": [
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 441.6,
+     "persist_ms": 970.7,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "normal_day",
+     "employee": "JCR0921",
+     "date": "2010-08-12",
+     "mode": "retrospective",
+     "timeline_id": "b82a1830-e3a8-566b-982e-6ff3b21c936f",
+     "timeline_key": "bb92c9697d5fa5600bd7c3ccd868df564b25c2133b129659d8400699df56b13b",
+     "risk_assessment_id": "f8697a87-a1ca-4324-8e0a-c6dcc98e6341",
+     "risk_band": "low",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 117,
+     "n_patterns": 0,
+     "n_mappings": 2,
+     "n_recommendations": 4,
+     "mappings": [
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 367.2,
+     "persist_ms": 945.8,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "cold_start",
+     "employee": "RJB0088",
+     "date": "2010-08-02",
+     "mode": "detection_time",
+     "timeline_id": "b037784e-bc0b-5ed4-9c1b-9982a3616424",
+     "timeline_key": "834773ee2d061eabf89b49bfa3432a273ed83e2e89af55575a6fc61b7afedae3",
+     "risk_assessment_id": "67cfcbdd-be36-485c-a7a2-465022faf240",
+     "risk_band": null,
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 43,
+     "n_patterns": 0,
+     "n_mappings": 0,
+     "n_recommendations": 2,
+     "mappings": [],
+     "build_ms": 293.5,
+     "persist_ms": 599.3,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "cold_start",
+     "employee": "RJB0088",
+     "date": "2010-08-02",
+     "mode": "retrospective",
+     "timeline_id": "f9d9683e-c7c8-5c84-81e7-9f8128cc9438",
+     "timeline_key": "48cc0bd6a9dd589756f8d8f3d3b3ed0ee21f18c7b9cf359fee1a0f24b26ff774",
+     "risk_assessment_id": "67cfcbdd-be36-485c-a7a2-465022faf240",
+     "risk_band": null,
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 106,
+     "n_patterns": 0,
+     "n_mappings": 1,
+     "n_recommendations": 4,
+     "mappings": [
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 326.8,
+     "persist_ms": 850.2,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "bdv0168_incident_day",
+     "employee": "BDV0168",
+     "date": "2010-07-30",
+     "mode": "detection_time",
+     "timeline_id": "545e53d4-4fe4-5f3f-80bf-5444e3f89588",
+     "timeline_key": "ea766c27a4abf8920727bcff28854855906a91eebc6f67f34592a175bb544a62",
+     "risk_assessment_id": "8379af7e-44a7-4521-affd-fc83e149a294",
+     "risk_band": "medium",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 129,
+     "n_patterns": 7,
+     "n_mappings": 4,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 348.3,
+     "persist_ms": 921.7,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "bdv0168_incident_day",
+     "employee": "BDV0168",
+     "date": "2010-07-30",
+     "mode": "retrospective",
+     "timeline_id": "fd547a9d-28c6-5ac3-bece-8a12b16f7dee",
+     "timeline_key": "24da1e4c678f95f5166dd67b8f83e9db4a3014221f5e88417e26eccdcb896233",
+     "risk_assessment_id": "8379af7e-44a7-4521-affd-fc83e149a294",
+     "risk_band": "medium",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 157,
+     "n_patterns": 7,
+     "n_mappings": 4,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 340.2,
+     "persist_ms": 980.2,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "btl0226_xgboost_missed",
+     "employee": "BTL0226",
+     "date": "2010-10-08",
+     "mode": "detection_time",
+     "timeline_id": "d561089f-6d99-5fab-9515-745d0fb3b5f3",
+     "timeline_key": "7dfbd205540cf4c738f0663dfaefabd9478105ae0a5ad93a1adf246349c9e078",
+     "risk_assessment_id": "ebbf023f-f621-4ba2-a3b9-4bfed2e4f666",
+     "risk_band": "critical",
+     "alert_id": "b0d59155-4d76-44dd-a072-d4863e5f4e14",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 105,
+     "n_patterns": 6,
+     "n_mappings": 5,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 334.6,
+     "persist_ms": 1073.8,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "btl0226_xgboost_missed",
+     "employee": "BTL0226",
+     "date": "2010-10-08",
+     "mode": "retrospective",
+     "timeline_id": "09de01df-b512-57da-a555-65100832094d",
+     "timeline_key": "e2579b11c45f3c9248b8c7dfb9ddbc80abc062adfc89b8132e71a2e350a79b37",
+     "risk_assessment_id": "ebbf023f-f621-4ba2-a3b9-4bfed2e4f666",
+     "risk_band": "critical",
+     "alert_id": "b0d59155-4d76-44dd-a072-d4863e5f4e14",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 127,
+     "n_patterns": 6,
+     "n_mappings": 5,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 358.8,
+     "persist_ms": 1163.8,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "ccl0068_critical_false_positive",
+     "employee": "CCL0068",
+     "date": "2010-11-29",
+     "mode": "detection_time",
+     "timeline_id": "6247c89c-504d-5e72-9d51-47ca2a49649e",
+     "timeline_key": "02c6e19f2f374e16811200d99804f8f441b76f3d4ee9a408f7ef45e08a0686c5",
+     "risk_assessment_id": "9efa7f4e-e668-492f-a63a-b82f10eb0a12",
+     "risk_band": "critical",
+     "alert_id": "166246c0-d14a-4595-a6c4-3e83db58189b",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 20,
+     "n_patterns": 0,
+     "n_mappings": 1,
+     "n_recommendations": 18,
+     "mappings": [
+      [
+       "T1052.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 328.0,
+     "persist_ms": 890.9,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "ccl0068_critical_false_positive",
+     "employee": "CCL0068",
+     "date": "2010-11-29",
+     "mode": "retrospective",
+     "timeline_id": "93ef40a9-c08e-5085-ad36-29eb47b6e719",
+     "timeline_key": "3df64f8ff1b58bf5220bc553a2c9710f4caf24f09e7dd5370fe2e23fa645fe16",
+     "risk_assessment_id": "9efa7f4e-e668-492f-a63a-b82f10eb0a12",
+     "risk_band": "critical",
+     "alert_id": "166246c0-d14a-4595-a6c4-3e83db58189b",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 88,
+     "n_patterns": 2,
+     "n_mappings": 3,
+     "n_recommendations": 27,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "limited",
+       "after"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "context_only",
+       "weak",
+       "after"
+      ]
+     ],
+     "build_ms": 364.2,
+     "persist_ms": 1049.6,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "xgboost_flag_without_agent_finding",
+     "employee": "BDV0168",
+     "date": "2010-08-10",
+     "mode": "detection_time",
+     "timeline_id": "ac465a82-79b4-5fa1-9877-a9bbb197595a",
+     "timeline_key": "35a73ebab5cb1088e9015d7e7a327a7c732ef0f50c047671b166b3588c7f3597",
+     "risk_assessment_id": "3be3e7bc-c944-44f9-9832-97506da8c939",
+     "risk_band": "medium",
+     "alert_id": "aaf641e9-4b8d-4279-838d-39e2406ed413",
+     "alert_source": "xgboost_threshold",
+     "alert_open_flag": true,
+     "n_items": 57,
+     "n_patterns": 1,
+     "n_mappings": 3,
+     "n_recommendations": 20,
+     "mappings": [
+      [
+       "T1052.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 342.3,
+     "persist_ms": 1068.0,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 1,
+     "case": "xgboost_flag_without_agent_finding",
+     "employee": "BDV0168",
+     "date": "2010-08-10",
+     "mode": "retrospective",
+     "timeline_id": "e85e3d0f-0f61-57b8-9156-448ed2fd1b27",
+     "timeline_key": "b2a07c19d8f5b237848d23fa2e6f7f56aa1ea3818f5a4bddc6b6d308ffdb1b3a",
+     "risk_assessment_id": "3be3e7bc-c944-44f9-9832-97506da8c939",
+     "risk_band": "medium",
+     "alert_id": "aaf641e9-4b8d-4279-838d-39e2406ed413",
+     "alert_source": "xgboost_threshold",
+     "alert_open_flag": true,
+     "n_items": 132,
+     "n_patterns": 1,
+     "n_mappings": 3,
+     "n_recommendations": 20,
+     "mappings": [
+      [
+       "T1052.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 350.4,
+     "persist_ms": 1057.0,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    }
+   ]
+  },
+  {
+   "rows": [
+    {
+     "run": 2,
+     "case": "normal_day",
+     "employee": "JCR0921",
+     "date": "2010-08-12",
+     "mode": "detection_time",
+     "timeline_id": "4620b6f9-1447-5072-b750-0f0ad5902930",
+     "timeline_key": "5499996d5115d27415038b86c7a648839fc7378dc3b404ac89f5b2d78083eee0",
+     "risk_assessment_id": "f8697a87-a1ca-4324-8e0a-c6dcc98e6341",
+     "risk_band": "low",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 93,
+     "n_patterns": 0,
+     "n_mappings": 2,
+     "n_recommendations": 4,
+     "mappings": [
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 580.7,
+     "persist_ms": 856.5,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "normal_day",
+     "employee": "JCR0921",
+     "date": "2010-08-12",
+     "mode": "retrospective",
+     "timeline_id": "b82a1830-e3a8-566b-982e-6ff3b21c936f",
+     "timeline_key": "bb92c9697d5fa5600bd7c3ccd868df564b25c2133b129659d8400699df56b13b",
+     "risk_assessment_id": "f8697a87-a1ca-4324-8e0a-c6dcc98e6341",
+     "risk_band": "low",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 117,
+     "n_patterns": 0,
+     "n_mappings": 2,
+     "n_recommendations": 4,
+     "mappings": [
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 535.5,
+     "persist_ms": 928.5,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "cold_start",
+     "employee": "RJB0088",
+     "date": "2010-08-02",
+     "mode": "detection_time",
+     "timeline_id": "b037784e-bc0b-5ed4-9c1b-9982a3616424",
+     "timeline_key": "834773ee2d061eabf89b49bfa3432a273ed83e2e89af55575a6fc61b7afedae3",
+     "risk_assessment_id": "67cfcbdd-be36-485c-a7a2-465022faf240",
+     "risk_band": null,
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 43,
+     "n_patterns": 0,
+     "n_mappings": 0,
+     "n_recommendations": 2,
+     "mappings": [],
+     "build_ms": 479.6,
+     "persist_ms": 609.6,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "cold_start",
+     "employee": "RJB0088",
+     "date": "2010-08-02",
+     "mode": "retrospective",
+     "timeline_id": "f9d9683e-c7c8-5c84-81e7-9f8128cc9438",
+     "timeline_key": "48cc0bd6a9dd589756f8d8f3d3b3ed0ee21f18c7b9cf359fee1a0f24b26ff774",
+     "risk_assessment_id": "67cfcbdd-be36-485c-a7a2-465022faf240",
+     "risk_band": null,
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 106,
+     "n_patterns": 0,
+     "n_mappings": 1,
+     "n_recommendations": 4,
+     "mappings": [
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 498.8,
+     "persist_ms": 936.2,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "bdv0168_incident_day",
+     "employee": "BDV0168",
+     "date": "2010-07-30",
+     "mode": "detection_time",
+     "timeline_id": "545e53d4-4fe4-5f3f-80bf-5444e3f89588",
+     "timeline_key": "ea766c27a4abf8920727bcff28854855906a91eebc6f67f34592a175bb544a62",
+     "risk_assessment_id": "8379af7e-44a7-4521-affd-fc83e149a294",
+     "risk_band": "medium",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 129,
+     "n_patterns": 7,
+     "n_mappings": 4,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 544.5,
+     "persist_ms": 957.9,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "bdv0168_incident_day",
+     "employee": "BDV0168",
+     "date": "2010-07-30",
+     "mode": "retrospective",
+     "timeline_id": "fd547a9d-28c6-5ac3-bece-8a12b16f7dee",
+     "timeline_key": "24da1e4c678f95f5166dd67b8f83e9db4a3014221f5e88417e26eccdcb896233",
+     "risk_assessment_id": "8379af7e-44a7-4521-affd-fc83e149a294",
+     "risk_band": "medium",
+     "alert_id": null,
+     "alert_source": null,
+     "alert_open_flag": false,
+     "n_items": 157,
+     "n_patterns": 7,
+     "n_mappings": 4,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 556.9,
+     "persist_ms": 1029.8,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "btl0226_xgboost_missed",
+     "employee": "BTL0226",
+     "date": "2010-10-08",
+     "mode": "detection_time",
+     "timeline_id": "d561089f-6d99-5fab-9515-745d0fb3b5f3",
+     "timeline_key": "7dfbd205540cf4c738f0663dfaefabd9478105ae0a5ad93a1adf246349c9e078",
+     "risk_assessment_id": "ebbf023f-f621-4ba2-a3b9-4bfed2e4f666",
+     "risk_band": "critical",
+     "alert_id": "b0d59155-4d76-44dd-a072-d4863e5f4e14",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 105,
+     "n_patterns": 6,
+     "n_mappings": 5,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 314.3,
+     "persist_ms": 913.4,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "btl0226_xgboost_missed",
+     "employee": "BTL0226",
+     "date": "2010-10-08",
+     "mode": "retrospective",
+     "timeline_id": "09de01df-b512-57da-a555-65100832094d",
+     "timeline_key": "e2579b11c45f3c9248b8c7dfb9ddbc80abc062adfc89b8132e71a2e350a79b37",
+     "risk_assessment_id": "ebbf023f-f621-4ba2-a3b9-4bfed2e4f666",
+     "risk_band": "critical",
+     "alert_id": "b0d59155-4d76-44dd-a072-d4863e5f4e14",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 127,
+     "n_patterns": 6,
+     "n_mappings": 5,
+     "n_recommendations": 22,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "moderate",
+       "assessed_day"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1567.002",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 341.7,
+     "persist_ms": 960.2,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "ccl0068_critical_false_positive",
+     "employee": "CCL0068",
+     "date": "2010-11-29",
+     "mode": "detection_time",
+     "timeline_id": "6247c89c-504d-5e72-9d51-47ca2a49649e",
+     "timeline_key": "02c6e19f2f374e16811200d99804f8f441b76f3d4ee9a408f7ef45e08a0686c5",
+     "risk_assessment_id": "9efa7f4e-e668-492f-a63a-b82f10eb0a12",
+     "risk_band": "critical",
+     "alert_id": "166246c0-d14a-4595-a6c4-3e83db58189b",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 20,
+     "n_patterns": 0,
+     "n_mappings": 1,
+     "n_recommendations": 18,
+     "mappings": [
+      [
+       "T1052.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 329.3,
+     "persist_ms": 893.6,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "ccl0068_critical_false_positive",
+     "employee": "CCL0068",
+     "date": "2010-11-29",
+     "mode": "retrospective",
+     "timeline_id": "93ef40a9-c08e-5085-ad36-29eb47b6e719",
+     "timeline_key": "3df64f8ff1b58bf5220bc553a2c9710f4caf24f09e7dd5370fe2e23fa645fe16",
+     "risk_assessment_id": "9efa7f4e-e668-492f-a63a-b82f10eb0a12",
+     "risk_band": "critical",
+     "alert_id": "166246c0-d14a-4595-a6c4-3e83db58189b",
+     "alert_source": "risk_engine",
+     "alert_open_flag": true,
+     "n_items": 88,
+     "n_patterns": 2,
+     "n_mappings": 3,
+     "n_recommendations": 27,
+     "mappings": [
+      [
+       "T1052.001",
+       "candidate_mapping",
+       "limited",
+       "after"
+      ],
+      [
+       "T1074.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "context_only",
+       "weak",
+       "after"
+      ]
+     ],
+     "build_ms": 391.2,
+     "persist_ms": 1116.5,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "xgboost_flag_without_agent_finding",
+     "employee": "BDV0168",
+     "date": "2010-08-10",
+     "mode": "detection_time",
+     "timeline_id": "ac465a82-79b4-5fa1-9877-a9bbb197595a",
+     "timeline_key": "35a73ebab5cb1088e9015d7e7a327a7c732ef0f50c047671b166b3588c7f3597",
+     "risk_assessment_id": "3be3e7bc-c944-44f9-9832-97506da8c939",
+     "risk_band": "medium",
+     "alert_id": "aaf641e9-4b8d-4279-838d-39e2406ed413",
+     "alert_source": "xgboost_threshold",
+     "alert_open_flag": true,
+     "n_items": 57,
+     "n_patterns": 1,
+     "n_mappings": 3,
+     "n_recommendations": 20,
+     "mappings": [
+      [
+       "T1052.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 357.3,
+     "persist_ms": 899.9,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    },
+    {
+     "run": 2,
+     "case": "xgboost_flag_without_agent_finding",
+     "employee": "BDV0168",
+     "date": "2010-08-10",
+     "mode": "retrospective",
+     "timeline_id": "e85e3d0f-0f61-57b8-9156-448ed2fd1b27",
+     "timeline_key": "b2a07c19d8f5b237848d23fa2e6f7f56aa1ea3818f5a4bddc6b6d308ffdb1b3a",
+     "risk_assessment_id": "3be3e7bc-c944-44f9-9832-97506da8c939",
+     "risk_band": "medium",
+     "alert_id": "aaf641e9-4b8d-4279-838d-39e2406ed413",
+     "alert_source": "xgboost_threshold",
+     "alert_open_flag": true,
+     "n_items": 132,
+     "n_patterns": 1,
+     "n_mappings": 3,
+     "n_recommendations": 20,
+     "mappings": [
+      [
+       "T1052.001",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1048",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ],
+      [
+       "T1078",
+       "no_mapping",
+       "none",
+       "assessed_day"
+      ]
+     ],
+     "build_ms": 622.1,
+     "persist_ms": 991.0,
+     "timeline_created": false,
+     "mappings_created": 0,
+     "recommendations_created": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,963 @@
+{
+ "suites": {
+  "risk_scoring_unit": {
+   "counts": {
+    "PASS": 27,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 0.11,
+   "tests": [
+    {
+     "test": "contribution: ok requires a value in [0,1]; unavailable statuses carry None",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "assessment contract: not_assessed has no score/band; incomplete never low; scores 0..100",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "percentile map is monotone, mid-rank, and needs >= 100 fitted values",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 2.0
+    },
+    {
+     "test": "normalisation artifact is sha256-pinned (tampering rejected)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 39.1
+    },
+    {
+     "test": "XGBoost adapter keeps raw score, classification and the unchanged 0.9271 threshold; percentile != probability",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 4.1
+    },
+    {
+     "test": "XGBoost evidence domains come from positive SHAP mass (top-5)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "missing XGBoost score -> not_available (never zero)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "failing adapter -> status failed, not zero risk",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "UEBA: correlated metrics counted once (USB total + USB after hours = one group)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "UEBA: ordinary activity alone (after hours, USB, job sites) is capped",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "UEBA: novel jump vs constant history is finite and bounded (no division by zero)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "UEBA: cold start -> insufficient_history (not zero); decreases are not risk",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "UEBA: compact stored deviations without direction/delta -> failed, never silently zero",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "semantic: only true_positive reviews count; no reviews -> not_available",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "semantic activation gate: a confirmed review does NOT enter the score unless the config opts in",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 5.1
+    },
+    {
+     "test": "all three aggregation methods stay in [0,100] and are monotone in each input",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 5.0
+    },
+    {
+     "test": "zero-weight Isolation Forest does not change the score; optional sources never make it incomplete",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "missing required source -> incomplete with reduced coverage; both missing -> not_assessed",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "corroboration requires non-duplicated evidence (shared-domain agreement does not count)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "uncorroborated high score capped at medium; extreme single source may reach high (review priority)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "accumulated bands never produce critical; critical requires that day's own evidence",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "configuration validation rejects inconsistent settings",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "configurations are immutable: derive() creates a new version and a new content hash",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "engine: normal day -> complete, low; same input -> same output (deterministic)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 5.1
+    },
+    {
+     "test": "engine: XGBoost miss caught by UEBA on non-overlapping evidence",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "engine: XGBoost finding without UEBA corroboration: moderate -> capped at medium; extreme -> high, never critical",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "engine: cold-start employee -> incomplete with explicit warning, never low",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 4.5
+    }
+   ]
+  },
+  "risk_temporal_unit": {
+   "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 0.08,
+   "tests": [
+    {
+     "test": "decay halves the accumulated risk after exactly one half-life (calendar days)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "accumulated score stays within [0, 100] and saturates instead of growing without bound",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 20.0
+    },
+    {
+     "test": "repeated moderate days accumulate above any single moderate day",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "days below the evidence floor add nothing; a single high day decays over the following week",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "missing calendar days (no activity) only decay; they are not treated as normal evidence",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "no look-ahead: a state dated on or after the assessed day is rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "a state from another scoring version is not carried over (reset reported)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "step() and accumulate_series() give identical results (single implementation of the formula)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "half-life is configurable: shorter half-life forgets faster",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "engine: accumulated score is stored separately from the daily score and drives the band per band_basis",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 40.0
+    }
+   ]
+  },
+  "risk_integration": {
+   "counts": {
+    "PASS": 21,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 85.51,
+   "tests": [
+    {
+     "test": "frozen v1 artifacts load with sha256 verification; XGBoost threshold unchanged (0.9271)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "method=noisy_or basis=accumulated half_life=3.0",
+     "ms": 6.4
+    },
+    {
+     "test": "real held-out normal-user day -> complete assessment, low band",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "TYB0779 2010-07-15 daily=0.00",
+     "ms": 9864.1
+    },
+    {
+     "test": "real suspicious day that XGBoost missed: engine raises it (UEBA evidence)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "CEJ0109 2011-03-22 xgb=0.879 daily=99.6 band=critical",
+     "ms": 713.5
+    },
+    {
+     "test": "real cold-start day -> incomplete, explicit warning, never presented as low",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "5 cold-start days: status incomplete, band None",
+     "ms": 1904.2
+    },
+    {
+     "test": "per-assessment engine reproduces the vectorised offline evaluation (300 held-out days)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "max |engine - vectorised| = 4.81e-05",
+     "ms": 2255.4
+    },
+    {
+     "test": "temporal accumulation on a real insider: step-by-step chain == evaluation series; decays over gaps",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "EGD0132: 83 days, peak accumulated 82.6",
+     "ms": 626.2
+    },
+    {
+     "test": "future-data leakage: a later temporal state is refused",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 7.4
+    },
+    {
+     "test": "failed / missing required source on a real day -> incomplete or not_assessed, never zero",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "xgb missing -> incomplete; ueba failed -> incomplete",
+     "ms": 11.8
+    },
+    {
+     "test": "analysis -> assessment -> persisted, in date order (real employee BDV0168, 2010-07-15..08-06)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "23 assessments; bands {'low': 12, 'medium': 6, nan: 4, 'high': 1}",
+     "ms": 8253.0
+    },
+    {
+     "test": "idempotent re-run: no new assessments, alerts or detections; stored rows unchanged",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 8024.4
+    },
+    {
+     "test": "temporal state is read only from earlier stored assessments of the same scoring version",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.9
+    },
+    {
+     "test": "review alert for an engine-flagged day XGBoost missed; risk_score copied from the stored assessment",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "1 risk_engine review alert(s), 1 XGBoost alert(s) for BDV0168",
+     "ms": 0.0
+    },
+    {
+     "test": "existing analyst review status is preserved and the score is not replaced by a new scoring version",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "alert cc914877 kept status under_review and risk_v1.0 score 99.81",
+     "ms": 714.0
+    },
+    {
+     "test": "assessments must match their detection's employee/date/version (consistency enforced)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 3.8
+    },
+    {
+     "test": "configurations are immutable versioned records (same version, different content rejected)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "risk operations are audited (config publish, assessment inserts, risk_score_set)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "26 risk audit entries",
+     "ms": 17.0
+    },
+    {
+     "test": "migration 004 schema (11 tables, RLS, constraints) verified live",
+     "category": "supabase_live",
+     "status": "PASS",
+     "detail": "34 constraints, 12 triggers; all 11 post-004 tables in the storage report (17 AURA tables in total after later migrations)",
+     "ms": 206.3
+    },
+    {
+     "test": "publish frozen risk_v1.0 configuration live (immutable)",
+     "category": "supabase_live",
+     "status": "PASS",
+     "detail": "sha 47cb176e7c66, created_by service_role:aura-risk-engine; update rejected: APIError: {'message': 'permission denied for table risk_scoring_config', 'code':",
+     "ms": 616.9
+    },
+    {
+     "test": "live assessment insert-if-absent + idempotent re-run",
+     "category": "supabase_live",
+     "status": "PASS",
+     "detail": "671 assessments 1:1 with detections; duplicate ignored; DELETE refused",
+     "ms": 561.4
+    },
+    {
+     "test": "live alert risk_score attachment from a persisted assessment",
+     "category": "supabase_live",
+     "status": "PASS",
+     "detail": "24 scored alerts (21 XGBoost, 3 risk_engine); wrong score refused",
+     "ms": 3228.4
+    },
+    {
+     "test": "live analyst review status preserved",
+     "category": "supabase_live",
+     "status": "PASS",
+     "detail": "statuses unchanged over 2 runs; re-linking an alert to another assessment refused (APIError: {'message': 'alert aaf641e9-4b8d-4279-838d-39e2406)",
+     "ms": 3420.5
+    }
+   ],
+   "examples": {
+    "normal": {
+     "employee_id": "TYB0779",
+     "activity_date": "2010-07-15",
+     "scoring_version": "risk_v1.0",
+     "status": "complete",
+     "daily_score": 0.0,
+     "accumulated_score": 0.0,
+     "band": "low",
+     "band_basis": "accumulated",
+     "coverage": 1.0,
+     "contributions": [
+      {
+       "source": "xgboost",
+       "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+       "status": "ok",
+       "contribution": 0.0,
+       "confidence": null,
+       "finding": "XGBoost score 0.0030 (normal at the unchanged threshold 0.927122175693512); percentile 0.0665 among normal tuning days",
+       "evidence_refs": {
+        "shap_top": [
+         {
+          "feature": "http_visits",
+          "value": 29.0,
+          "shap_value": -2.17575
+         },
+         {
+          "feature": "usb_connect",
+          "value": 0.0,
+          "shap_value": -1.1008
+         },
+         {
+          "feature": "logon_count",
+          "value": 2.0,
+          "shap_value": -0.94746
+         },
+         {
+          "feature": "http_cloud_storage",
+          "value": 1.0,
+          "shap_value": -0.72809
+         },
+         {
+          "feature": "http_after_hours",
+          "value": 0.0,
+          "shap_value": -0.49088
+         }
+        ]
+       },
+       "evidence_domains": [],
+       "data_quality_warnings": [],
+       "details": {
+        "raw_score": 0.003037771675735712,
+        "classification": "normal",
+        "threshold": 0.927122175693512,
+        "percentile": 0.06651889605024551,
+        "note": "percentile among normal days, not a probability of malicious intent"
+       }
+      },
+      {
+       "source": "ueba",
+       "source_version": "ueba_v1.0",
+       "status": "ok",
+       "contribution": 0.0,
+       "confidence": null,
+       "finding": "No notable personal deviations",
+       "evidence_refs": {
+        "notable_metrics": [],
+        "email_evidence": {
+         "emails_sent": 3,
+         "total_recipients": 9,
+         "external_recipient_count": 9,
+         "emails_with_external_recipients": 3,
+         "attachment_count": 3,
+         "total_size_bytes": 102550,
+         "after_hours_email_count": 0,
+         "new_external_domain_count": 0,
+         "email_history_days_before": 192
+        },
+        "file_evidence": {
+         "removable_media_file_copies": 0,
+         "after_hours_file_copies": 0,
+         "extension_counts": {}
+        }
+       },
+       "evidence_domains": [],
+       "data_quality_warnings": [],
+       "details": {
+        "group_deviation": {},
+        "n_scored_metrics": 12
+       }
+      },
+      {
+       "source": "isolation_forest",
+       "source_version": "isolation_forest_v1 (experimental)",
+       "status": "ok",
+       "contribution": 0.0,
+       "confidence": null,
+       "finding": "Experimental anomaly score 0.3506; percentile 0.5683 among normal tuning days",
+       "evidence_refs": {},
+       "evidence_domains": [
+        "device",
+        "http",
+        "logon"
+       ],
+       "data_quality_warnings": [],
+       "details": {
+        "raw_score": 0.35060494255409225,
+        "percentile": 0.5683240113772011,
+        "experimental": true
+       }
+      },
+      {
+       "source": "semantic_reviewed",
+       "source_version": "semantic_reviewed_v1",
+       "status": "not_available",
+       "contribution": null,
+       "confidence": null,
+       "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+       "evidence_refs": {},
+       "evidence_domains": [],
+       "data_quality_warnings": [],
+       "details": {}
+      }
+     ],
+     "corroboration": {
+      "corroborated": false,
+      "agreement_on_shared_evidence_only": false,
+      "extreme_single_source": false,
+      "n_sources_above_cutoff": 0,
+      "band_capped_no_corroboration": false,
+      "overlap_rule": "each_unique"
+     },
+     "temporal": {
+      "half_life_days": 3.0,
+      "evidence_floor": 81.474092,
+      "gain": 0.5,
+      "reset": null,
+      "elapsed_days": null,
+      "evidence_added": 0.0,
+      "decayed_prior": 0.0
+     },
+     "warnings": [
+      "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)"
+     ],
+     "versions": {
+      "scoring": "risk_v1.0",
+      "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+      "normalization": "risk_norm_v1.0",
+      "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "baseline": "stat_baseline_v1.0",
+      "aggregation_method": "noisy_or"
+     },
+     "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions.",
+     "employee": "TYB0779"
+    },
+    "missed_by_xgboost": {
+     "employee_id": "CEJ0109",
+     "activity_date": "2011-03-22",
+     "scoring_version": "risk_v1.0",
+     "status": "complete",
+     "daily_score": 99.6069,
+     "accumulated_score": 48.9391,
+     "band": "critical",
+     "band_basis": "accumulated",
+     "coverage": 1.0,
+     "contributions": [
+      {
+       "source": "xgboost",
+       "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+       "status": "ok",
+       "contribution": 0.7751785931843038,
+       "confidence": null,
+       "finding": "XGBoost score 0.8792 (normal at the unchanged threshold 0.927122175693512); percentile 0.9775 among normal tuning days",
+       "evidence_refs": {
+        "shap_top": [
+         {
+          "feature": "usb_connect",
+          "value": 7.0,
+          "shap_value": 1.14272
+         },
+         {
+          "feature": "usb_disconnect",
+          "value": 7.0,
+          "shap_value": 0.88748
+         },
+         {
+          "feature": "http_visits",
+          "value": 95.0,
+          "shap_value": -0.73867
+         },
+         {
+          "feature": "logon_count",
+          "value": 1.0,
+          "shap_value": 0.52566
+         },
+         {
+          "feature": "after_hours_logon",
+          "value": 0.0,
+          "shap_value": 0.37288
+         }
+        ]
+       },
+       "evidence_domains": [
+        "device",
+        "logon"
+       ],
+       "data_quality_warnings": [],
+       "details": {
+        "raw_score": 0.8792494535446167,
+        "classification": "normal",
+        "threshold": 0.927122175693512,
+        "percentile": 0.9775178593184304,
+        "note": "percentile among normal days, not a probability of malicious intent"
+       }
+      },
+      {
+       "source": "ueba",
+       "source_version": "ueba_v1.0",
+       "status": "ok",
+       "contribution": 0.9825165402126173,
+       "confidence": null,
+       "finding": "Notable increases vs own history in: removable_media, usb (statistical deviation, not evidence of wrongdoing)",
+       "evidence_refs": {
+        "notable_metrics": [
+         "usb_connect",
+         "removable_media_file_copies"
+        ],
+        "email_evidence": {
+         "emails_sent": 7,
+         "total_recipients": 15,
+         "external_recipient_count": 3,
+         "emails_with_external_recipients": 3,
+         "attachment_count": 0,
+         "total_size_bytes": 264445,
+         "after_hours_email_count": 0,
+         "new_external_domain_count": 0,
+         "email_history_days_before": 442
+        },
+        "file_evidence": {
+         "removable_media_file_copies": 8,
+         "after_hours_file_copies": 0,
+         "extension_counts": {
+          ".doc": 7,
+          ".pdf": 1
+         }
+        }
+       },
+       "evidence_domains": [
+        "device",
+        "file"
+       ],
+       "data_quality_warnings": [],
+       "details": {
+        "group_deviation": {
+         "usb": 3.372,
+         "removable_media": 4.721
+        },
+        "n_scored_metrics": 12
+       }
+      },
+      {
+       "source": "isolation_forest",
+       "source_version": "isolation_forest_v1 (experimental)",
+       "status": "ok",
+       "contribution": 0.0,
+       "confidence": null,
+       "finding": "Experimental anomaly score 0.4650; percentile 0.8669 among normal tuning days",
+       "evidence_refs": {},
+       "evidence_domains": [
+        "device",
+        "http",
+        "logon"
+       ],
+       "data_quality_warnings": [],
+       "details": {
+        "raw_score": 0.46504715069696395,
+        "percentile": 0.866894891248612,
+        "experimental": true
+       }
+      },
+      {
+       "source": "semantic_reviewed",
+       "source_version": "semantic_reviewed_v1",
+       "status": "not_available",
+       "contribution": null,
+       "confidence": null,
+       "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+       "evidence_refs": {},
+       "evidence_domains": [],
+       "data_quality_warnings": [],
+       "details": {}
+      }
+     ],
+     "corroboration": {
+      "corroborated": true,
+      "agreement_on_shared_evidence_only": false,
+      "extreme_single_source": false,
+      "n_sources_above_cutoff": 2,
+      "band_capped_no_corroboration": false,
+      "overlap_rule": "each_unique"
+     },
+     "temporal": {
+      "half_life_days": 3.0,
+      "evidence_floor": 81.474092,
+      "gain": 0.5,
+      "reset": null,
+      "elapsed_days": null,
+      "evidence_added": 0.489391,
+      "decayed_prior": 0.0
+     },
+     "warnings": [
+      "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)"
+     ],
+     "versions": {
+      "scoring": "risk_v1.0",
+      "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+      "normalization": "risk_norm_v1.0",
+      "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "baseline": "stat_baseline_v1.0",
+      "aggregation_method": "noisy_or"
+     },
+     "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions.",
+     "employee": "CEJ0109"
+    },
+    "incomplete": {
+     "employee_id": "ADC0391",
+     "activity_date": "2010-12-15",
+     "scoring_version": "risk_v1.0",
+     "status": "incomplete",
+     "daily_score": 0.0,
+     "accumulated_score": 0.0,
+     "band": null,
+     "band_basis": "accumulated",
+     "coverage": 0.5,
+     "contributions": [
+      {
+       "source": "xgboost",
+       "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+       "status": "ok",
+       "contribution": 0.0,
+       "confidence": null,
+       "finding": "XGBoost score 0.0971 (normal at the unchanged threshold 0.927122175693512); percentile 0.7312 among normal tuning days",
+       "evidence_refs": {
+        "shap_top": [
+         {
+          "feature": "usb_connect",
+          "value": 0.0,
+          "shap_value": -0.90953
+         },
+         {
+          "feature": "http_after_hours",
+          "value": 0.0,
+          "shap_value": -0.71333
+         },
+         {
+          "feature": "after_hours_logon",
+          "value": 0.0,
+          "shap_value": 0.3866
+         },
+         {
+          "feature": "usb_disconnect",
+          "value": 0.0,
+          "shap_value": -0.37774
+         },
+         {
+          "feature": "day_of_week",
+          "value": 2.0,
+          "shap_value": -0.35292
+         }
+        ]
+       },
+       "evidence_domains": [
+        "logon"
+       ],
+       "data_quality_warnings": [],
+       "details": {
+        "raw_score": 0.0971439778804779,
+        "classification": "normal",
+        "threshold": 0.927122175693512,
+        "percentile": 0.7311694186835558,
+        "note": "percentile among normal days, not a probability of malicious intent"
+       }
+      },
+      {
+       "source": "ueba",
+       "source_version": "ueba_v1.0",
+       "status": "insufficient_history",
+       "contribution": null,
+       "confidence": null,
+       "finding": "Cold start: not enough personal history to judge deviations",
+       "evidence_refs": {},
+       "evidence_domains": [],
+       "data_quality_warnings": [
+        "personal baseline unavailable; not treated as normal"
+       ],
+       "details": {}
+      },
+      {
+       "source": "isolation_forest",
+       "source_version": "isolation_forest_v1 (experimental)",
+       "status": "ok",
+       "contribution": 0.0,
+       "confidence": null,
+       "finding": "Experimental anomaly score 0.3397; percentile 0.3142 among normal tuning days",
+       "evidence_refs": {},
+       "evidence_domains": [
+        "device",
+        "http",
+        "logon"
+       ],
+       "data_quality_warnings": [],
+       "details": {
+        "raw_score": 0.3396925775417698,
+        "percentile": 0.3141823116941868,
+        "experimental": true
+       }
+      },
+      {
+       "source": "semantic_reviewed",
+       "source_version": "semantic_reviewed_v1",
+       "status": "not_available",
+       "contribution": null,
+       "confidence": null,
+       "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+       "evidence_refs": {},
+       "evidence_domains": [],
+       "data_quality_warnings": [],
+       "details": {}
+      }
+     ],
+     "corroboration": {
+      "corroborated": false,
+      "agreement_on_shared_evidence_only": false,
+      "extreme_single_source": false,
+      "n_sources_above_cutoff": 0,
+      "band_capped_no_corroboration": false,
+      "overlap_rule": "each_unique"
+     },
+     "temporal": {
+      "half_life_days": 3.0,
+      "evidence_floor": 81.474092,
+      "gain": 0.5,
+      "reset": null,
+      "elapsed_days": null,
+      "evidence_added": 0.0,
+      "decayed_prior": 0.0
+     },
+     "warnings": [
+      "required source ueba: insufficient_history (Cold start: not enough personal history to judge deviations)",
+      "ueba: personal baseline unavailable; not treated as normal",
+      "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)",
+      "Incomplete assessment: a required source is unavailable; no low band is shown for an incomplete assessment."
+     ],
+     "versions": {
+      "scoring": "risk_v1.0",
+      "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+      "normalization": "risk_norm_v1.0",
+      "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "baseline": "stat_baseline_v1.0",
+      "aggregation_method": "noisy_or"
+     },
+     "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions.",
+     "employee": "ADC0391"
+    },
+    "temporal": {
+     "employee": "EGD0132",
+     "days": [
+      {
+       "date": "2010-08-20",
+       "daily": 100.0,
+       "accumulated": 82.59
+      },
+      {
+       "date": "2010-08-23",
+       "daily": 100.0,
+       "accumulated": 70.65
+      },
+      {
+       "date": "2010-08-24",
+       "daily": 100.0,
+       "accumulated": 78.04
+      },
+      {
+       "date": "2010-08-25",
+       "daily": 100.0,
+       "accumulated": 80.97
+      },
+      {
+       "date": "2010-08-26",
+       "daily": 100.0,
+       "accumulated": 82.13
+      },
+      {
+       "date": "2010-08-27",
+       "daily": 100.0,
+       "accumulated": 82.59
+      },
+      {
+       "date": "2010-08-30",
+       "daily": 100.0,
+       "accumulated": 70.65
+      },
+      {
+       "date": "2010-08-31",
+       "daily": 100.0,
+       "accumulated": 78.04
+      },
+      {
+       "date": "2010-09-01",
+       "daily": 76.32,
+       "accumulated": 61.94
+      }
+     ]
+    }
+   }
+  }
+ },
+ "totals": {
+  "PASS": 58,
+  "FAIL": 0,
+  "BLOCKED": 0
+ }
+}

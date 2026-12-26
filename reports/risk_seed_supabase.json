@@ -1,0 +1,424 @@
+{
+ "backend": "supabase",
+ "signals": "analysis",
+ "scoring_version": "risk_v1.0",
+ "config_sha256_expected": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+ "config_sha256_stored": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+ "config_provenance_stored": {
+  "seed": 42,
+  "selected_on": "tuning partition (HF-validation users) only",
+  "created_by_script": "scripts/evaluate_risk_scoring.py",
+  "band_threshold_rule": "workload budgets on tuning normal days: medium 50, high 5, critical 1 per 1,000",
+  "selection_objective": "suspicious-day recall at <= 5 high-band days per 1,000 normal employee-days (+ user detection for temporal)",
+  "frozen_before_heldout": true,
+  "feedback_driven_changes": "none (analyst feedback never changes a configuration automatically)"
+ },
+ "config_created_by": "service_role:aura-risk-engine",
+ "config_published_this_run": false,
+ "table_counts_before": {
+  "employees": 16,
+  "daily_activity_features": 960,
+  "behavioral_baselines": 6720,
+  "behavioral_memory": 960,
+  "detection_results": 671,
+  "alerts": 24,
+  "analyst_feedback": 0,
+  "audit_logs": 1461,
+  "aura_user_access": 0,
+  "risk_scoring_config": 1,
+  "risk_assessments": 671
+ },
+ "runs": [
+  {
+   "run": 1,
+   "summary": {
+    "days": 671,
+    "created": 0,
+    "existing": 671,
+    "bands": {
+     "none (incomplete)": 78,
+     "low": 542,
+     "medium": 38,
+     "high": 10,
+     "critical": 3
+    },
+    "status": {
+     "incomplete": 79,
+     "complete": 592
+    },
+    "alerts_attached": 0,
+    "alerts_already_scored": 24,
+    "review_alerts_created": 0,
+    "mismatch_on_rerun": 0,
+    "xgb_mismatch_vs_stored": 0,
+    "sec": 1273.5,
+    "ms_per_assessment": 1897.9
+   },
+   "table_counts": {
+    "employees": 16,
+    "daily_activity_features": 960,
+    "behavioral_baselines": 6720,
+    "behavioral_memory": 960,
+    "detection_results": 671,
+    "alerts": 24,
+    "analyst_feedback": 0,
+    "audit_logs": 1461,
+    "aura_user_access": 0,
+    "risk_scoring_config": 1,
+    "risk_assessments": 671
+   },
+   "per_employee": {
+    "BAH0875": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 36,
+      "medium": 2
+     },
+     "review_alerts_created": 0
+    },
+    "BAK0964": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 37,
+      "medium": 1
+     },
+     "review_alerts_created": 0
+    },
+    "BBS0039": {
+     "days": 33,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 4,
+      "low": 28,
+      "medium": 1
+     },
+     "review_alerts_created": 0
+    },
+    "BCB0679": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "BDV0168": {
+     "days": 42,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 28,
+      "medium": 8,
+      "high": 1
+     },
+     "review_alerts_created": 0
+    },
+    "BTL0226": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 27,
+      "medium": 7,
+      "critical": 2,
+      "high": 2
+     },
+     "review_alerts_created": 0
+    },
+    "CCL0068": {
+     "days": 37,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 9,
+      "medium": 15,
+      "critical": 1,
+      "high": 7
+     },
+     "review_alerts_created": 0
+    },
+    "CFM0767": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "medium": 1,
+      "none (incomplete)": 4,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "HDL0748": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "HKB0418": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "JCR0921": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "KSP0966": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "NCO0666": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "NMC0486": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    },
+    "RJB0088": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 35,
+      "medium": 3
+     },
+     "review_alerts_created": 0
+    },
+    "WVB0539": {
+     "days": 43,
+     "created": 0,
+     "bands": {
+      "none (incomplete)": 5,
+      "low": 38
+     },
+     "review_alerts_created": 0
+    }
+   }
+  }
+ ],
+ "alerts_before": 24,
+ "alerts_after": 24,
+ "xgboost_alerts_after": 21,
+ "risk_engine_alerts_after": 3,
+ "pre_existing_alert_status_changed": [],
+ "alerts": [
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 100.0,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "BDV0168"
+  },
+  {
+   "status": "open",
+   "source": "risk_engine",
+   "risk_score": 99.81,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "BDV0168"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 100.0,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "BTL0226"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 100.0,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "BTL0226"
+  },
+  {
+   "status": "open",
+   "source": "risk_engine",
+   "risk_score": 98.96,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "BTL0226"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 100.0,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "BTL0226"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 99.86,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 89.92,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 99.04,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 89.58,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 100.0,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 99.62,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 99.67,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 99.64,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 87.29,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 92.08,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 92.99,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 87.29,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "risk_engine",
+   "risk_score": 97.17,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 91.13,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 89.2,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CCL0068"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 87.41,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CFM0767"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 90.83,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CFM0767"
+  },
+  {
+   "status": "open",
+   "source": "xgboost_threshold",
+   "risk_score": 91.27,
+   "risk_scoring_version": "risk_v1.0",
+   "employee": "CFM0767"
+  }
+ ],
+ "storage": {
+  "method": "pg_total_relation_size via aura_storage_usage()",
+  "tables": {
+   "behavioral_baselines": 32292864,
+   "behavioral_memory": 6750208,
+   "daily_activity_features": 3350528,
+   "risk_assessments": 2949120,
+   "detection_results": 2244608,
+   "audit_logs": 638976,
+   "alerts": 122880,
+   "employees": 49152,
+   "analyst_feedback": 49152,
+   "risk_scoring_config": 49152,
+   "aura_user_access": 16384
+  },
+  "total_bytes": 48513024
+ },
+ "peak_rss_mb": 203.4
+}

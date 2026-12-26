@@ -1,0 +1,932 @@
+{
+ "generated": "2026-12-17T18:30:25.894550+00:00",
+ "migration_009_sha256": "995b0f44d09a2764378a1a1adfd6f2e8e02726e7ef236dd257df389416e22161",
+ "functions": {
+  "aura_jwt_role()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "bff85ed3d6b0b455fbc92dfc288d5910",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "31022dab7539edd8e86f85a128f7e2ec",
+   "body_md5_crlf": "bff85ed3d6b0b455fbc92dfc288d5910"
+  },
+  "aura_audit_row()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "463c07c2ecd6b36b2422511a7608baa7",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "463c07c2ecd6b36b2422511a7608baa7",
+   "body_md5_crlf": "c3d8be221af6d3c5adc12403a4d1bfb5"
+  },
+  "aura_is_service()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "6b81ca02f42c85a4be0a904f83cee05b",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "6b81ca02f42c85a4be0a904f83cee05b",
+   "body_md5_crlf": "0390d09c2b5b9e272ad47ccd12786b85"
+  },
+  "aura_audit_actor()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "5c4e6142ab465ae961d9d4d8512cc842",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "5c4e6142ab465ae961d9d4d8512cc842",
+   "body_md5_crlf": "e9d446ead3d78eeaea35b9570ae379b5"
+  },
+  "aura_action_guard()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "f4e166aab33b465ba70deab9b50359c5",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "a0e99450a611f99e7081e3b9e8ae4e8c",
+   "body_md5_crlf": "f4e166aab33b465ba70deab9b50359c5"
+  },
+  "aura_audit_config()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "f89cea09884d4503d4ebfc0687a8e76f",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "f89cea09884d4503d4ebfc0687a8e76f",
+   "body_md5_crlf": "09e6708a57416b088400eaad8875f3f6"
+  },
+  "aura_current_role()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "ef0b2c3ba2dff3024129d092f47e6619",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "ef0b2c3ba2dff3024129d092f47e6619",
+   "body_md5_crlf": "0817f20fbc73f04b2192affb70334dd5"
+  },
+  "aura_schema_report()": {
+   "config": [
+    "search_path=public, pg_catalog, pg_temp"
+   ],
+   "body_md5": "ba88f34a9d01b1f8f4a4e85bc871b03b",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "ba88f34a9d01b1f8f4a4e85bc871b03b",
+   "body_md5_crlf": "e46048fc23ad3f82fcab5bad754d7b03"
+  },
+  "aura_storage_usage()": {
+   "config": [
+    "search_path=public, pg_catalog, pg_temp"
+   ],
+   "body_md5": "ebe862e9c1656121f2e543e8d121e065",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "ebe862e9c1656121f2e543e8d121e065",
+   "body_md5_crlf": "b189ffa2b3548784a6eba4bc5f903f30"
+  },
+  "aura_decision_guard()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "6a4860dfd893b416643d7ec359a3e0a4",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "87750ba57bc5e5612eb0a8e7cdaa7c70",
+   "body_md5_crlf": "6a4860dfd893b416643d7ec359a3e0a4"
+  },
+  "aura_set_updated_at()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "1c4318bee4240d4113d86fad7eb15623",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "1c4318bee4240d4113d86fad7eb15623",
+   "body_md5_crlf": "608ef48381668ad5cc300914a52c93f5"
+  },
+  "aura_audit_statement()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "f05ee6a368c3dfebece1957fd3feeb54",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "f05ee6a368c3dfebece1957fd3feeb54",
+   "body_md5_crlf": "3678436e1ac5e4c46c2ce433bf6ca4f2"
+  },
+  "aura_row_digest(jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "05d57b85abf2fda3d5991a19979d7ac6",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "9d9db80db49ee658239506528103b302",
+   "body_md5_crlf": "05d57b85abf2fda3d5991a19979d7ac6"
+  },
+  "aura_audit_alert_risk()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "9e1c0c7c64fcef5b504f3cc38a218894",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "9e1c0c7c64fcef5b504f3cc38a218894",
+   "body_md5_crlf": "d5b233c7eb0eac23c49ac2093c37518f"
+  },
+  "aura_check_alert_risk()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "35f144cc0269c49888825d964e084543",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "35f144cc0269c49888825d964e084543",
+   "body_md5_crlf": "3607fb966b29a3b39ec06feb2a5cf07f"
+  },
+  "aura_rpc_caller(text[])": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "64229ac6e333f10421e65d5cf75f2f79",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "031d3dbdca355b0a2d06ff126f5505a1",
+   "body_md5_crlf": "64229ac6e333f10421e65d5cf75f2f79"
+  },
+  "aura_config_valid(jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "740c0d4164904849bbd08d515f2356de",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "686df064102de8b9ac8bede2a0095888",
+   "body_md5_crlf": "740c0d4164904849bbd08d515f2356de"
+  },
+  "aura_sha256_jsonb(jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "3d5c4d2cb60896948b64f2000c0256a4",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "7cbcd67ffd8f9366a43906a4aff8bcc3",
+   "body_md5_crlf": "3d5c4d2cb60896948b64f2000c0256a4"
+  },
+  "aura_disagreement_guard()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "2450b3d97ccffbaa8c24b5c95e480118",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "1ad67882c5d01ad1069de3515134ba8a",
+   "body_md5_crlf": "2450b3d97ccffbaa8c24b5c95e480118"
+  },
+  "aura_risk_schema_report()": {
+   "config": [
+    "search_path=public, pg_catalog, pg_temp"
+   ],
+   "body_md5": "c7ca4cfea311a9bdd46752939109f694",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "c7ca4cfea311a9bdd46752939109f694",
+   "body_md5_crlf": "6da52e3b52f88c8d4dd8441aa9833c97"
+  },
+  "aura_set_config_creator()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "2077b4f5992e532a967b8e761c965a21",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "2077b4f5992e532a967b8e761c965a21",
+   "body_md5_crlf": "84e3dba9f43a9f948c4c0f75da180334"
+  },
+  "aura_agent_schema_report()": {
+   "config": [
+    "search_path=public, pg_catalog, pg_temp"
+   ],
+   "body_md5": "1b8bacdb12a88d824ed7c82c5656d07c",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "1b8bacdb12a88d824ed7c82c5656d07c",
+   "body_md5_crlf": "789e64f3abaece524151ab41479f3d40"
+  },
+  "aura_normalize_refs(jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "720876492edd8422d2ffcf7d2ad1974a",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "ea0ab8efb712065370f3eda1a2ce3e6c",
+   "body_md5_crlf": "720876492edd8422d2ffcf7d2ad1974a"
+  },
+  "aura_block_agent_mutation()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "903fe230bbaa590499670f610655cccd",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "903fe230bbaa590499670f610655cccd",
+   "body_md5_crlf": "e28b6695528de3e95abe7cf984453e35"
+  },
+  "aura_block_audit_mutation()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "acfa332fbc14821bb876f8424f736e73",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "acfa332fbc14821bb876f8424f736e73",
+   "body_md5_crlf": "092f002e091f37caeb7e76eba5e8229f"
+  },
+  "aura_check_alert_timeline()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "9548d13b01abdf985a28569daf62e328",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "9548d13b01abdf985a28569daf62e328",
+   "body_md5_crlf": "73123b799f909aaa251febe5aecbddd7"
+  },
+  "aura_set_invocation_actor()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "e1525a58b02bdcb689eaa54a91e9b036",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "e1525a58b02bdcb689eaa54a91e9b036",
+   "body_md5_crlf": "d6ecc28d8cfae841db7b35ee73d1a6e3"
+  },
+  "aura_block_config_mutation()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "a615a7a01269a97e7b9fcecf73e988ca",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "a615a7a01269a97e7b9fcecf73e988ca",
+   "body_md5_crlf": "02dcc5b0386e706c60fad61be2edca12"
+  },
+  "aura_config_canonical(jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "4ae47e9c0e9c1af8b4bde992539c116b",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "d0a3d38e9206a5b89456002528d17598",
+   "body_md5_crlf": "4ae47e9c0e9c1af8b4bde992539c116b"
+  },
+  "aura_alert_assessment(alerts)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "7bf5736c5bf31c79ddcaeadb21618bdf",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "fab33b7c6739f3381b322ea36ae455c5",
+   "body_md5_crlf": "7bf5736c5bf31c79ddcaeadb21618bdf"
+  },
+  "aura_can_access_dataset(text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "cd3b61e2b3a3c6ae4285853042452947",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "cd3b61e2b3a3c6ae4285853042452947",
+   "body_md5_crlf": "8370a0b0ef28c19daf7d2a5da62ad3ab"
+  },
+  "aura_check_alert_transition()": {
+   "config": [
+    "search_path=public, pg_catalog, pg_temp"
+   ],
+   "body_md5": "34dbd5a7abca69670b03ae1cccb51329",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "34dbd5a7abca69670b03ae1cccb51329",
+   "body_md5_crlf": "e16faba3247d3cc4df5bd30cb11013d7"
+  },
+  "aura_decision_before_insert()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "828d9226d7adebee4c61599f43d0e25e",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "f409f9b669f59a90c2d48b91c9986330",
+   "body_md5_crlf": "828d9226d7adebee4c61599f43d0e25e"
+  },
+  "aura_decision_kind(text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "b50a00a6a7a74c5dc19e3e4cb6901b5d",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "955c7a15f0840e2215548c041aef7494",
+   "body_md5_crlf": "b50a00a6a7a74c5dc19e3e4cb6901b5d"
+  },
+  "aura_timeline_schema_report()": {
+   "config": [
+    "search_path=public, pg_catalog, pg_temp"
+   ],
+   "body_md5": "a9f861fa84d28425d25b8d259df8dbe5",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "a9f861fa84d28425d25b8d259df8dbe5",
+   "body_md5_crlf": "d166203c8e74708726662217b16104e2"
+  },
+  "aura_block_timeline_mutation()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "822640fb5a05f20589036b8cdda546c4",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "822640fb5a05f20589036b8cdda546c4",
+   "body_md5_crlf": "e87f35a9f6ac8e737ad9cd8de0816a19"
+  },
+  "aura_can_access_employee(uuid)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "8c99d13225ef866a6cd910d32b860b82",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "8c99d13225ef866a6cd910d32b860b82",
+   "body_md5_crlf": "5aa65546be0154fe2f018e344fa02c59"
+  },
+  "aura_candidate_before_insert()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "3575190f6db0e830ed172c69bab3e467",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "94945996b399b1e9888ccee5228491a2",
+   "body_md5_crlf": "3575190f6db0e830ed172c69bab3e467"
+  },
+  "aura_check_feedback_timeline()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "e7267a5151ed5a9936c9b099ba5b4ef4",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "e7267a5151ed5a9936c9b099ba5b4ef4",
+   "body_md5_crlf": "4a9ad08d19284f18c2182d73f78408b4"
+  },
+  "aura_block_config_publication()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "10fdf03d8f7582c43424c8385982b05e",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "1abd8b25b337ae9dc6787a944a963f18",
+   "body_md5_crlf": "10fdf03d8f7582c43424c8385982b05e"
+  },
+  "aura_evidence_sufficient(jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "5c69f7fd4933079547f9b6421904a9a3",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "f82bd2498d2efa1c2ccb3bd9ce707ed8",
+   "body_md5_crlf": "5c69f7fd4933079547f9b6421904a9a3"
+  },
+  "aura_guard_status_maintenance()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "d1c3e3b58e9476a158023c071e9019ea",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "3462bbca09832bc799f37d09e73a0802",
+   "body_md5_crlf": "d1c3e3b58e9476a158023c071e9019ea"
+  },
+  "aura_block_governance_mutation()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "c34c01a382e540cabc2d86f94449735e",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "d99146daac80b5383bf6deac8d1534b3",
+   "body_md5_crlf": "c34c01a382e540cabc2d86f94449735e"
+  },
+  "aura_reason_code_valid(text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "d0262bf078591204970166fbdb39a79c",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "57dcf0e732a5226bef0bb55fbb40e2df",
+   "body_md5_crlf": "d0262bf078591204970166fbdb39a79c"
+  },
+  "aura_withdraw_decision(uuid,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "02ce18feffe1d1a5c5efe2191f608c83",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "a245d60f62db67034c9b9966fb7dd0f5",
+   "body_md5_crlf": "02ce18feffe1d1a5c5efe2191f608c83"
+  },
+  "aura_can_view_cross_employee(text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "87ca2fdccb0759f420d6a6e467fcf007",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "87ca2fdccb0759f420d6a6e467fcf007",
+   "body_md5_crlf": "51e7ceecbc2d4598043ec27fa93b8a6a"
+  },
+  "aura_candidate_review_status(text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "7b122b5b296d5ac3e082433da8d8261c",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "d7649e89cd388c59acf977dbd1cb1e17",
+   "body_md5_crlf": "7b122b5b296d5ac3e082433da8d8261c"
+  },
+  "aura_text_ok(text,integer,integer)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "551f4975854eed1fa790f24ae498ff88",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "8f9d015e7d2809802372823f16870344",
+   "body_md5_crlf": "551f4975854eed1fa790f24ae498ff88"
+  },
+  "aura_void_stale_decision(uuid,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "ed2b26d480a8e16973fee3cbabb788ee",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "eb7806907187bf65185b02e138529515",
+   "body_md5_crlf": "ed2b26d480a8e16973fee3cbabb788ee"
+  },
+  "aura_candidate_review_before_insert()": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "2a43526a2526d241f6eeeeebf3e6dea9",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "663d485a79c1ffeb6548a91c9eae352e",
+   "body_md5_crlf": "2a43526a2526d241f6eeeeebf3e6dea9"
+  },
+  "aura_request_urgent_review(uuid,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "090a25942e1a957841fb1b8e3695cfcc",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "e6bfbcdb03d19801332aff2725c9d5be",
+   "body_md5_crlf": "090a25942e1a957841fb1b8e3695cfcc"
+  },
+  "aura_audit_event(text,text,text,jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "3875da963f2bbbf3043fa3e8ba378958",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "c6669c997ee5aea9af5b9cb95668aee8",
+   "body_md5_crlf": "3875da963f2bbbf3043fa3e8ba378958"
+  },
+  "aura_decision_content(alert_decisions)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "db3ecb2a354d42b2108e55467081e58f",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "1ed930ab739c02b915625844eb327949",
+   "body_md5_crlf": "db3ecb2a354d42b2108e55467081e58f"
+  },
+  "aura_decide_action(uuid,text,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "0f7333bad92b8d90c80899cfc1d8417c",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "b114ba6d969b12b8177580b4a58144a7",
+   "body_md5_crlf": "0f7333bad92b8d90c80899cfc1d8417c"
+  },
+  "aura_transition_allowed(text,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "99f3a8f9f9fefe2f88def4d799dce2b0",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "35c8670799441e74bbf9c46dbc0e35d7",
+   "body_md5_crlf": "99f3a8f9f9fefe2f88def4d799dce2b0"
+  },
+  "aura_uid_can_access_employee(uuid,uuid)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "1218442e2fb5a3f4f529506c63693bb4",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "ead3dbbb22a59bf6e5b9eab7f40075b0",
+   "body_md5_crlf": "1218442e2fb5a3f4f529506c63693bb4"
+  },
+  "aura_evidence_snapshot(alerts,uuid,jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "95ff80d0e2407d50c5356e913c321f10",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "386601fc739236327f5a47c48f48fd42",
+   "body_md5_crlf": "95ff80d0e2407d50c5356e913c321f10"
+  },
+  "aura_retire_head(uuid,uuid,uuid,uuid,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "d76063ca493a84c6d9151a51b4494f2a",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "4f27ca5983097bfa0ad23a59b0dc00c3",
+   "body_md5_crlf": "d76063ca493a84c6d9151a51b4494f2a"
+  },
+  "aura_review_candidate(text,text,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "33cae4eb62c75c983a18c4c4d2a5d1fb",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "a0a977b032240de57e94d491b488e341",
+   "body_md5_crlf": "33cae4eb62c75c983a18c4c4d2a5d1fb"
+  },
+  "aura_config_row_content(risk_scoring_config)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "55ffb5a5d34477d0c2d24ee164663a7d",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "66e98a5f4ac7688848b42184689a3e7d",
+   "body_md5_crlf": "55ffb5a5d34477d0c2d24ee164663a7d"
+  },
+  "aura_propose_action(uuid,text,uuid,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "f1d1cf9b8b6368f82fb2100ad00c913a",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "68df48e5d2a23822bbf507ab4930d57d",
+   "body_md5_crlf": "f1d1cf9b8b6368f82fb2100ad00c913a"
+  },
+  "aura_resolve_disagreement(uuid,text,text,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "fef526a5fcc8f4f31d34a5816a273650",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "d6e832929a9a19f26399cf301ced2b09",
+   "body_md5_crlf": "fef526a5fcc8f4f31d34a5816a273650"
+  },
+  "aura_decision_label_at(uuid,timestamp with time zone)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "5607f21fb7bfac0fbb7a61f5f15d1f0c",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "69d9f14928f7e2b208c2c9688ce93fd1",
+   "body_md5_crlf": "5607f21fb7bfac0fbb7a61f5f15d1f0c"
+  },
+  "aura_review_decision(uuid,text,text,text,text,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "afb01e0ae09871157561f87193b2a9d8",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "e4ecdf1c0ae2bdce3c4f5bc8626c87b5",
+   "body_md5_crlf": "afb01e0ae09871157561f87193b2a9d8"
+  },
+  "aura_apply_status(uuid,text,text,text,uuid,text,uuid,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "9acb8be640cb0185c09763f2069da096",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "8a30929ec90483b85deedb4a804ff3d3",
+   "body_md5_crlf": "9acb8be640cb0185c09763f2069da096"
+  },
+  "aura_decision_event(alert_decisions,text,uuid,text,text,jsonb)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "a0a46b929a56f7e9151803ad6fd125ed",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "fa2f033a9a1ae3d4bb4ced472aa92ac6",
+   "body_md5_crlf": "a0a46b929a56f7e9151803ad6fd125ed"
+  },
+  "aura_employee_day_label_at(uuid,date,timestamp with time zone)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "70ec96675e7b3d95b24634019ba56e32",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": false,
+   "body_md5_lf": "0d953901424a9654dcefcc342cdbf914",
+   "body_md5_crlf": "70ec96675e7b3d95b24634019ba56e32"
+  },
+  "aura_change_alert_status(uuid,timestamp with time zone,text,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "ca8add7b72647d4e3aba9bd17f119f56",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "b8fd3d26025c2b78fac806e2c8aee7bc",
+   "body_md5_crlf": "ca8add7b72647d4e3aba9bd17f119f56"
+  },
+  "aura_decision_outstanding_at(alert_decisions,timestamp with time zone)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "ff0c7f271266a0d8365bce6a0076f37d",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": false,
+   "authenticated_execute": false,
+   "body_md5_lf": "c8078f3c05e0d34927602b6b8c8302db",
+   "body_md5_crlf": "ff0c7f271266a0d8365bce6a0076f37d"
+  },
+  "match_reviewed_incidents(bigint,text,integer,timestamp with time zone,boolean)": {
+   "config": [
+    "search_path=public, extensions, pg_temp"
+   ],
+   "body_md5": "1f1e819640cd283b7cc3b9193e04dba5",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "cb06a430617ab6fcd3b82272c07026ad",
+   "body_md5_crlf": "1f1e819640cd283b7cc3b9193e04dba5"
+  },
+  "aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text)": {
+   "config": [
+    "search_path=public, pg_temp"
+   ],
+   "body_md5": "cfffd99d0fca9ada1adc46eb1e5cac2a",
+   "anon_execute": false,
+   "service_execute": false,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "6189761bec239e6017075d71065cbdb7",
+   "body_md5_crlf": "cfffd99d0fca9ada1adc46eb1e5cac2a"
+  },
+  "match_behavioral_memory(real[],text,date,text,text,text,text,uuid,integer,timestamp with time zone)": {
+   "config": [
+    "search_path=public, extensions, pg_temp"
+   ],
+   "body_md5": "73f9d8db2838ad49003176efa590a43c",
+   "anon_execute": false,
+   "service_execute": true,
+   "security_definer": true,
+   "authenticated_execute": true,
+   "body_md5_lf": "2e4dc4cae8fdf078040a5db737bcfa87",
+   "body_md5_crlf": "73f9d8db2838ad49003176efa590a43c"
+  }
+ },
+ "harness_type_substitutions": [
+  [
+   "real[]",
+   "extensions.vector"
+  ]
+ ],
+ "effective_privileges": {
+  "service_config_insert_any_column": false,
+  "service_feedback_insert_any_column": false,
+  "authenticated_alerts_update_any_column": false,
+  "authenticated_config_insert_any_column": false,
+  "authenticated_feedback_insert_any_column": false
+ },
+ "config_publication_frozen": true,
+ "status_maintenance_guard": true,
+ "n_templates": 10,
+ "tables": {
+  "alert_decisions": true,
+  "decision_events": true,
+  "decision_reviews": true,
+  "security_actions": true,
+  "candidate_reviews": true,
+  "alert_status_events": true,
+  "decision_resolutions": true,
+  "decision_disagreements": true,
+  "risk_config_candidates": true,
+  "security_action_events": true,
+  "urgent_review_requests": true,
+  "security_action_templates": true
+ },
+ "policies": [
+  "agent_narratives.an_select",
+  "agent_results.ar_select",
+  "alert_decisions.alert_decisions_select",
+  "alert_status_events.alert_status_events_select",
+  "alerts.alerts_select",
+  "alerts.alerts_update_status",
+  "analyst_feedback.feedback_insert_own",
+  "analyst_feedback.feedback_select",
+  "attack_mappings.am_select",
+  "audit_logs.audit_select_auditors",
+  "behavioral_baselines.bb_select",
+  "candidate_reviews.candidate_reviews_select",
+  "daily_activity_features.daf_select",
+  "decision_disagreements.decision_disagreements_select",
+  "decision_events.decision_events_select",
+  "decision_resolutions.decision_resolutions_select",
+  "decision_reviews.decision_reviews_select",
+  "detection_results.dr_select",
+  "employees.employees_select",
+  "investigation_timelines.it_select",
+  "llm_invocations.llm_inv_select",
+  "risk_assessments.ra_select",
+  "risk_config_candidates.risk_config_candidates_select",
+  "risk_scoring_config.rsc_insert_admin",
+  "risk_scoring_config.rsc_select",
+  "security_action_events.security_action_events_select",
+  "security_action_templates.security_action_templates_select",
+  "security_actions.security_actions_select",
+  "security_recommendations.sr_select",
+  "urgent_review_requests.urgent_review_requests_select"
+ ]
+}

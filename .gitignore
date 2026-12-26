@@ -1,0 +1,33 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Large raw datasets and local data products
+datasets/
+data/processed/local_db/
+
+# Phase 7a local caches / generated agent outputs (may contain local evidence keys)
+data/processed/llm_cache/
+data/processed/agent_results/
+
+# Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Not for GitHub: model weights (too large), processed CERT-derived data, logs, project documents
+models/
+data/processed/
+data/live/
+*.log
+project_docs/
+.claude/

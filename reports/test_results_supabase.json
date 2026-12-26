@@ -1,0 +1,667 @@
+{
+  "summary": {
+    "suite": "supabase",
+    "n_tests": 58,
+    "n_pass": 47,
+    "n_fail": 0,
+    "n_blocked": 11,
+    "by_category": {
+      "synthetic_unit": {
+        "pass": 28,
+        "fail": 0,
+        "blocked": 0
+      },
+      "supabase_live": {
+        "pass": 18,
+        "fail": 0,
+        "blocked": 11
+      },
+      "local_postgres": {
+        "pass": 1,
+        "fail": 0,
+        "blocked": 0
+      }
+    },
+    "elapsed_sec": 56.3,
+    "rss_mb": 643.3
+  },
+  "category_definitions": {
+    "synthetic_unit": "Synthetic unit test (hand-built inputs, no CERT records)",
+    "cert_r4.2_records": "Test on real CERT r4.2 records (bounded subset, LocalRepository backend)",
+    "supabase_live": "Live call to the configured Supabase project",
+    "local_postgres": "Real PostgreSQL 17 (throwaway cluster) running the SQL migrations"
+  },
+  "tests": [
+    {
+      "test": "credentials read from .env; repr/describe never expose keys",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "{'supabase_url': '<set, 40 chars>', 'supabase_secret_key': '<set, 41 chars>', 'db_backend': 'supabase', 'supabase_publishable_key': '<set, 46 chars>', 'database_url': '<missing>'}"
+    },
+    {
+      "test": ".env is git-ignored and .env.example is not",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": ".env ignored=True; .env.example tracked=True"
+    },
+    {
+      "test": "missing credentials raise MissingCredentials",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "MissingCredentials: SUPABASE_URL and/or the requested Supabase key are not set in .env"
+    },
+    {
+      "test": "network failure is retried then raised as DatabaseUnavailable (no secret in message)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "DatabaseUnavailable after retries in 8.4s"
+    },
+    {
+      "test": "SQLSTATE mapping: missing table / 42501 / unique / FK / CHECK",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "{\"PGRST205\": \"SchemaNotReady\", \"42501\": \"PermissionDenied\", \"23505\": \"ConstraintViolation\", \"23503\": \"ConstraintViolation\", \"23514\": \"ConstraintViolation\"}"
+    },
+    {
+      "test": "live connection to Supabase authenticates with the secret key",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "{'authenticated': True, 'schema_ready': True, 'latency_sec': 3.0}"
+    },
+    {
+      "test": "invalid key is rejected and mapped to InvalidCredentials",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "InvalidCredentials: authentication rejected by Supabase (None)."
+    },
+    {
+      "test": "AURA schema present and recognised by PostgREST",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "all 9 AURA tables reachable through PostgREST"
+    },
+    {
+      "test": "schema report: 9 tables with RLS, pgvector, vector(384), HNSW cosine index, RPCs, no anon grants",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "{\"nine_tables\": true, \"rls_all\": true, \"vector_extension\": true, \"embedding_vector384\": true, \"hnsw_cosine\": true, \"rpc_match\": true, \"rpc_storage\": true, \"anon_grants_zero\": true, \"composite_fks\": true, \"no_memory_table_policy\": true}"
+    },
+    {
+      "test": "employee upsert is idempotent (namespaced identity)",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "2 selftest employees after 3 upserts"
+    },
+    {
+      "test": "daily upsert idempotent; a second extraction version coexists without overwrite",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "v1 rows=7 (logons 2), v2 rows=1"
+    },
+    {
+      "test": "server CHECKs reject negative count and day_of_week/date mismatch",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "negative: ConstraintViolation: constraint violation (23514): {'message': 'new ro | dow: ConstraintViolation: constraint violation (23514): {'message': 'new ro"
+    },
+    {
+      "test": "baseline storage + future-history baseline rejected",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "ok row stored (1); leaking row: ConstraintViolation: constraint violation (23514): {'message': 'new row for rela"
+    },
+    {
+      "test": "pgvector insert of real MiniLM embeddings; DB cosine == local cosine",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "5 vectors stored; max |db-local| cosine = 5.96e-08; same ranking=True"
+    },
+    {
+      "test": "RPC filters: future days, other dataset, template and extraction version",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "before 06-03 -> ['2010-06-01', '2010-06-02'] (one row per version only); other dataset -> 0"
+    },
+    {
+      "test": "composite FKs: cross-employee detection and alert rejected",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "detection: ConstraintViolation: constraint violation (23503): {'message': 'insert | alert: ConstraintViolation: constraint violation (23503): {'message': 'insert"
+    },
+    {
+      "test": "alert insert-if-absent preserves analyst status on re-ingestion",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "status after re-ingestion=under_review; alerts=1"
+    },
+    {
+      "test": "RPC feedback cutoff: future feedback invisible to historical replay",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "{\"2010-06-05\": [], \"2010-06-06\": [\"false_positive\"], \"2010-06-30\": [\"true_positive\"], \"2010-06-30 cutoff 06-10\": [\"false_positive\"], \"2010-06-06 cutoff 2030 (clamped)\": [\"false_positive\"]}"
+    },
+    {
+      "test": "audit rows written by triggers (employees/daily/detection/alert status/feedback) with actor header",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "48 selftest audit rows; kinds=[('alerts', 'insert'), ('alerts', 'update'), ('analyst_feedback', 'insert'), ('behavioral_baselines', 'insert'), ('behavioral_memory', 'insert'), ('daily_activity_features', 'insert'), ('daily_activity_features', 'update'), ('detection_results', 'insert'), ('employees', 'insert'), ('employees', 'update')]"
+    },
+    {
+      "test": "audit log: service_role cannot UPDATE or DELETE audit rows",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "update: PermissionDenied: permission denied (42501): {'message': 'pe | delete: PermissionDenied: permission denied (42501): {'message': 'pe"
+    },
+    {
+      "test": "anonymous (publishable key) cannot read AURA tables or call the RPC",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "{\"employees\": \"PermissionDenied\", \"daily_activity_features\": \"PermissionDenied\", \"behavioral_baselines\": \"PermissionDenied\", \"behavioral_memory\": \"PermissionDenied\", \"detection_results\": \"PermissionDenied\", \"alerts\": \"PermissionDenied\", \"analyst_feedback\": \"PermissionDenied\", \"audit_logs\": \"PermissionDenied\", \"aura_user_access\": \"PermissionDenied\", \"rpc\": \"PermissionDenied\"}"
+    },
+    {
+      "test": "storage usage via aura_storage_usage()",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "total=58,531,840 bytes"
+    },
+    {
+      "test": "self-test namespace cleaned up",
+      "category": "supabase_live",
+      "status": "pass",
+      "detail": "selftest employees and cascaded rows deleted (audit rows remain, append-only)"
+    },
+    {
+      "test": "analyst reads only employees of datasets granted to it",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "unauthorised authenticated user (no access row) sees no employee data",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "analyst cannot SELECT behavioral_memory directly (RPC only)",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "analyst same-employee RPC allowed; cross-employee scopes refused",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "analyst RPC with an unauthorised source dataset refused",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "senior analyst with grant may use historical_patterns in its dataset",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "analyst cannot submit feedback as another analyst; own feedback accepted",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "analyst may change alerts.status but not risk_score",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "analyst cannot read or write audit logs",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "auditor reads audit logs but no employee data",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "access-permission changes are audited",
+      "category": "supabase_live",
+      "status": "blocked",
+      "detail": "BLOCKED (DEFERRED by project decision 2026-12-15): Supabase test accounts not created (AURA_TEST_{ANALYST,SENIOR,AUDITOR,OUTSIDER}_{EMAIL,PASSWORD}). NOT passed live; the same policies are verified only on local PostgreSQL with simulated JWT claims. See reports/supabase_test_accounts.md"
+    },
+    {
+      "test": "SQL migrations, constraints and RLS validated on real PostgreSQL",
+      "category": "local_postgres",
+      "status": "pass",
+      "detail": "329/329 migration/RLS assertions passed on PostgreSQL 17.5  (pgvector NOT validated locally)"
+    },
+    {
+      "test": "same source_user_id in two datasets -> two employees",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "test": "duplicate daily record (same version) updates in place",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "rows=1"
+    },
+    {
+      "test": "a new extraction version never overwrites the old one; reads are version-filtered",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "v1 row untouched (5 logons), v2 row stored separately (9 logons)"
+    },
+    {
+      "test": "invalid daily row rejected: negative count",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['logon_count=-1 must be a non-negative integer or NULL (stream missing)', 'after_hours_logon > l"
+    },
+    {
+      "test": "invalid daily row rejected: fractional count",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['usb_connect=1.5 must be a non-negative integer or NULL (stream missing)']"
+    },
+    {
+      "test": "invalid daily row rejected: boolean as count",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['usb_connect=True must be a non-negative integer or NULL (stream missing)']"
+    },
+    {
+      "test": "invalid daily row rejected: weekend flag inconsistent",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['is_weekend inconsistent with day_of_week']"
+    },
+    {
+      "test": "invalid daily row rejected: after-hours > logons",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['after_hours_logon > logon_count']"
+    },
+    {
+      "test": "invalid daily row rejected: day_of_week does not match date",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['day_of_week does not match activity_date']"
+    },
+    {
+      "test": "invalid daily row rejected: bad completeness status",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: daily_activity_features row rejected for 2010-06-02: ['completeness_status invalid']"
+    },
+    {
+      "test": "unknown employee rejected (foreign key)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: foreign key: employee 3f738915-e423-40b3-950b-d30ba9f822e9 does not exist"
+    },
+    {
+      "test": "baselines are keyed by extraction version (no mixing / no overwrite)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "two baselines, one per version"
+    },
+    {
+      "test": "BaselineService refuses history that mixes extraction versions",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ValueError: history contains incompatible feature_extraction_version(s) ['selftest_fx_v2']; expected only selftest_fx_v1"
+    },
+    {
+      "test": "detection referencing another employee's daily record is rejected",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: dr_daily_feature_same_employee_date: daily record belongs to another employee or date"
+    },
+    {
+      "test": "detection referencing a daily record of another date is rejected",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: dr_daily_feature_same_employee_date: daily record belongs to another employee or date"
+    },
+    {
+      "test": "detections keyed by extraction/model/threshold version",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "2 -> 4"
+    },
+    {
+      "test": "alert referencing another employee's detection is rejected",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: alerts_detection_same_employee: detection belongs to another employee"
+    },
+    {
+      "test": "alert dated before its activity day is rejected",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: alert created_at precedes its activity date"
+    },
+    {
+      "test": "re-ingestion returns the existing alert and preserves review status and feedback",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "second create returned existing alert; status=under_review"
+    },
+    {
+      "test": "feedback dated before its alert is rejected",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "ConstraintViolation: feedback reviewed_at precedes alert creation"
+    },
+    {
+      "test": "local audit emulation covers ingestion, detection, alert status change and feedback",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "{\"employees\": [\"insert\"], \"daily_activity_features\": [\"insert\", \"update\"], \"behavioral_baselines\": [\"insert\"], \"detection_results\": [\"insert\"], \"alerts\": [\"insert\", \"update\"], \"analyst_feedback\": [\"insert\"]}"
+    },
+    {
+      "test": "storage usage estimate available",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "local JSON payload estimate (no Postgres overhead/indexes)"
+    },
+    {
+      "test": "no Supabase key appears in any report, log or local snapshot",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "files containing a key: []"
+    }
+  ],
+  "live_connection": {
+    "authenticated": true,
+    "schema_ready": true,
+    "latency_sec": 3.0
+  },
+  "live_tables": {
+    "employees": "ok",
+    "daily_activity_features": "ok",
+    "behavioral_baselines": "ok",
+    "behavioral_memory": "ok",
+    "detection_results": "ok",
+    "alerts": "ok",
+    "analyst_feedback": "ok",
+    "audit_logs": "ok",
+    "aura_user_access": "ok"
+  },
+  "schema_ready": true,
+  "live_schema_report": {
+    "tables": {
+      "alerts": true,
+      "employees": true,
+      "audit_logs": true,
+      "analyst_feedback": true,
+      "aura_user_access": true,
+      "behavioral_memory": true,
+      "detection_results": true,
+      "behavioral_baselines": true,
+      "daily_activity_features": true
+    },
+    "indexes": [
+      "alerts_id_employee_uq",
+      "alerts_one_per_detection",
+      "alerts_pkey",
+      "analyst_feedback_pkey",
+      "audit_logs_pkey",
+      "aura_user_access_pkey",
+      "bb_unique",
+      "behavioral_baselines_pkey",
+      "behavioral_memory_pkey",
+      "bm_unique",
+      "daf_id_employee_date_uq",
+      "daf_unique_day",
+      "daily_activity_features_pkey",
+      "detection_results_pkey",
+      "dr_id_emp_date_fx_model_uq",
+      "dr_id_employee_uq",
+      "dr_unique",
+      "employees_id_dataset_uq",
+      "employees_pkey",
+      "employees_source_identity_uq",
+      "idx_alerts_employee",
+      "idx_alerts_status",
+      "idx_audit_created",
+      "idx_audit_resource",
+      "idx_bb_employee_date",
+      "idx_bm_embedding_hnsw",
+      "idx_bm_employee_date",
+      "idx_daf_employee_version_date",
+      "idx_dr_employee_date",
+      "idx_dr_suspicious",
+      "idx_feedback_alert"
+    ],
+    "policies": [
+      "agent_narratives.an_select",
+      "agent_results.ar_select",
+      "alerts.alerts_select",
+      "alerts.alerts_update_status",
+      "analyst_feedback.feedback_insert_own",
+      "analyst_feedback.feedback_select",
+      "attack_mappings.am_select",
+      "audit_logs.audit_select_auditors",
+      "behavioral_baselines.bb_select",
+      "daily_activity_features.daf_select",
+      "detection_results.dr_select",
+      "employees.employees_select",
+      "investigation_timelines.it_select",
+      "llm_invocations.llm_inv_select",
+      "risk_assessments.ra_select",
+      "risk_scoring_config.rsc_insert_admin",
+      "risk_scoring_config.rsc_select",
+      "security_recommendations.sr_select"
+    ],
+    "triggers": [
+      "trg_alerts_risk_check",
+      "trg_alerts_timeline",
+      "trg_alerts_transition",
+      "trg_alerts_updated_at",
+      "trg_audit_alerts",
+      "trg_audit_alerts_risk",
+      "trg_audit_append_only",
+      "trg_audit_bb_ins",
+      "trg_audit_bm_ins",
+      "trg_audit_daf_ins",
+      "trg_audit_daf_upd",
+      "trg_audit_detection",
+      "trg_audit_employees_ins",
+      "trg_audit_employees_upd",
+      "trg_audit_feedback",
+      "trg_audit_no_truncate",
+      "trg_audit_user_access",
+      "trg_daf_updated_at",
+      "trg_employees_updated_at",
+      "trg_feedback_timeline"
+    ],
+    "functions": [
+      "aura_agent_schema_report",
+      "aura_audit_actor",
+      "aura_audit_alert_risk",
+      "aura_audit_config",
+      "aura_audit_row",
+      "aura_audit_statement",
+      "aura_block_agent_mutation",
+      "aura_block_audit_mutation",
+      "aura_block_config_mutation",
+      "aura_block_timeline_mutation",
+      "aura_can_access_dataset",
+      "aura_can_access_employee",
+      "aura_can_view_cross_employee",
+      "aura_check_alert_risk",
+      "aura_check_alert_timeline",
+      "aura_check_alert_transition",
+      "aura_check_feedback_timeline",
+      "aura_current_role",
+      "aura_is_service",
+      "aura_risk_schema_report",
+      "aura_schema_report",
+      "aura_set_config_creator",
+      "aura_set_invocation_actor",
+      "aura_set_updated_at",
+      "aura_storage_usage",
+      "aura_timeline_schema_report",
+      "match_behavioral_memory"
+    ],
+    "hnsw_index": "CREATE INDEX idx_bm_embedding_hnsw ON public.behavioral_memory USING hnsw (embedding extensions.vector_cosine_ops)",
+    "constraints": {
+      "bb_unique": "u",
+      "bm_unique": "u",
+      "dr_unique": "u",
+      "alerts_pkey": "p",
+      "daf_unique_day": "u",
+      "employees_pkey": "p",
+      "audit_logs_pkey": "p",
+      "bb_window_bounds": "c",
+      "dr_id_employee_uq": "u",
+      "alerts_source_known": "c",
+      "alerts_status_check": "c",
+      "dr_score_iff_scored": "c",
+      "bb_no_future_history": "c",
+      "bb_obs_within_window": "c",
+      "daf_dow_matches_date": "c",
+      "alerts_id_employee_uq": "u",
+      "analyst_feedback_pkey": "p",
+      "aura_user_access_pkey": "p",
+      "bb_stats_only_when_ok": "c",
+      "behavioral_memory_pkey": "p",
+      "daf_weekend_consistent": "c",
+      "detection_results_pkey": "p",
+      "alerts_employee_id_fkey": "f",
+      "alerts_risk_score_check": "c",
+      "daf_id_employee_date_uq": "u",
+      "dr_threshold_iff_scored": "c",
+      "employees_id_dataset_uq": "u",
+      "alerts_one_per_detection": "u",
+      "aua_cross_requires_senior": "c",
+      "behavioral_baselines_pkey": "p",
+      "daf_after_hours_le_logons": "c",
+      "daf_completeness_is_object": "c",
+      "dr_id_emp_date_fx_model_uq": "u",
+      "daily_activity_features_pkey": "p",
+      "employees_source_dataset_fmt": "c",
+      "employees_source_identity_uq": "u",
+      "employees_source_user_id_fmt": "c",
+      "alerts_detection_same_employee": "f",
+      "analyst_feedback_alert_id_fkey": "f",
+      "daf_http_after_hours_le_visits": "c",
+      "aura_user_access_app_role_check": "c",
+      "behavioral_memory_summary_check": "c",
+      "daf_usb_after_hours_le_connects": "c",
+      "analyst_feedback_analyst_id_check": "c",
+      "behavioral_baselines_status_check": "c",
+      "alerts_risk_score_needs_assessment": "c",
+      "behavioral_memory_employee_id_fkey": "f",
+      "detection_results_employee_id_fkey": "f",
+      "analyst_feedback_review_notes_check": "c",
+      "dr_daily_feature_same_employee_date": "f",
+      "alerts_risk_assessment_same_employee": "f",
+      "behavioral_baselines_day_scope_check": "c",
+      "analyst_feedback_review_outcome_check": "c",
+      "behavioral_baselines_employee_id_fkey": "f",
+      "detection_results_xgboost_score_check": "c",
+      "behavioral_baselines_window_days_check": "c",
+      "detection_results_classification_check": "c",
+      "behavioral_baselines_min_required_check": "c",
+      "daily_activity_features_employee_id_fkey": "f",
+      "daily_activity_features_is_weekend_check": "c",
+      "behavioral_baselines_n_observations_check": "c",
+      "daily_activity_features_day_of_week_check": "c",
+      "daily_activity_features_http_visits_check": "c",
+      "daily_activity_features_logon_count_check": "c",
+      "daily_activity_features_usb_connect_check": "c",
+      "daily_activity_features_distinct_pcs_check": "c",
+      "daily_activity_features_logoff_count_check": "c",
+      "daily_activity_features_weekend_logon_check": "c",
+      "daily_activity_features_http_job_sites_check": "c",
+      "daily_activity_features_usb_disconnect_check": "c",
+      "daily_activity_features_http_leak_sites_check": "c",
+      "daily_activity_features_http_after_hours_check": "c",
+      "daily_activity_features_after_hours_logon_check": "c",
+      "daily_activity_features_http_cloud_storage_check": "c",
+      "daily_activity_features_completeness_status_check": "c",
+      "daily_activity_features_usb_connect_after_hours_check": "c"
+    },
+    "embedding_type": "extensions.vector(384)",
+    "vector_extension": "0.8.2",
+    "anon_table_grants": 0
+  },
+  "live_schema_checks": {
+    "nine_tables": true,
+    "rls_all": true,
+    "vector_extension": true,
+    "embedding_vector384": true,
+    "hnsw_cosine": true,
+    "rpc_match": true,
+    "rpc_storage": true,
+    "anon_grants_zero": true,
+    "composite_fks": true,
+    "no_memory_table_policy": true
+  },
+  "live_cosine_comparison": {
+    "db": {
+      "2010-06-01": 0.86857,
+      "2010-06-03": 0.640501,
+      "2010-06-05": 0.603469,
+      "2010-06-04": 0.521474,
+      "2010-06-02": 0.502337
+    },
+    "local": {
+      "2010-06-01": 0.86857,
+      "2010-06-02": 0.502337,
+      "2010-06-03": 0.640501,
+      "2010-06-04": 0.521474,
+      "2010-06-05": 0.603469
+    },
+    "max_abs_diff": 5.960464877219351e-08
+  },
+  "live_feedback_cutoff_cases": {
+    "2010-06-05": [],
+    "2010-06-06": [
+      "false_positive"
+    ],
+    "2010-06-30": [
+      "true_positive"
+    ],
+    "2010-06-30 cutoff 06-10": [
+      "false_positive"
+    ],
+    "2010-06-06 cutoff 2030 (clamped)": [
+      "false_positive"
+    ]
+  },
+  "live_storage_usage": {
+    "method": "pg_total_relation_size via aura_storage_usage()",
+    "tables": {
+      "behavioral_baselines": 32292864,
+      "agent_results": 8626176,
+      "behavioral_memory": 6750208,
+      "daily_activity_features": 3350528,
+      "risk_assessments": 3129344,
+      "detection_results": 2260992,
+      "audit_logs": 688128,
+      "investigation_timelines": 540672,
+      "security_recommendations": 360448,
+      "attack_mappings": 139264,
+      "alerts": 139264,
+      "employees": 65536,
+      "risk_scoring_config": 49152,
+      "analyst_feedback": 49152,
+      "llm_invocations": 49152,
+      "agent_narratives": 24576,
+      "aura_user_access": 16384
+    },
+    "total_bytes": 58531840
+  }
+}

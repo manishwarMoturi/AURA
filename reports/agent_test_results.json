@@ -1,0 +1,1020 @@
+{
+ "suites": {
+  "llm_router": {
+   "counts": {
+    "PASS": 27,
+    "FAIL": 0,
+    "BLOCKED": 3
+   },
+   "elapsed_sec": 2.66,
+   "tests": [
+    {
+     "test": "policy off (default): template only, zero provider calls, zero sockets",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "policy_blocked, 0 calls",
+     "ms": 6.6
+    },
+    {
+     "test": "default settings from env: external switch is false and no real provider is constructed",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "external_allowed=False, providers=[]",
+     "ms": 4.0
+    },
+    {
+     "test": "real Groq/Gemini providers with dummy keys + policy off: no socket or DNS attempt",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "0 network attempts",
+     "ms": 24.2
+    },
+    {
+     "test": "provider not on the allow-list is never called",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "groq skipped",
+     "ms": 9.2
+    },
+    {
+     "test": "routing: agent narrative groq->gemini, case summary gemini->groq",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 3.5
+    },
+    {
+     "test": "valid FakeProvider output is accepted, cached and attributed",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok then cache_hit; provenance keys ['attempts', 'cached', 'error_classes', 'generated_by_llm', 'input_tokens', 'latency_ms', 'model', 'output_tokens', 'provider', 'status']",
+     "ms": 17.5
+    },
+    {
+     "test": "timeout is retried with exponential backoff + jitter, then succeeds",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "sleeps [1.211, 2.379]",
+     "ms": 15.9
+    },
+    {
+     "test": "HTTP 429 honours retry-after",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "slept 4.0s",
+     "ms": 4.0
+    },
+    {
+     "test": "5xx retried at most max_retries, then fallback to the next provider",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "groq attempts 3, served by gemini",
+     "ms": 5.0
+    },
+    {
+     "test": "auth error is not retried",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "1 attempt, no sleep",
+     "ms": 9.8
+    },
+    {
+     "test": "both providers down -> deterministic template (fallback_template)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "attempts 4, errors ['groq:transient_error', 'groq:transient_error', 'gemini:transient_error', 'gemini:transient_error']",
+     "ms": 5.4
+    },
+    {
+     "test": "schema-invalid output is not retried; next provider used",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 1.6
+    },
+    {
+     "test": "ungrounded output (invented risk percentage) rejected -> fallback",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "both rejected, template served",
+     "ms": 8.6
+    },
+    {
+     "test": "daily budget counts every attempt incl. retries; exhausted -> template, no further calls",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "4 attempts then exhausted",
+     "ms": 0.0
+    },
+    {
+     "test": "budget of 10 caps a smoke-test-sized run at 10 generation attempts",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "10",
+     "ms": 9.7
+    },
+    {
+     "test": "local rate limiter waits within the deadline or gives up",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "waited [60.0]",
+     "ms": 0.0
+    },
+    {
+     "test": "circuit breaker opens after N failures and half-opens after cooldown",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 14.6
+    },
+    {
+     "test": "overall request deadline stops retries",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "elapsed 0.0s",
+     "ms": 4.3
+    },
+    {
+     "test": "cache identity covers provider, model, schema, prompt, sanitizer, policy and payload",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "7/7 fields",
+     "ms": 0.0
+    },
+    {
+     "test": "cached entry that no longer validates is deleted and regenerated",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "stale entry replaced",
+     "ms": 31.2
+    },
+    {
+     "test": "cache TTL expiry and file permissions",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "expired after ttl",
+     "ms": 0.0
+    },
+    {
+     "test": "SDK-level retries disabled (Groq max_retries=0, Gemini attempts=1)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "groq max_retries=0, gemini attempts=1 (clients built offline, nothing sent)",
+     "ms": 2419.7
+    },
+    {
+     "test": "provider request bodies contain no tools / search / code execution",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "groq keys ['max_completion_tokens', 'messages', 'model', 'response_format', 'temperature']",
+     "ms": 32.4
+    },
+    {
+     "test": "invocation records hold metadata only (no prompt or response text)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "keys ['agent_result_id', 'attempt', 'error_class', 'input_tokens', 'latency_ms', 'model', 'output_tokens', 'payload_sha256', 'policy_scope', 'prompt_version', 'provider', 'sanitizer_version', 'schema_version', 'status', 'task']",
+     "ms": 7.7
+    },
+    {
+     "test": "audit sink failure does not break narration",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 0.0
+    },
+    {
+     "test": "bounded concurrency semaphore sized from settings",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "2",
+     "ms": 8.1
+    },
+    {
+     "test": "LangSmith tracing forced off",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "off",
+     "ms": 0.0
+    },
+    {
+     "test": "live Groq smoke test (openai/gpt-oss-20b)",
+     "category": "external_api",
+     "status": "BLOCKED",
+     "detail": "external calls not authorized (AURA_EXTERNAL_LLM_ALLOWED=false)",
+     "ms": 0
+    },
+    {
+     "test": "live Gemini smoke test (gemini-3.5-flash-lite)",
+     "category": "external_api",
+     "status": "BLOCKED",
+     "detail": "external calls not authorized",
+     "ms": 0
+    },
+    {
+     "test": "model availability / structured output / free-tier limits on the configured accounts",
+     "category": "external_api",
+     "status": "BLOCKED",
+     "detail": "requires API keys and authorization",
+     "ms": 0
+    }
+   ]
+  },
+  "llm_security": {
+   "counts": {
+    "PASS": 33,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 18.31,
+   "tests": [
+    {
+     "test": "pattern scan detects every planted identifier / secret / injection class",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "12 classes detected",
+     "ms": 0.0
+    },
+    {
+     "test": "planted strings in any vocabulary field are blocked (never forwarded)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "60 blocked",
+     "ms": 1.0
+    },
+    {
+     "test": "planted strings in numeric fields are blocked",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "strings, NaN, inf, bool blocked",
+     "ms": 0.0
+    },
+    {
+     "test": "unknown fields (notes, raw ids, injection text) are dropped, not sent",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "payload keys ['direction', 'history_days', 'id', 'kind', 'label', 'method', 'metric', 'notable', 'personal_median', 'unit', 'value', 'window_days']",
+     "ms": 1.0
+    },
+    {
+     "test": "local evidence keys stay local: handles E1.. sent, keys never in payload",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "handle E1 -> local key",
+     "ms": 0.0
+    },
+    {
+     "test": "payload carries no employee id, role, department, calendar date or risk score",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "clean",
+     "ms": 1.0
+    },
+    {
+     "test": "gap codes and agent / status / day_type vocabularies enforced",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "5 blocked",
+     "ms": 0.0
+    },
+    {
+     "test": "case summary uses the same sanitizer and vocabulary (planted values blocked)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 1.0
+    },
+    {
+     "test": "case-summary sanitizer accepts no free text (no model text can be forwarded)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "narrative/summary fields dropped",
+     "ms": 0.0
+    },
+    {
+     "test": "tampered payload after sanitizing -> router blocks, zero provider calls, zero sockets",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "blocked before any call",
+     "ms": 4.5
+    },
+    {
+     "test": "tampered payload with external calls OFF is not echoed by the local template either",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "fixed text, no narrative stored",
+     "ms": 3.0
+    },
+    {
+     "test": "payload from an older sanitizer version is refused",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "refused",
+     "ms": 1.4
+    },
+    {
+     "test": "oversized evidence is trimmed by priority (SHAP first), never truncated mid-field",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "7 facts kept",
+     "ms": 9.6
+    },
+    {
+     "test": "template narrative passes grounding (agent and case)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 2.0
+    },
+    {
+     "test": "unknown evidence handle rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['unknown_evidence']",
+     "ms": 1.0
+    },
+    {
+     "test": "value mismatch rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['value_mismatch']",
+     "ms": 1.0
+    },
+    {
+     "test": "metric mismatch rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['metric_mismatch']",
+     "ms": 0.0
+    },
+    {
+     "test": "direction mismatch and contradictory wording rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['direction_mismatch'] / ['contradiction']",
+     "ms": 2.4
+    },
+    {
+     "test": "personal comparison without a baseline rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['baseline_unavailable']",
+     "ms": 0.6
+    },
+    {
+     "test": "'no USB activity' contradiction rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['contradiction']",
+     "ms": 1.1
+    },
+    {
+     "test": "unsupported numbers rejected in summary and claims",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['unsupported_number']",
+     "ms": 1.0
+    },
+    {
+     "test": "intent / guilt language rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "5/5",
+     "ms": 3.0
+    },
+    {
+     "test": "employment / disciplinary recommendations rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "4/4",
+     "ms": 3.0
+    },
+    {
+     "test": "invented scores, probabilities, confidence and risk levels rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "5/5",
+     "ms": 3.3
+    },
+    {
+     "test": "certainty overreach rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['certainty_overreach']",
+     "ms": 0.0
+    },
+    {
+     "test": "leaked identifiers in model output rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "6/6",
+     "ms": 5.5
+    },
+    {
+     "test": "unsupported data-gap statements rejected; supported gaps accepted",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['unsupported_data_gap'] / []",
+     "ms": 2.0
+    },
+    {
+     "test": "case summary: key point citing another agent's evidence rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['evidence_agent_mismatch']",
+     "ms": 0.5
+    },
+    {
+     "test": "template summary matches the deterministic finding (non-notable change -> 'no measure differs notably')",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "Removable-device activity: no measure differs notably from this employ | Removable-device activity: One measure is notably higher than this emp",
+     "ms": 1.0
+    },
+    {
+     "test": "summary overstating a non-notable change is rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['overstated_change']",
+     "ms": 1.0
+    },
+    {
+     "test": "non-boolean notable flag is blocked",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "blocked",
+     "ms": 0.0
+    },
+    {
+     "test": "injection text inside model output is rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['leak:injection']",
+     "ms": 0.0
+    },
+    {
+     "test": "real CERT payload (BDV0168 2010-07-30) is clean after sanitizing",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "5 payloads clean; 79 raw event ids kept local",
+     "ms": 18245.3
+    }
+   ]
+  },
+  "agents": {
+   "counts": {
+    "PASS": 21,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 31.74,
+   "tests": [
+    {
+     "test": "exactly four agents with disjoint UEBA metric ownership",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'behavior': ['logon_count', 'after_hours_logon', 'weekend_logon', 'distinct_pcs', 'http_visits', 'http_job_sites'], 'device': ['usb_connect', 'usb_connect_after_hours'], 'communication': ['emails_sent', 'after_hours_email_count', 'external_recipient_count', 'new_external_domain_count'], 'file_access': ['removable_media_file_copies']}",
+     "ms": 0.0
+    },
+    {
+     "test": "output contract: required fields, statuses, fixed disclaimer, strength range",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'behavior': 'ok', 'device': 'ok', 'communication': 'ok', 'file_access': 'ok'}",
+     "ms": 2.0
+    },
+    {
+     "test": "contract invariants refuse a strength for unavailable / failed results and a generated disclaimer",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "6 refused",
+     "ms": 0.0
+    },
+    {
+     "test": "normal day: every agent ok, no notable finding, strength 0",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "4 ok / 0 findings",
+     "ms": 1.1
+    },
+    {
+     "test": "unusual device day: device finding, other agents unaffected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "device strength 0.5 (ordinary-only cap)",
+     "ms": 0.6
+    },
+    {
+     "test": "correlated metrics counted once (usb_connect + after-hours USB = one group)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "0.5 == 0.5",
+     "ms": 0.0
+    },
+    {
+     "test": "decrease is never reported as a notable finding",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "ok",
+     "ms": 1.0
+    },
+    {
+     "test": "cold start: insufficient_history, no strength, no deviation claimed",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "4 insufficient_history",
+     "ms": 0.0
+    },
+    {
+     "test": "missing primary stream -> not_available (never zero), others still assess",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "Email communication: the email activity stream was not observed for this day, so no findin",
+     "ms": 0.0
+    },
+    {
+     "test": "missing secondary stream is a gap, not a zero",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "http gap recorded",
+     "ms": 1.0
+    },
+    {
+     "test": "agent exception -> failed with no strength (others unaffected)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "RuntimeError: simulated failure",
+     "ms": 0.0
+    },
+    {
+     "test": "file agent reports extension classes only and never claims content or sensitivity",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['after_hours_file_copies', 'files_archive', 'files_document', 'files_executable', 'files_other', 'removable_media_file_copies']",
+     "ms": 0.0
+    },
+    {
+     "test": "communication agent uses counts only (no addresses or domains)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "counts only",
+     "ms": 0.0
+    },
+    {
+     "test": "behavior agent flags the three imperfect HTTP mappings",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['http_after_hours', 'http_job_sites', 'http_cloud_storage']",
+     "ms": 1.0
+    },
+    {
+     "test": "context is immutable and stripped of role / department",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "frozen",
+     "ms": 0.0
+    },
+    {
+     "test": "loader rejects mismatched employee, day or scoring version",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "3 refused",
+     "ms": 0.0
+    },
+    {
+     "test": "strength is descriptive: agents never write to the assessment",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "unchanged",
+     "ms": 0.0
+    },
+    {
+     "test": "CERT normal day JCR0921 2010-08-12: no agent finding, band low",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'behavior': 0.0, 'device': 0.0, 'communication': 0.0, 'file_access': 0.0}",
+     "ms": 22738.9
+    },
+    {
+     "test": "CERT insider day BDV0168 2010-07-30: device and file findings, XGBoost normal",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'behavior': (['logon_count', 'after_hours_logon'], 0.9502), 'device': (['usb_connect', 'usb_connect_after_hours'], 0.5), 'communication': ([], 0.0), 'file_access': (['removable_media_file_copies'], 0.9933)}",
+     "ms": 8990.1
+    },
+    {
+     "test": "CERT cold-start day (first ingested day): insufficient_history for all agents",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "2010-08-02: ['insufficient_history', 'insufficient_history', 'insufficient_history', 'insufficient_history']; band withheld",
+     "ms": 4.0
+    },
+    {
+     "test": "CERT evidence references are local CERT ids and stay in the agent's own stream",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'behavior': ['logon', 'http'], 'device': ['device'], 'communication': ['email'], 'file_access': ['file']}",
+     "ms": 2.0
+    }
+   ]
+  },
+  "agent_consensus": {
+   "counts": {
+    "PASS": 19,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 40.46,
+   "tests": [
+    {
+     "test": "normal day: no findings, no disagreement, consensus carries no strength",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "4 agent(s) assessed this day; none reports activity notably above the employee's own history. risk_v",
+     "ms": 0.0
+    },
+    {
+     "test": "domains are counted, not agents (two USB metrics -> one device domain)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['device']",
+     "ms": 0.0
+    },
+    {
+     "test": "device + file findings -> two domains, no shared domain",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['device', 'file']",
+     "ms": 0.0
+    },
+    {
+     "test": "agent finding without model flag is reported as a disagreement",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['agent_finding_without_model_flag']",
+     "ms": 0.0
+    },
+    {
+     "test": "model flag without agent finding is reported as a disagreement",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['model_flag_without_agent_finding']",
+     "ms": 0.0
+    },
+    {
+     "test": "cross-domain strength variation is informational, not a disagreement (v1.1)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'variations': ['cross_domain_strength_variation'], 'disagreements': ['agent_finding_without_model_flag']}",
+     "ms": 0.0
+    },
+    {
+     "test": "completeness: all cold start -> not_assessed, distinct from an assessed day with no findings (v1.1)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "No agent could assess this day (insufficient personal history or missi | 4 agent(s) assessed this day; none reports activity notably above the ",
+     "ms": 0.0
+    },
+    {
+     "test": "completeness: some agents missing -> incomplete; all failed -> failed (v1.1)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "incomplete / failed",
+     "ms": 10.2
+    },
+    {
+     "test": "risk-engine corroborating domains shown next to agent finding domains (v1.1)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['device', 'logon']",
+     "ms": 0.0
+    },
+    {
+     "test": "missing and failed agents become uncertainty, never zero findings",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['agents without a finding because data or history is missing: communication (not_available)', 'failed agents (no finding implied): device']",
+     "ms": 0.0
+    },
+    {
+     "test": "all agents failed -> consensus status failed (no verdict)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "failed",
+     "ms": 0.0
+    },
+    {
+     "test": "shared event references across agents are detected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['{SAME-EVENT1234-0000AAAA}']",
+     "ms": 0.0
+    },
+    {
+     "test": "no majority vote and no corroboration claim from agent agreement",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is base",
+     "ms": 0.0
+    },
+    {
+     "test": "risk_v1.0 context copied read-only and unchanged",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'scoring_version': 'risk_v1.0', 'risk_assessment_id': 'ra-synthetic', 'daily_score': 71.2, 'accumulated_score': 80.1, 'risk_band': 'high', 'assessment_status': 'complete', 'coverage': 1.0, 'band_basis': 'accumulated', 'note': 'copied read-only from the stored assessment; agents never change it'}",
+     "ms": 0.0
+    },
+    {
+     "test": "withheld band (incomplete) is shown as withheld, never as low",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "'s own history. risk_v1.0 context (unchanged): band withheld, status incomplete.",
+     "ms": 0.0
+    },
+    {
+     "test": "CERT BDV0168 2010-07-30 (insider day, XGBoost normal): multi-domain findings + disagreement",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'domains': ['device', 'file', 'logon'], 'disagreements': ['agent_finding_without_model_flag'], 'band': 'medium', 'daily': 99.9998, 'accumulated': 50.0453}",
+     "ms": 20787.9
+    },
+    {
+     "test": "CERT XGBoost-flagged day without agent finding -> model_flag_without_agent_finding",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "('BDV0168', '2010-08-10')",
+     "ms": 3.1
+    },
+    {
+     "test": "CERT CCL0068 2010-11-29 (critical, offline label normal): engine domains device+logon lack agent findings",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'agent_domains': ['email'], 'engine': [{'source': 'xgboost', 'contribution': 0.8191, 'evidence_domains': ['device', 'logon']}, {'source': 'ueba', 'contribution': 0.8435, 'evidence_domains': ['email']}], 'engine_only': ['device', 'logon']}",
+     "ms": 8754.8
+    },
+    {
+     "test": "CERT cold-start day: consensus not_assessed (v1.1)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "No agent could assess this day (insufficient personal history or missing data); no finding is made either way. risk_v1.0",
+     "ms": 10888.6
+    }
+   ]
+  },
+  "agent_orchestration": {
+   "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "elapsed_sec": 38.95,
+   "tests": [
+    {
+     "test": "compiled LangGraph StateGraph with the required nodes and fan-out",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['__end__', '__start__', 'behavior', 'case_summary', 'communication', 'consensus', 'device', 'file_access', 'load_context', 'persist', 'validate']",
+     "ms": 18.4
+    },
+    {
+     "test": "context is loaded once per day and shared by all four agents",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "analyze calls 1",
+     "ms": 41.6
+    },
+    {
+     "test": "agents run in parallel; concurrency is bounded by max_concurrency",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "max_concurrency 4: peak 4, 0.26s; max_concurrency 1: peak 1, 1.03s",
+     "ms": 1299.8
+    },
+    {
+     "test": "state reducer refuses two branches writing the same key",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "conflict raises",
+     "ms": 0.0
+    },
+    {
+     "test": "one agent raising does not stop the others (failed, no strength)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "['communication: RuntimeError']",
+     "ms": 20.2
+    },
+    {
+     "test": "validation node fails a result that claims another agent's metric",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "[\"facts outside agent ownership: ['emails_sent']\"]",
+     "ms": 9.9
+    },
+    {
+     "test": "temporal cutoff: same-day/future memory and later reviews excluded before agents run",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "temporal cutoff: 3 memory/review item(s) dated on or after 2010-06-10 were excluded",
+     "ms": 20.3
+    },
+    {
+     "test": "external calls off: narratives are deterministic templates, zero sockets",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "templates only",
+     "ms": 20.0
+    },
+    {
+     "test": "FakeProvider through the graph: agent narratives via Groq, case summary via Gemini",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "groq 4 calls, gemini 1",
+     "ms": 41.6
+    },
+    {
+     "test": "provider timeouts inside the graph fall back to templates; findings unchanged",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "fallback_template, findings identical",
+     "ms": 48.4
+    },
+    {
+     "test": "ungrounded provider output is never attached as a narrative",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "templates attached",
+     "ms": 29.8
+    },
+    {
+     "test": "agent narratives are built only from deterministic facts (no cross-provider text)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "case payload has facts only",
+     "ms": 37.5
+    },
+    {
+     "test": "CERT days through the graph: stored scores and bands unchanged",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'BDV0168 2010-07-30': (99.9998, 50.0453, 'medium', 'complete'), 'JCR0921 2010-08-12': (0.0, 0.0, 'low', 'complete')}",
+     "ms": 37336.5
+    },
+    {
+     "test": "full 16-employee CERT run: 671 days x2, 0 failures, scores and alerts unchanged (local + live)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'score_fingerprint': 'adcbd53653c64544', 'alerts': {'open': 24}, 'run1_created': 3355, 'run2_created': 0}",
+     "ms": 1.0
+    }
+   ]
+  },
+  "agent_persistence": {
+   "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 5
+   },
+   "elapsed_sec": 48.71,
+   "tests": [
+    {
+     "test": "persist 4 agent rows + 1 consensus row; repeat run is idempotent",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'run1': 5, 'run2_existing': 5}",
+     "ms": 36950.8
+    },
+    {
+     "test": "template narratives are not stored (reconstructible); offline result does not block a later narrative",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "5 FakeProvider narratives stored next to the existing findings",
+     "ms": 164.3
+    },
+    {
+     "test": "stored rows carry versions, disclaimer and no strength for non-ok agents",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "5 rows checked",
+     "ms": 0.0
+    },
+    {
+     "test": "assessment consistency: a row for another employee / day / version is refused",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "3 refused",
+     "ms": 0.0
+    },
+    {
+     "test": "signal strength on a failed / unavailable row and on consensus is refused",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "3 refused",
+     "ms": 2.1
+    },
+    {
+     "test": "ungrounded or template narratives are refused at the repository",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "3 refused",
+     "ms": 1.1
+    },
+    {
+     "test": "invocation log is metadata only (prompt/response/text/actor refused)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "20 rows, statuses ['ok', 'policy_blocked']",
+     "ms": 0.0
+    },
+    {
+     "test": "no stored assessment -> nothing persisted (no orphan agent rows)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "no stored risk assessment for this employee-day",
+     "ms": 0.0
+    },
+    {
+     "test": "risk scores, bands, alerts and review statuses unchanged by agent persistence",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "43 + 42 assessments, 2 alerts unchanged",
+     "ms": 11569.6
+    },
+    {
+     "test": "migration 005 validated on local PostgreSQL 17 (0 failures; 56/56 005 checks)",
+     "category": "sql_local",
+     "status": "PASS",
+     "detail": "{'existing': {'passed': 55, 'failed': 0}, 'new': {'passed': 56, 'failed': 0}, '004': {'passed': 48, 'failed': 0}, '005': {'passed': 56, 'failed': 0}, '006': {'passed': 73, 'failed': 0}, '007': {'passed': 7, 'failed': 0}, '008': {'passed': 34, 'failed': 0}, '009': {'passed': 202, 'failed': 0}, '009-clean': {'passed': 14, 'failed': 0}}",
+     "ms": 2.0
+    },
+    {
+     "test": "migration 005 applied on Supabase (agent_results, agent_narratives, llm_invocations)",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "run with --live (migration 005 deployed 2026-12-16)",
+     "ms": 0
+    },
+    {
+     "test": "live RLS / grants / immutability triggers on the 005 tables",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "run with --live (migration 005 deployed 2026-12-16)",
+     "ms": 0
+    },
+    {
+     "test": "live idempotent insert of agent results for the 671 stored assessments",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "run with --live (migration 005 deployed 2026-12-16)",
+     "ms": 0
+    },
+    {
+     "test": "live invocation log is append-only (UPDATE/DELETE refused)",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "run with --live (migration 005 deployed 2026-12-16)",
+     "ms": 0
+    },
+    {
+     "test": "11 identity-based authorization tests (analyst / senior / auditor / admin accounts)",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "deferred by the user: no Supabase Auth test accounts",
+     "ms": 0
+    }
+   ]
+  }
+ },
+ "totals": {
+  "PASS": 124,
+  "FAIL": 0,
+  "BLOCKED": 8
+ },
+ "by_category": {
+  "synthetic_unit": {
+   "PASS": 108,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "external_api": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 3
+  },
+  "cert_integration": {
+   "PASS": 15,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "sql_local": {
+   "PASS": 1,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "supabase_live": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 5
+  }
+ }
+}

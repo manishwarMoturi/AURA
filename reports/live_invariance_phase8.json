@@ -1,0 +1,96 @@
+{
+ "generated": "2026-12-17T00:24:39",
+ "mode": "read_only",
+ "reference": "reports/agent_persistence_live.json -> live_after (end of Phase 7a, 2026-12-16 13:12)",
+ "assessments_fp_unchanged": true,
+ "alerts_fp_unchanged": true,
+ "alert_statuses": {
+  "open": 24
+ },
+ "alert_statuses_unchanged": true,
+ "counts_unchanged": false,
+ "count_differences": {
+  "audit_logs": [
+   1494,
+   1541
+  ],
+  "llm_invocations": [
+   0,
+   1
+  ]
+ },
+ "agent_rows_by_name": {
+  "behavior": 671,
+  "device": 671,
+  "communication": 671,
+  "file_access": 671,
+  "consensus": 671
+ },
+ "agent_rows_unchanged": true,
+ "agent_results_rows_read": 3355,
+ "agent_results_content_fp": "64f06dd40d3dc0f651d63b5085f588dae67bc53f6f8f3595c1acfdf073c667b4",
+ "phase8_tables_present": {
+  "investigation_timelines": true,
+  "attack_mappings": true,
+  "security_recommendations": true
+ },
+ "state": {
+  "n_assessments": 671,
+  "n_alerts": 24,
+  "assessments_fp": "063c6a63c160939da334b085c572056d6d008391c4b6d7ac4dc402c7695a1e2b",
+  "alerts_fp": "c82a4528f59f992884489541eb96c045538b848e714693d603551a0cde5a48e2",
+  "alert_statuses": {
+   "open": 24
+  }
+ },
+ "counts": {
+  "employees": 16,
+  "daily_activity_features": 960,
+  "behavioral_baselines": 6720,
+  "behavioral_memory": 960,
+  "detection_results": 671,
+  "alerts": 24,
+  "analyst_feedback": 0,
+  "audit_logs": 1541,
+  "aura_user_access": 0,
+  "risk_scoring_config": 1,
+  "risk_assessments": 671,
+  "agent_results": 3355,
+  "agent_narratives": 0,
+  "llm_invocations": 1,
+  "investigation_timelines": 12,
+  "attack_mappings": 33,
+  "security_recommendations": 187
+ },
+ "seconds": 21.0,
+ "phase8_investigation_audit_rows": {
+  "investigation_timelines": 12,
+  "attack_mappings": 11,
+  "security_recommendations": 12
+ },
+ "explained_differences": {
+  "llm_invocations": {
+   "rows": [
+    {
+     "id": 1,
+     "invoked_at": "2026-12-16T07:47:04.677271+00:00",
+     "actor": "service_role:aura-agent-selftest",
+     "policy_scope": "aura_selftest",
+     "status": "policy_blocked"
+    }
+   ],
+   "source": "Phase 7a live test 'llm_invocations is append-only' (scripts/test_agent_persistence.py --live)"
+  },
+  "audit_logs": {
+   "added": 47,
+   "by_006_table": {
+    "investigation_timelines": 12,
+    "attack_mappings": 11,
+    "security_recommendations": 12
+   },
+   "source": "Phase 8 live investigation persistence (scripts/persist_investigations_live.py)"
+  }
+ },
+ "counts_unchanged_except_documented_selftest": false,
+ "all_unchanged": false
+}

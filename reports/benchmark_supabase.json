@@ -1,0 +1,111 @@
+{
+  "note": "Network round trips from this machine to the Supabase project; includes TLS/HTTP overhead.",
+  "operations": {
+    "get_employee (PostgREST select)": {
+      "n": 15,
+      "median_ms": 221.4,
+      "p90_ms": 281.6,
+      "min_ms": 178.2,
+      "max_ms": 411.5
+    },
+    "get_daily_features 90-day history": {
+      "n": 15,
+      "median_ms": 353.6,
+      "p90_ms": 368.8,
+      "min_ms": 338.4,
+      "max_ms": 382.0
+    },
+    "get_baselines (7 rows)": {
+      "n": 15,
+      "median_ms": 191.6,
+      "p90_ms": 211.3,
+      "min_ms": 177.7,
+      "max_ms": 347.4
+    },
+    "match_behavioral_memory same_employee k=5": {
+      "n": 15,
+      "median_ms": 186.5,
+      "p90_ms": 194.4,
+      "min_ms": 176.4,
+      "max_ms": 206.9
+    },
+    "match_behavioral_memory historical_patterns k=10": {
+      "n": 15,
+      "median_ms": 187.1,
+      "p90_ms": 198.3,
+      "min_ms": 178.1,
+      "max_ms": 210.2
+    },
+    "get_alerts (open)": {
+      "n": 15,
+      "median_ms": 183.8,
+      "p90_ms": 195.5,
+      "min_ms": 174.7,
+      "max_ms": 200.5
+    },
+    "aura_storage_usage() RPC": {
+      "n": 15,
+      "median_ms": 184.9,
+      "p90_ms": 193.1,
+      "min_ms": 175.9,
+      "max_ms": 197.7
+    }
+  },
+  "integrated_analysis_persist_false": {
+    "total": {
+      "n": 20,
+      "median_ms": 1331.0,
+      "p90_ms": 1643.2,
+      "min_ms": 1261.2,
+      "max_ms": 1688.3
+    },
+    "model": {
+      "n": 20,
+      "median_ms": 0.0,
+      "p90_ms": 116.8,
+      "min_ms": 0.0,
+      "max_ms": 183.1
+    },
+    "baselines_and_ueba": {
+      "n": 20,
+      "median_ms": 281.0,
+      "p90_ms": 436.7,
+      "min_ms": 239.6,
+      "max_ms": 470.3
+    },
+    "semantic_retrieval": {
+      "n": 20,
+      "median_ms": 671.9,
+      "p90_ms": 715.3,
+      "min_ms": 628.7,
+      "max_ms": 921.5
+    }
+  },
+  "storage": {
+    "method": "pg_total_relation_size via aura_storage_usage()",
+    "tables": {
+      "behavioral_baselines": 32292864,
+      "behavioral_memory": 6750208,
+      "daily_activity_features": 3350528,
+      "detection_results": 2121728,
+      "audit_logs": 483328,
+      "alerts": 114688,
+      "analyst_feedback": 49152,
+      "employees": 49152,
+      "aura_user_access": 16384
+    },
+    "total_bytes": 45228032
+  },
+  "table_counts": {
+    "employees": 16,
+    "daily_activity_features": 960,
+    "behavioral_baselines": 6720,
+    "behavioral_memory": 960,
+    "detection_results": 671,
+    "alerts": 21,
+    "analyst_feedback": 0,
+    "audit_logs": 730,
+    "aura_user_access": 0
+  },
+  "rss_mb": 716.0
+}

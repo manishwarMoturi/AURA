@@ -1,0 +1,89 @@
+{
+  "findings": [
+    {
+      "test": "reject_negative_logon_count",
+      "passed": true,
+      "detail": "Invalid feature values: [('logon_count', -1, 'negative activity count')]"
+    },
+    {
+      "test": "reject_negative_usb_connect",
+      "passed": true,
+      "detail": "Invalid feature values: [('usb_connect', -1, 'negative activity count')]"
+    },
+    {
+      "test": "reject_negative_http_visits",
+      "passed": true,
+      "detail": "Invalid feature values: [('http_visits', -1, 'negative activity count')]"
+    },
+    {
+      "test": "reject_fractional_logon_count",
+      "passed": true,
+      "detail": "Invalid feature values: [('logon_count', 1.5, 'fractional count value')]"
+    },
+    {
+      "test": "reject_fractional_http_visits",
+      "passed": true,
+      "detail": "Invalid feature values: [('http_visits', 1.5, 'fractional count value')]"
+    },
+    {
+      "test": "reject_fractional_distinct_pcs",
+      "passed": true,
+      "detail": "Invalid feature values: [('distinct_pcs', 1.5, 'fractional count value')]"
+    },
+    {
+      "test": "reject_day_of_week_7",
+      "passed": true,
+      "detail": "Invalid feature values: [('day_of_week', 7, 'day_of_week must be 0-6')]"
+    },
+    {
+      "test": "reject_day_of_week_-1",
+      "passed": true,
+      "detail": "Invalid feature values: [('day_of_week', -1, 'negative activity count')]"
+    },
+    {
+      "test": "reject_day_of_week_10",
+      "passed": true,
+      "detail": "Invalid feature values: [('day_of_week', 10, 'day_of_week must be 0-6')]"
+    },
+    {
+      "test": "reject_is_weekend_2",
+      "passed": true,
+      "detail": "Invalid feature values: [('is_weekend', 2, 'is_weekend must be 0 or 1')]"
+    },
+    {
+      "test": "reject_is_weekend_-1",
+      "passed": true,
+      "detail": "Invalid feature values: [('is_weekend', -1, 'negative activity count')]"
+    },
+    {
+      "test": "reject_is_weekend_5",
+      "passed": true,
+      "detail": "Invalid feature values: [('is_weekend', 5, 'is_weekend must be 0 or 1')]"
+    },
+    {
+      "test": "reject_nan",
+      "passed": true,
+      "detail": "Invalid feature values: [('http_visits', nan, 'NaN or infinite')]"
+    },
+    {
+      "test": "reject_inf",
+      "passed": true,
+      "detail": "Invalid feature values: [('http_visits', inf, 'NaN or infinite')]"
+    },
+    {
+      "test": "reject_-inf",
+      "passed": true,
+      "detail": "Invalid feature values: [('http_visits', -inf, 'NaN or infinite')]"
+    },
+    {
+      "test": "valid_boundary_values_accepted",
+      "passed": true,
+      "detail": "accepted as expected"
+    },
+    {
+      "test": "missing_stream_vs_zero_activity_is_an_extraction_concern",
+      "passed": true,
+      "detail": "At the inference-input layer, '0 USB connects because none occurred' and '0 USB connects because device.csv could not be read for this day' are indistinguishable once aggregated — both are legitimately the integer 0, and inference.py correctly accepts 0 in either case; it is not a validation bug. The real distinction belongs at the raw-extraction layer: scripts/validate_raw_feature_extraction.py already demonstrated this empirically — of 21/60 target user-days with NO raw rows at all across logon/device/http, every one was traced to the user not existing in the r4.2 raw population at all (a genuinely missing data source), NOT to a real r4.2 user having a legitimately idle day (checked directly: those HF rows show real nonzero activity counts, proving they are not idle-day zeros). A production pipeline should propagate a missing-stream flag from the extraction layer (e.g. 'user not found in logon.csv at all') rather than silently emitting a 0 that is indistinguishable from true zero activity."
+    }
+  ]
+}

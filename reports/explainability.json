@@ -1,0 +1,486 @@
+{
+  "random_forest": {
+    "mean_abs_shap_importance": {
+      "usb_connect": 0.1494759365583313,
+      "usb_disconnect": 0.12659969904730847,
+      "after_hours_logon": 0.07510838574588954,
+      "http_job_sites": 0.031995576026354146,
+      "http_visits": 0.027088226494076474,
+      "http_cloud_storage": 0.02534296077678856,
+      "logon_count": 0.023901610898020936,
+      "http_after_hours": 0.01948549823981668,
+      "http_leak_sites": 0.008238178222097289,
+      "usb_connect_after_hours": 0.00807836975865044,
+      "logoff_count": 0.007977237064528714,
+      "day_of_week": 0.006874906489468957,
+      "distinct_pcs": 0.004639281662980261,
+      "is_weekend": 0.0014570235148046934,
+      "weekend_logon": 0.0012182585743453719
+    },
+    "selected_examples": {
+      "true_positive": {
+        "note": "none found in sample"
+      },
+      "false_positive": {
+        "true_label": 0,
+        "predicted_score": 0.9500397779816567,
+        "predicted_label": 1,
+        "feature_contributions_ranked": [
+          {
+            "feature": "usb_connect",
+            "value": 4,
+            "shap_value": 0.20726
+          },
+          {
+            "feature": "usb_disconnect",
+            "value": 4,
+            "shap_value": 0.16031
+          },
+          {
+            "feature": "logon_count",
+            "value": 1,
+            "shap_value": 0.06013
+          },
+          {
+            "feature": "after_hours_logon",
+            "value": 0,
+            "shap_value": 0.05806
+          },
+          {
+            "feature": "http_cloud_storage",
+            "value": 3,
+            "shap_value": -0.04397
+          },
+          {
+            "feature": "http_job_sites",
+            "value": 7,
+            "shap_value": 0.02508
+          },
+          {
+            "feature": "http_after_hours",
+            "value": 0,
+            "shap_value": -0.00848
+          },
+          {
+            "feature": "http_visits",
+            "value": 114,
+            "shap_value": -0.00641
+          },
+          {
+            "feature": "http_leak_sites",
+            "value": 0,
+            "shap_value": -0.00441
+          },
+          {
+            "feature": "distinct_pcs",
+            "value": 1,
+            "shap_value": 0.00423
+          },
+          {
+            "feature": "day_of_week",
+            "value": 0,
+            "shap_value": -0.00394
+          },
+          {
+            "feature": "logoff_count",
+            "value": 1,
+            "shap_value": 0.00241
+          },
+          {
+            "feature": "usb_connect_after_hours",
+            "value": 0,
+            "shap_value": -0.00203
+          },
+          {
+            "feature": "weekend_logon",
+            "value": 0,
+            "shap_value": 0.00096
+          },
+          {
+            "feature": "is_weekend",
+            "value": 0,
+            "shap_value": 0.00086
+          }
+        ]
+      },
+      "false_negative": {
+        "note": "none found in sample"
+      },
+      "true_negative_normal": {
+        "true_label": 0,
+        "predicted_score": 0.08525964234987982,
+        "predicted_label": 0,
+        "feature_contributions_ranked": [
+          {
+            "feature": "usb_connect",
+            "value": 0,
+            "shap_value": -0.19375
+          },
+          {
+            "feature": "usb_disconnect",
+            "value": 0,
+            "shap_value": -0.16347
+          },
+          {
+            "feature": "http_job_sites",
+            "value": 0,
+            "shap_value": -0.04408
+          },
+          {
+            "feature": "after_hours_logon",
+            "value": 0,
+            "shap_value": 0.03109
+          },
+          {
+            "feature": "http_visits",
+            "value": 10,
+            "shap_value": -0.01946
+          },
+          {
+            "feature": "http_after_hours",
+            "value": 0,
+            "shap_value": -0.01741
+          },
+          {
+            "feature": "http_cloud_storage",
+            "value": 0,
+            "shap_value": 0.00847
+          },
+          {
+            "feature": "logoff_count",
+            "value": 1,
+            "shap_value": -0.00712
+          },
+          {
+            "feature": "usb_connect_after_hours",
+            "value": 0,
+            "shap_value": -0.00676
+          },
+          {
+            "feature": "logon_count",
+            "value": 1,
+            "shap_value": 0.00618
+          },
+          {
+            "feature": "day_of_week",
+            "value": 3,
+            "shap_value": -0.00529
+          },
+          {
+            "feature": "http_leak_sites",
+            "value": 0,
+            "shap_value": -0.00526
+          },
+          {
+            "feature": "distinct_pcs",
+            "value": 1,
+            "shap_value": 0.00107
+          },
+          {
+            "feature": "is_weekend",
+            "value": 0,
+            "shap_value": 0.00053
+          },
+          {
+            "feature": "weekend_logon",
+            "value": 0,
+            "shap_value": 0.00053
+          }
+        ]
+      }
+    },
+    "shap_sample_size": 300
+  },
+  "xgboost": {
+    "mean_abs_shap_importance": {
+      "usb_connect": 1.2375675439834595,
+      "after_hours_logon": 1.1750434637069702,
+      "http_visits": 1.1535511016845703,
+      "usb_disconnect": 0.6925607323646545,
+      "http_after_hours": 0.4051744341850281,
+      "logon_count": 0.40246832370758057,
+      "http_cloud_storage": 0.38815394043922424,
+      "http_job_sites": 0.36878177523612976,
+      "logoff_count": 0.3013916611671448,
+      "day_of_week": 0.18755687773227692,
+      "distinct_pcs": 0.15241096913814545,
+      "http_leak_sites": 0.06456388533115387,
+      "usb_connect_after_hours": 0.05392112210392952,
+      "weekend_logon": 0.022224079817533493,
+      "is_weekend": 0.00756015395745635
+    },
+    "selected_examples": {
+      "true_positive": {
+        "note": "none found in sample"
+      },
+      "false_positive": {
+        "true_label": 0,
+        "predicted_score": 0.5509934425354004,
+        "predicted_label": 1,
+        "feature_contributions_ranked": [
+          {
+            "feature": "logoff_count",
+            "value": 2,
+            "shap_value": 1.00297
+          },
+          {
+            "feature": "http_after_hours",
+            "value": 9,
+            "shap_value": 0.85481
+          },
+          {
+            "feature": "http_cloud_storage",
+            "value": 2,
+            "shap_value": -0.72903
+          },
+          {
+            "feature": "usb_connect",
+            "value": 0,
+            "shap_value": -0.67196
+          },
+          {
+            "feature": "distinct_pcs",
+            "value": 2,
+            "shap_value": -0.58142
+          },
+          {
+            "feature": "after_hours_logon",
+            "value": 0,
+            "shap_value": 0.42996
+          },
+          {
+            "feature": "usb_disconnect",
+            "value": 0,
+            "shap_value": -0.33119
+          },
+          {
+            "feature": "http_visits",
+            "value": 95,
+            "shap_value": 0.23269
+          },
+          {
+            "feature": "logon_count",
+            "value": 2,
+            "shap_value": -0.21628
+          },
+          {
+            "feature": "day_of_week",
+            "value": 2,
+            "shap_value": -0.20131
+          },
+          {
+            "feature": "http_job_sites",
+            "value": 0,
+            "shap_value": 0.19204
+          },
+          {
+            "feature": "http_leak_sites",
+            "value": 0,
+            "shap_value": -0.04898
+          },
+          {
+            "feature": "usb_connect_after_hours",
+            "value": 0,
+            "shap_value": -0.02668
+          },
+          {
+            "feature": "weekend_logon",
+            "value": 0,
+            "shap_value": 0.00895
+          },
+          {
+            "feature": "is_weekend",
+            "value": 0,
+            "shap_value": 0.00232
+          }
+        ]
+      },
+      "false_negative": {
+        "note": "none found in sample"
+      },
+      "true_negative_normal": {
+        "true_label": 0,
+        "predicted_score": 0.04715564474463463,
+        "predicted_label": 0,
+        "feature_contributions_ranked": [
+          {
+            "feature": "usb_connect",
+            "value": 0,
+            "shap_value": -1.59478
+          },
+          {
+            "feature": "usb_disconnect",
+            "value": 0,
+            "shap_value": -0.96604
+          },
+          {
+            "feature": "http_visits",
+            "value": 10,
+            "shap_value": -0.64504
+          },
+          {
+            "feature": "after_hours_logon",
+            "value": 0,
+            "shap_value": 0.42825
+          },
+          {
+            "feature": "http_after_hours",
+            "value": 0,
+            "shap_value": -0.26418
+          },
+          {
+            "feature": "http_job_sites",
+            "value": 0,
+            "shap_value": -0.25514
+          },
+          {
+            "feature": "logoff_count",
+            "value": 1,
+            "shap_value": -0.20302
+          },
+          {
+            "feature": "logon_count",
+            "value": 1,
+            "shap_value": 0.15145
+          },
+          {
+            "feature": "http_cloud_storage",
+            "value": 0,
+            "shap_value": 0.14391
+          },
+          {
+            "feature": "day_of_week",
+            "value": 3,
+            "shap_value": -0.11722
+          },
+          {
+            "feature": "distinct_pcs",
+            "value": 1,
+            "shap_value": 0.07345
+          },
+          {
+            "feature": "http_leak_sites",
+            "value": 0,
+            "shap_value": -0.03881
+          },
+          {
+            "feature": "usb_connect_after_hours",
+            "value": 0,
+            "shap_value": -0.01913
+          },
+          {
+            "feature": "weekend_logon",
+            "value": 0,
+            "shap_value": 0.0103
+          },
+          {
+            "feature": "is_weekend",
+            "value": 0,
+            "shap_value": 0.00225
+          }
+        ]
+      }
+    },
+    "shap_sample_size": 300
+  },
+  "isolation_forest": {
+    "method": "z-score deviation from normal-record feature mean (not SHAP)",
+    "example": {
+      "true_label": 0,
+      "anomaly_score": 0.33535140214469333,
+      "feature_deviation_ranked": [
+        {
+          "feature": "http_visits",
+          "value": 10.0,
+          "normal_mean": 85.40169939812984,
+          "z_score": -1.3106060498384726
+        },
+        {
+          "feature": "day_of_week",
+          "value": 3.0,
+          "normal_mean": 2.0578475678752666,
+          "z_score": 0.6374692466967425
+        },
+        {
+          "feature": "http_after_hours",
+          "value": 0.0,
+          "normal_mean": 4.9693150342587,
+          "z_score": -0.5743289116357523
+        },
+        {
+          "feature": "after_hours_logon",
+          "value": 0.0,
+          "normal_mean": 0.42983248988205564,
+          "z_score": -0.569651258379817
+        },
+        {
+          "feature": "logon_count",
+          "value": 1.0,
+          "normal_mean": 1.4358275888400636,
+          "z_score": -0.5284889377892252
+        },
+        {
+          "feature": "http_job_sites",
+          "value": 0.0,
+          "normal_mean": 2.70048524480913,
+          "z_score": -0.4572083559968539
+        },
+        {
+          "feature": "http_cloud_storage",
+          "value": 0.0,
+          "normal_mean": 1.8663542773045658,
+          "z_score": -0.4057945392663234
+        },
+        {
+          "feature": "usb_connect",
+          "value": 0.0,
+          "normal_mean": 0.6083317713865228,
+          "z_score": -0.32427652877455015
+        },
+        {
+          "feature": "usb_disconnect",
+          "value": 0.0,
+          "normal_mean": 0.6044928532255938,
+          "z_score": -0.32372206891839356
+        },
+        {
+          "feature": "logoff_count",
+          "value": 1.0,
+          "normal_mean": 1.177566278609659,
+          "z_score": -0.25738575029811556
+        },
+        {
+          "feature": "distinct_pcs",
+          "value": 1.0,
+          "normal_mean": 1.1660509125240366,
+          "z_score": -0.2436269740170512
+        },
+        {
+          "feature": "is_weekend",
+          "value": 0.0,
+          "normal_mean": 0.02203386300685174,
+          "z_score": -0.1501008364457799
+        },
+        {
+          "feature": "usb_connect_after_hours",
+          "value": 0.0,
+          "normal_mean": 0.04461197770234153,
+          "z_score": -0.13462527009229344
+        },
+        {
+          "feature": "weekend_logon",
+          "value": 0.0,
+          "normal_mean": 0.036932752983318405,
+          "z_score": -0.1342278206125888
+        },
+        {
+          "feature": "http_leak_sites",
+          "value": 0.0,
+          "normal_mean": 0.0,
+          "z_score": 0.0
+        }
+      ]
+    }
+  },
+  "disclaimer": "Feature importance and SHAP values describe which inputs most influenced a model's score. They are statistical attributions, not evidence of intent, wrongdoing, or verified malicious activity, and must not be used as the sole basis for any employment or disciplinary action."
+}

@@ -1,0 +1,88 @@
+{
+  "n_employees": 16,
+  "n_daily_rows": 960,
+  "n_baseline_rows": 6720,
+  "n_baseline_ok": 5280,
+  "n_memories": 960,
+  "n_analyzed": 671,
+  "n_xgb_suspicious": 21,
+  "n_alerts": 0,
+  "timings_sec": {
+    "employees": 0.0,
+    "daily_features": 0.41,
+    "baselines": 79.51,
+    "embeddings": 9.24,
+    "minilm_load": 0.9,
+    "analysis": 196.03
+  },
+  "total_sec": 285.24,
+  "rss_mb": 790.5,
+  "backend": "local",
+  "table_counts_before": {
+    "employees": 0,
+    "daily_activity_features": 0,
+    "behavioral_baselines": 0,
+    "behavioral_memory": 0,
+    "detection_results": 0,
+    "alerts": 0,
+    "analyst_feedback": 0,
+    "audit_logs": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "table_counts": {
+        "employees": 16,
+        "daily_activity_features": 960,
+        "behavioral_baselines": 6720,
+        "behavioral_memory": 960,
+        "detection_results": 671,
+        "alerts": 21,
+        "analyst_feedback": 0,
+        "audit_logs": 696
+      },
+      "n_new_alerts": 21,
+      "total_sec": 322.97
+    },
+    {
+      "run": 2,
+      "table_counts": {
+        "employees": 16,
+        "daily_activity_features": 960,
+        "behavioral_baselines": 6720,
+        "behavioral_memory": 960,
+        "detection_results": 671,
+        "alerts": 21,
+        "analyst_feedback": 0,
+        "audit_logs": 698
+      },
+      "n_new_alerts": 0,
+      "total_sec": 285.24
+    }
+  ],
+  "table_counts": {
+    "employees": 16,
+    "daily_activity_features": 960,
+    "behavioral_baselines": 6720,
+    "behavioral_memory": 960,
+    "detection_results": 671,
+    "alerts": 21,
+    "analyst_feedback": 0,
+    "audit_logs": 698
+  },
+  "storage": {
+    "method": "local JSON payload estimate (no Postgres overhead/indexes)",
+    "tables": {
+      "employees": 6352,
+      "daily_activity_features": 1627674,
+      "behavioral_baselines": 35789422,
+      "behavioral_memory": 2200791,
+      "detection_results": 2591069,
+      "alerts": 15689,
+      "analyst_feedback": 0,
+      "audit_logs": 235404
+    },
+    "total_bytes": 42466401
+  },
+  "snapshot": "data\\processed\\local_db\\aura_local_db.json"
+}

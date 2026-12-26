@@ -1,0 +1,243 @@
+{
+  "summary": {
+    "suite": "semantic_memory",
+    "n_tests": 17,
+    "n_pass": 17,
+    "n_fail": 0,
+    "n_blocked": 0,
+    "by_category": {
+      "synthetic_unit": {
+        "pass": 7,
+        "fail": 0,
+        "blocked": 0
+      },
+      "cert_r4.2_records": {
+        "pass": 10,
+        "fail": 0,
+        "blocked": 0
+      }
+    },
+    "elapsed_sec": 25.08,
+    "rss_mb": 754.2
+  },
+  "category_definitions": {
+    "synthetic_unit": "Synthetic unit test (hand-built inputs, no CERT records)",
+    "cert_r4.2_records": "Test on real CERT r4.2 records (bounded subset, LocalRepository backend)",
+    "supabase_live": "Live call to the configured Supabase project",
+    "local_postgres": "Real PostgreSQL 17 (throwaway cluster) running the SQL migrations"
+  },
+  "tests": [
+    {
+      "test": "MiniLM loaded once on CPU and reused",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "first=12.17s second=0.00ms device=cpu"
+    },
+    {
+      "test": "embeddings are 384-d and L2-normalised",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "shape=(1, 384)"
+    },
+    {
+      "test": "summaries and embeddings are deterministic",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "Weekday activity. A few logons, all during working hours. A few removable USB device connections, during working hours. Heavy web browsing, all during working hours. A few emails sent, internal recipients only."
+    },
+    {
+      "test": "summary distinguishes unavailable streams from zero activity",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "Weekday activity. One logon, all during working hours. Web activity not available. Email activity not available."
+    },
+    {
+      "test": "stored summaries contain no user IDs, addresses, URLs, PCs, file names or raw numbers",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "960 stored summaries; with ids/addresses/urls/digits: 0"
+    },
+    {
+      "test": "960 stored vectors are 384-d unit vectors",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "shape=(960, 384) norm range=1.00000-1.00000"
+    },
+    {
+      "test": "same-employee retrieval never returns current/future or other employees' days",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "80 queries; future/other-employee results=0"
+    },
+    {
+      "test": "date filter is enforced inside the repository query (not only post-filtered)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "23 results, all before date"
+    },
+    {
+      "test": "retrieval never crosses source datasets (identical vector planted in cert_r5.2)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "50 cert_r4.2 results; cross-dataset results=0"
+    },
+    {
+      "test": "template / extraction-version isolation: other versions coexist and are never retrieved",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "rows 960->966 (6 other-version rows coexist); other-version results returned=0"
+    },
+    {
+      "test": "AccessContext: analyst same-employee only; senior cross-employee; wrong dataset and auditor denied",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "{\"analyst_same_employee\": \"allowed(5)\", \"analyst_historical_patterns\": \"denied\", \"analyst_reviewed_incidents\": \"denied\", \"senior_historical_patterns\": \"allowed(5)\", \"other_dataset_senior_same_employee\": \"denied\", \"auditor_same_employee\": \"denied\"}"
+    },
+    {
+      "test": "repository-level refusal of cross-employee scope (mirrors RPC)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "repository refuses cross-employee scope for a caller without the permission (mirrors RPC 42501)"
+    },
+    {
+      "test": "'reviewed incidents' scope only returns days whose alert has analyst feedback",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "before feedback=0 after=1"
+    },
+    {
+      "test": "future analyst feedback never influences historical retrieval (cutoff <= evaluated day start)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "{\"eval_on_feedback1_day (same-day feedback invisible)\": [], \"eval_day_after_feedback1\": [\"false_positive\"], \"eval_after_feedback2\": [\"true_positive\"], \"explicit_earlier_cutoff\": [\"false_positive\"], \"future_cutoff_clamped\": [\"false_positive\"]}"
+    },
+    {
+      "test": "descriptive check: an after-hours-USB query retrieves USB-heavy days",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "top-10: 10 mention USB activity; 1 are ground-truth suspicious days (descriptive)"
+    },
+    {
+      "test": "descriptive: best same-employee similarity on suspicious vs other days (labels used only here)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "{\"gt_suspicious_day\": {\"n\": 28, \"median_top1_similarity\": 0.9981, \"p10_top1_similarity\": 0.9342}, \"other_day\": {\"n\": 298, \"median_top1_similarity\": 1.0, \"p10_top1_similarity\": 0.9947}}"
+    },
+    {
+      "test": "retrieval and embedding latency",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "16.6 ms/query (embed + search); 186 summaries/s embedding"
+    }
+  ],
+  "minilm_load_sec": 0.736,
+  "example_summaries": [
+    "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Several emails sent, a few external recipients, a few attachments.",
+    "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes one job-search site visit. Several emails sent, several external recipients, a few attachments.",
+    "Weekday activity. A few logons, one outside working hours. Very heavy web browsing, a few visits after hours. Includes a few job-search site visits. Several emails sent, many external recipients, one attachment."
+  ],
+  "feedback_replay_cases": {
+    "eval_on_feedback1_day (same-day feedback invisible)": [],
+    "eval_day_after_feedback1": [
+      "false_positive"
+    ],
+    "eval_after_feedback2": [
+      "true_positive"
+    ],
+    "explicit_earlier_cutoff": [
+      "false_positive"
+    ],
+    "future_cutoff_clamped": [
+      "false_positive"
+    ]
+  },
+  "example_semantic_retrieval": {
+    "query": "Weekday activity. A few logons, one outside working hours. Several removable USB device connections, several after hours. Several files copied to removable media (document), several after hours.",
+    "results": [
+      {
+        "source_user_id": "BTL0226",
+        "activity_date": "2010-10-08",
+        "similarity": 0.9542,
+        "summary": "Weekday activity. A few logons, one outside working hours. A few removable USB device connections, a few after hours. A few files copied to removable media (document, image), a few after hours. Heavy web browsing, one visit after hours. Several emails sent, several external recipients, a few attachments.",
+        "is_ground_truth_suspicious_day (eval only)": true
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-09-20",
+        "similarity": 0.9518,
+        "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. Several files copied to removable media (document). Moderate web browsing, all during working hours. A few emails sent, a few external recipients, one attachment.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-09-23",
+        "similarity": 0.951,
+        "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. Several files copied to removable media (archive, document, image). Moderate web browsing, all during working hours. A few emails sent, several external recipients.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-08-12",
+        "similarity": 0.9507,
+        "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. A few files copied to removable media (document). Moderate web browsing, all during working hours. A few emails sent, a few external recipients.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-09-08",
+        "similarity": 0.9481,
+        "summary": "Weekday activity. A few logons, one outside working hours. One removable USB device connection, during working hours. A few files copied to removable media (document, image). Moderate web browsing, all during working hours. A few emails sent, internal recipients only.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-08-13",
+        "similarity": 0.9465,
+        "summary": "Weekday activity. A few logons, all during working hours. One removable USB device connection, during working hours. Several files copied to removable media (archive, document). Moderate web browsing, all during working hours. A few emails sent, internal recipients only.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-09-29",
+        "similarity": 0.9408,
+        "summary": "Weekday activity. One logon, all during working hours. A few removable USB device connections, during working hours. One file copied to removable media (document). Moderate web browsing, all during working hours. A few emails sent, several external recipients.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CCL0068",
+        "activity_date": "2010-11-24",
+        "similarity": 0.9391,
+        "summary": "Weekday activity. One logon, all during working hours. A few removable USB device connections, during working hours. One file copied to removable media (document). Heavy web browsing, all during working hours. Several emails sent, several external recipients, a few attachments.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CFM0767",
+        "activity_date": "2010-08-11",
+        "similarity": 0.9371,
+        "summary": "Weekday activity. A few logons, all during working hours. A few removable USB device connections, during working hours. A few files copied to removable media (document, image). Moderate web browsing, all during working hours. A few emails sent, one external recipient, a few attachments.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      },
+      {
+        "source_user_id": "CCL0068",
+        "activity_date": "2010-12-10",
+        "similarity": 0.9355,
+        "summary": "Weekday activity. One logon, all during working hours. A few removable USB device connections, during working hours. A few files copied to removable media (document, image). Heavy web browsing, all during working hours. Several emails sent, several external recipients, a few attachments.",
+        "is_ground_truth_suspicious_day (eval only)": false
+      }
+    ]
+  },
+  "novelty_top1_same_employee_similarity": {
+    "gt_suspicious_day": {
+      "n": 28,
+      "median_top1_similarity": 0.9981,
+      "p10_top1_similarity": 0.9342
+    },
+    "other_day": {
+      "n": 298,
+      "median_top1_similarity": 1.0,
+      "p10_top1_similarity": 0.9947
+    }
+  },
+  "retrieval_ms_per_query": 16.6,
+  "embedding_texts_per_sec": 186.4
+}

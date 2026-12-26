@@ -1,0 +1,7 @@
+{
+  "n_file_events_total": 10,
+  "n_user_days": 10,
+  "removable_device_heuristic": "File event flagged as removable-device-related only if a device Connect for the same user+pc occurred within 10 minutes beforehand. This is a documented heuristic, not a confirmed causal link — the schema has no direct file<->device reference.",
+  "unusual_volume_statistic_not_computed": "Only 10 file events exist in total across all 70 known insiders; a per-user volume/outlier statistic would not be statistically meaningful at this sample size and was not fabricated.",
+  "note": "Not passed to the 15-feature classification models."
+}

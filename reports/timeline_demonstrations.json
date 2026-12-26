@@ -1,0 +1,6707 @@
+{
+ "generated": "2026-12-16T23:13:11",
+ "note": "Offline demonstration on the 16-employee CERT r4.2 subset (shared provenance with the training data). Ground truth joined only after all results were computed, for description; these figures are not detection-performance claims. Candidate ATT&CK references and NIST recommendations are decision support, not findings about a person.",
+ "versions": {
+  "attack_version": "20.1",
+  "attack_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
+ },
+ "cases": [
+  {
+   "case": "normal_day",
+   "employee": "JCR0921",
+   "date": "2010-08-12",
+   "selection_reason": "complete assessment, low band, XGBoost normal, no agent finding",
+   "stored_phase6_7a": {
+    "risk_band": "low",
+    "assessment_status": "complete",
+    "xgb": "normal",
+    "domains": [],
+    "disagreements": [
+     "none"
+    ]
+   },
+   "alert_open": false,
+   "views": {
+    "detection_time": {
+     "mode": "detection_time",
+     "window": [
+      "2010-08-09",
+      "2010-08-12"
+     ],
+     "cutoff": "2010-08-13T00:00:00",
+     "timeline_key": "5499996d5115d27415038b86c7a648839fc7378dc3b404ac89f5b2d78083eee0",
+     "latency_ms": 294.8,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 8
+       },
+       "device": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "file": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 36
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 380
+       }
+      },
+      "equal_timestamp_groups": 1,
+      "events_in_equal_timestamp_groups": 2,
+      "events_by_stream": {
+       "logon": 8,
+       "device": 0,
+       "file": 0,
+       "email": 36,
+       "http": 380
+      },
+      "events_by_phase": {
+       "before": 318,
+       "assessed_day": 106,
+       "after": 0
+      },
+      "lookback_events_read": 0,
+      "items_by_kind": {
+       "email": 36,
+       "email_burst": 5,
+       "logon_session": 4,
+       "web_block": 48
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 0,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 48,
+      "logon_session": 4,
+      "email": 36,
+      "email_burst": 5
+     },
+     "warnings": [
+      "timezone_unknown",
+      "ingestion_time_unavailable_event_time_used",
+      "stream_never_observed_for_employee:device",
+      "stream_never_observed_for_employee:file",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:4d7d1dff4606",
+       "kind": "logon_session",
+       "start": "2010-08-09T08:31:00",
+       "end": "2010-08-09T19:30:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 95,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{T5H4-M2HE99FR-3805WXSO}",
+        "logon:{M6M8-L2DO17QM-7907QLXZ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:0d2eaa192c8e",
+       "kind": "email",
+       "start": "2010-08-09T11:45:14",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 23.1,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T5D3-G5ND06YP-6175DYGC}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:c54dd177e995",
+       "kind": "email",
+       "start": "2010-08-09T12:12:39",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 1,
+        "size_kb": 27.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Q7M6-H2WJ49ER-7790YEWJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:c54dd177e995",
+       "kind": "email_burst",
+       "start": "2010-08-09T12:12:39",
+       "end": "2010-08-09T12:28:40",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 3,
+        "gap_minutes": 15,
+        "n_external_recipients": 9,
+        "attachments": 2
+       },
+       "n_refs": 3,
+       "refs_sample": [
+        "email:{Q7M6-H2WJ49ER-7790YEWJ}",
+        "email:{A8K0-F6KV65OJ-9938VRFQ}",
+        "email:{X6S5-R7YY83UY-2271WDKP}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:a2054ffe1e08",
+       "kind": "email",
+       "start": "2010-08-09T12:16:44",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 0,
+        "size_kb": 24.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{A8K0-F6KV65OJ-9938VRFQ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:c5b75ed80058",
+       "kind": "email",
+       "start": "2010-08-09T12:28:40",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 1,
+        "size_kb": 33.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{X6S5-R7YY83UY-2271WDKP}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7c40b5544a5b",
+       "kind": "email",
+       "start": "2010-08-09T16:26:56",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 22.8,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{U9U8-L3EQ44OV-9144NBAA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:e397087d30f0",
+       "kind": "email",
+       "start": "2010-08-09T17:21:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 54.5,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Q9M3-D9LD66FW-8950MNHK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:e397087d30f0",
+       "kind": "email_burst",
+       "start": "2010-08-09T17:21:16",
+       "end": "2010-08-09T17:21:34",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 3,
+        "gap_minutes": 15,
+        "n_external_recipients": 1,
+        "attachments": 3
+       },
+       "n_refs": 3,
+       "refs_sample": [
+        "email:{Q9M3-D9LD66FW-8950MNHK}",
+        "email:{F4U0-Z4GJ50VN-3848PGJN}",
+        "email:{O4H0-N5YJ82PA-4985WDJN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:8ceb8d166e16",
+       "kind": "email",
+       "start": "2010-08-09T17:21:19",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 0,
+        "attachments": 3,
+        "size_kb": 25.7,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{F4U0-Z4GJ50VN-3848PGJN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:27407e27a7b2",
+       "kind": "email",
+       "start": "2010-08-09T17:21:34",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 57.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{O4H0-N5YJ82PA-4985WDJN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:d0a3bc7bd520",
+       "kind": "email",
+       "start": "2010-08-09T18:52:04",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 27.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T7I4-I6EP32GW-1568ZSMQ}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [],
+     "attack_mappings": [
+      {
+       "technique_id": "T1567.002",
+       "technique_name": "Exfiltration to Cloud Storage",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-CLOUD-01",
+       "supporting_patterns": [],
+       "observed": [
+        "Cloud-storage-category visits only; no nearby removable-media copy."
+       ],
+       "required_unobserved": [
+        "an upload or transfer to the service",
+        "what was transferred",
+        "the request method / bytes sent"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The detection-time timeline covers 3 day(s) before the assessed day and contains no timing pattern. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "M1: T1567.002 is not mapped (evidence strength: none).",
+       "M2: T1048 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AU-8, CA-7, ID.IM-01, PR.PS-04."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Event time is used in place of ingestion time.",
+       "A log source has no records for this employee.",
+       "Web categories come from an imperfect keyword rule."
+      ]
+     },
+     "latency": {
+      "cold_ms": 408.7,
+      "warm_ms": 295.0
+     }
+    },
+    "retrospective": {
+     "mode": "retrospective",
+     "window": [
+      "2010-08-09",
+      "2010-08-15"
+     ],
+     "cutoff": "2010-08-16T00:00:00",
+     "timeline_key": "bb92c9697d5fa5600bd7c3ccd868df564b25c2133b129659d8400699df56b13b",
+     "latency_ms": 321.7,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 10
+       },
+       "device": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "file": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 45
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 475
+       }
+      },
+      "equal_timestamp_groups": 1,
+      "events_in_equal_timestamp_groups": 2,
+      "events_by_stream": {
+       "logon": 10,
+       "device": 0,
+       "file": 0,
+       "email": 45,
+       "http": 475
+      },
+      "events_by_phase": {
+       "before": 318,
+       "assessed_day": 106,
+       "after": 106
+      },
+      "lookback_events_read": 0,
+      "items_by_kind": {
+       "email": 45,
+       "email_burst": 7,
+       "logon_session": 5,
+       "web_block": 60
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 0,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 60,
+      "logon_session": 5,
+      "email": 45,
+      "email_burst": 7
+     },
+     "warnings": [
+      "timezone_unknown",
+      "stream_never_observed_for_employee:device",
+      "stream_never_observed_for_employee:file",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:4d7d1dff4606",
+       "kind": "logon_session",
+       "start": "2010-08-09T08:31:00",
+       "end": "2010-08-09T19:30:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 95,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{T5H4-M2HE99FR-3805WXSO}",
+        "logon:{M6M8-L2DO17QM-7907QLXZ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:0d2eaa192c8e",
+       "kind": "email",
+       "start": "2010-08-09T11:45:14",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 23.1,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T5D3-G5ND06YP-6175DYGC}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:c54dd177e995",
+       "kind": "email",
+       "start": "2010-08-09T12:12:39",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 1,
+        "size_kb": 27.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Q7M6-H2WJ49ER-7790YEWJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:c54dd177e995",
+       "kind": "email_burst",
+       "start": "2010-08-09T12:12:39",
+       "end": "2010-08-09T12:28:40",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 3,
+        "gap_minutes": 15,
+        "n_external_recipients": 9,
+        "attachments": 2
+       },
+       "n_refs": 3,
+       "refs_sample": [
+        "email:{Q7M6-H2WJ49ER-7790YEWJ}",
+        "email:{A8K0-F6KV65OJ-9938VRFQ}",
+        "email:{X6S5-R7YY83UY-2271WDKP}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:a2054ffe1e08",
+       "kind": "email",
+       "start": "2010-08-09T12:16:44",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 0,
+        "size_kb": 24.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{A8K0-F6KV65OJ-9938VRFQ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:c5b75ed80058",
+       "kind": "email",
+       "start": "2010-08-09T12:28:40",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 1,
+        "size_kb": 33.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{X6S5-R7YY83UY-2271WDKP}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7c40b5544a5b",
+       "kind": "email",
+       "start": "2010-08-09T16:26:56",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 22.8,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{U9U8-L3EQ44OV-9144NBAA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:e397087d30f0",
+       "kind": "email",
+       "start": "2010-08-09T17:21:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 54.5,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Q9M3-D9LD66FW-8950MNHK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:e397087d30f0",
+       "kind": "email_burst",
+       "start": "2010-08-09T17:21:16",
+       "end": "2010-08-09T17:21:34",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 3,
+        "gap_minutes": 15,
+        "n_external_recipients": 1,
+        "attachments": 3
+       },
+       "n_refs": 3,
+       "refs_sample": [
+        "email:{Q9M3-D9LD66FW-8950MNHK}",
+        "email:{F4U0-Z4GJ50VN-3848PGJN}",
+        "email:{O4H0-N5YJ82PA-4985WDJN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:8ceb8d166e16",
+       "kind": "email",
+       "start": "2010-08-09T17:21:19",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 0,
+        "attachments": 3,
+        "size_kb": 25.7,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{F4U0-Z4GJ50VN-3848PGJN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:27407e27a7b2",
+       "kind": "email",
+       "start": "2010-08-09T17:21:34",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 57.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{O4H0-N5YJ82PA-4985WDJN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:d0a3bc7bd520",
+       "kind": "email",
+       "start": "2010-08-09T18:52:04",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 27.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T7I4-I6EP32GW-1568ZSMQ}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [],
+     "attack_mappings": [
+      {
+       "technique_id": "T1567.002",
+       "technique_name": "Exfiltration to Cloud Storage",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-CLOUD-01",
+       "supporting_patterns": [],
+       "observed": [
+        "Cloud-storage-category visits only; no nearby removable-media copy."
+       ],
+       "required_unobserved": [
+        "an upload or transfer to the service",
+        "what was transferred",
+        "the request method / bytes sent"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it and contains no timing pattern. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "M1: T1567.002 is not mapped (evidence strength: none).",
+       "M2: T1048 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AU-8, CA-7, ID.IM-01, PR.PS-04."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "A log source has no records for this employee.",
+       "Web categories come from an imperfect keyword rule."
+      ]
+     },
+     "latency": {
+      "cold_ms": 285.1,
+      "warm_ms": 321.9
+     }
+    }
+   },
+   "post_run_ground_truth_description": "not a labelled insider day"
+  },
+  {
+   "case": "cold_start",
+   "employee": "RJB0088",
+   "date": "2010-08-02",
+   "selection_reason": "incomplete assessment: all agents insufficient_history",
+   "stored_phase6_7a": {
+    "risk_band": null,
+    "assessment_status": "incomplete",
+    "xgb": "normal",
+    "domains": [],
+    "disagreements": [
+     "none"
+    ]
+   },
+   "alert_open": false,
+   "views": {
+    "detection_time": {
+     "mode": "detection_time",
+     "window": [
+      "2010-07-30",
+      "2010-08-02"
+     ],
+     "cutoff": "2010-08-03T00:00:00",
+     "timeline_key": "834773ee2d061eabf89b49bfa3432a273ed83e2e89af55575a6fc61b7afedae3",
+     "latency_ms": 230.6,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 4
+       },
+       "device": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "file": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 18
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 190
+       }
+      },
+      "equal_timestamp_groups": 2,
+      "events_in_equal_timestamp_groups": 4,
+      "events_by_stream": {
+       "logon": 4,
+       "device": 0,
+       "file": 0,
+       "email": 18,
+       "http": 190
+      },
+      "events_by_phase": {
+       "before": 106,
+       "assessed_day": 106,
+       "after": 0
+      },
+      "lookback_events_read": 106,
+      "items_by_kind": {
+       "email": 18,
+       "email_burst": 3,
+       "logon_session": 2,
+       "web_block": 20
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 0,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 20,
+      "logon_session": 2,
+      "email": 18,
+      "email_burst": 3
+     },
+     "warnings": [
+      "timezone_unknown",
+      "ingestion_time_unavailable_event_time_used",
+      "stream_never_observed_for_employee:device",
+      "stream_never_observed_for_employee:file",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:04d1d6913e20",
+       "kind": "logon_session",
+       "start": "2010-07-30T07:46:00",
+       "end": "2010-07-30T16:45:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 95,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{B2T3-E6GA25WR-8022WOET}",
+        "logon:{G5N9-N1IB42LM-9492ZZGG}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b01be0b61071",
+       "kind": "email",
+       "start": "2010-07-30T08:23:08",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 31.3,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{P3N0-T7UH87ZN-9121RQAT}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:b01be0b61071",
+       "kind": "email_burst",
+       "start": "2010-07-30T08:23:08",
+       "end": "2010-07-30T08:26:17",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 4,
+        "gap_minutes": 15,
+        "n_external_recipients": 1,
+        "attachments": 0
+       },
+       "n_refs": 4,
+       "refs_sample": [
+        "email:{P3N0-T7UH87ZN-9121RQAT}",
+        "email:{I9E1-F2QS92BO-1151EIRA}",
+        "email:{C6S4-B7EP41KS-1174APEZ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:60a6488c6ed0",
+       "kind": "email",
+       "start": "2010-07-30T08:24:02",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 19.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{I9E1-F2QS92BO-1151EIRA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:91f6eb273edf",
+       "kind": "email",
+       "start": "2010-07-30T08:24:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 30.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{C6S4-B7EP41KS-1174APEZ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:3b6418e4e3c8",
+       "kind": "email",
+       "start": "2010-07-30T08:26:17",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 24.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{F1D2-L2OB66BR-9643DVGM}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:60561b9a323c",
+       "kind": "email",
+       "start": "2010-07-30T13:31:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 13.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{R2B8-Y3HN49GM-0416TTHS}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:60561b9a323c",
+       "kind": "email_burst",
+       "start": "2010-07-30T13:31:48",
+       "end": "2010-07-30T13:52:31",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 4,
+        "gap_minutes": 15,
+        "n_external_recipients": 8,
+        "attachments": 0
+       },
+       "n_refs": 4,
+       "refs_sample": [
+        "email:{R2B8-Y3HN49GM-0416TTHS}",
+        "email:{A9U8-H9VD90LA-5046BYWH}",
+        "email:{L4G0-Y5EE41SV-2725UHYV}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b10ae7caf8fb",
+       "kind": "email",
+       "start": "2010-07-30T13:44:08",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 31.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{A9U8-H9VD90LA-5046BYWH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:f4ad846fb9d2",
+       "kind": "email",
+       "start": "2010-07-30T13:51:27",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 4,
+        "attachments": 0,
+        "size_kb": 42.7,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{L4G0-Y5EE41SV-2725UHYV}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:96e1745288c6",
+       "kind": "email",
+       "start": "2010-07-30T13:52:31",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 26.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{I0E6-R4OZ06XG-2551QOLU}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:0cb14bcd4a2b",
+       "kind": "email",
+       "start": "2010-07-30T14:23:37",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 0,
+        "size_kb": 50.1,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G0H4-T7FK03DB-9764YJSH}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [],
+     "attack_mappings": [],
+     "recommendations": [
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The detection-time timeline covers 3 day(s) before the assessed day and contains no timing pattern. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "Organisational control reviews are suggested under AU-8, PR.PS-04."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Event time is used in place of ingestion time.",
+       "A log source has no records for this employee."
+      ]
+     },
+     "latency": {
+      "cold_ms": 274.2,
+      "warm_ms": 230.9
+     }
+    },
+    "retrospective": {
+     "mode": "retrospective",
+     "window": [
+      "2010-07-30",
+      "2010-08-05"
+     ],
+     "cutoff": "2010-08-06T00:00:00",
+     "timeline_key": "48cc0bd6a9dd589756f8d8f3d3b3ed0ee21f18c7b9cf359fee1a0f24b26ff774",
+     "latency_ms": 281.5,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 10
+       },
+       "device": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "file": {
+        "status": "unknown_coverage",
+        "reason": "stream_never_observed_for_employee",
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 45
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 475
+       }
+      },
+      "equal_timestamp_groups": 4,
+      "events_in_equal_timestamp_groups": 8,
+      "events_by_stream": {
+       "logon": 10,
+       "device": 0,
+       "file": 0,
+       "email": 45,
+       "http": 475
+      },
+      "events_by_phase": {
+       "before": 106,
+       "assessed_day": 106,
+       "after": 318
+      },
+      "lookback_events_read": 106,
+      "items_by_kind": {
+       "email": 45,
+       "email_burst": 6,
+       "logon_session": 5,
+       "web_block": 50
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 0,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 50,
+      "logon_session": 5,
+      "email": 45,
+      "email_burst": 6
+     },
+     "warnings": [
+      "timezone_unknown",
+      "stream_never_observed_for_employee:device",
+      "stream_never_observed_for_employee:file",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:04d1d6913e20",
+       "kind": "logon_session",
+       "start": "2010-07-30T07:46:00",
+       "end": "2010-07-30T16:45:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 95,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{B2T3-E6GA25WR-8022WOET}",
+        "logon:{G5N9-N1IB42LM-9492ZZGG}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b01be0b61071",
+       "kind": "email",
+       "start": "2010-07-30T08:23:08",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 31.3,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{P3N0-T7UH87ZN-9121RQAT}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:b01be0b61071",
+       "kind": "email_burst",
+       "start": "2010-07-30T08:23:08",
+       "end": "2010-07-30T08:26:17",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 4,
+        "gap_minutes": 15,
+        "n_external_recipients": 1,
+        "attachments": 0
+       },
+       "n_refs": 4,
+       "refs_sample": [
+        "email:{P3N0-T7UH87ZN-9121RQAT}",
+        "email:{I9E1-F2QS92BO-1151EIRA}",
+        "email:{C6S4-B7EP41KS-1174APEZ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:60a6488c6ed0",
+       "kind": "email",
+       "start": "2010-07-30T08:24:02",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 19.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{I9E1-F2QS92BO-1151EIRA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:91f6eb273edf",
+       "kind": "email",
+       "start": "2010-07-30T08:24:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 30.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{C6S4-B7EP41KS-1174APEZ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:3b6418e4e3c8",
+       "kind": "email",
+       "start": "2010-07-30T08:26:17",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 24.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{F1D2-L2OB66BR-9643DVGM}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:60561b9a323c",
+       "kind": "email",
+       "start": "2010-07-30T13:31:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 13.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{R2B8-Y3HN49GM-0416TTHS}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:60561b9a323c",
+       "kind": "email_burst",
+       "start": "2010-07-30T13:31:48",
+       "end": "2010-07-30T13:52:31",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 4,
+        "gap_minutes": 15,
+        "n_external_recipients": 8,
+        "attachments": 0
+       },
+       "n_refs": 4,
+       "refs_sample": [
+        "email:{R2B8-Y3HN49GM-0416TTHS}",
+        "email:{A9U8-H9VD90LA-5046BYWH}",
+        "email:{L4G0-Y5EE41SV-2725UHYV}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b10ae7caf8fb",
+       "kind": "email",
+       "start": "2010-07-30T13:44:08",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 31.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{A9U8-H9VD90LA-5046BYWH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:f4ad846fb9d2",
+       "kind": "email",
+       "start": "2010-07-30T13:51:27",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 4,
+        "attachments": 0,
+        "size_kb": 42.7,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{L4G0-Y5EE41SV-2725UHYV}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:96e1745288c6",
+       "kind": "email",
+       "start": "2010-07-30T13:52:31",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 26.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{I0E6-R4OZ06XG-2551QOLU}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:0cb14bcd4a2b",
+       "kind": "email",
+       "start": "2010-07-30T14:23:37",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 0,
+        "size_kb": 50.1,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G0H4-T7FK03DB-9764YJSH}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [],
+     "attack_mappings": [
+      {
+       "technique_id": "T1567.002",
+       "technique_name": "Exfiltration to Cloud Storage",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-CLOUD-01",
+       "supporting_patterns": [],
+       "observed": [
+        "Cloud-storage-category visits only; no nearby removable-media copy."
+       ],
+       "required_unobserved": [
+        "an upload or transfer to the service",
+        "what was transferred",
+        "the request method / bytes sent"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it and contains no timing pattern. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "M1: T1567.002 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AU-8, CA-7, ID.IM-01, PR.PS-04."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "A log source has no records for this employee.",
+       "Web categories come from an imperfect keyword rule."
+      ]
+     },
+     "latency": {
+      "cold_ms": 239.9,
+      "warm_ms": 281.9
+     }
+    }
+   },
+   "post_run_ground_truth_description": "not a labelled insider day"
+  },
+  {
+   "case": "bdv0168_incident_day",
+   "employee": "BDV0168",
+   "date": "2010-07-30",
+   "selection_reason": "XGBoost normal; agents: device, file, logon",
+   "stored_phase6_7a": {
+    "risk_band": "medium",
+    "assessment_status": "complete",
+    "xgb": "normal",
+    "domains": [
+     "device",
+     "file",
+     "logon"
+    ],
+    "disagreements": [
+     "agent_finding_without_model_flag"
+    ]
+   },
+   "alert_open": false,
+   "views": {
+    "detection_time": {
+     "mode": "detection_time",
+     "window": [
+      "2010-07-27",
+      "2010-07-30"
+     ],
+     "cutoff": "2010-07-31T00:00:00",
+     "timeline_key": "ea766c27a4abf8920727bcff28854855906a91eebc6f67f34592a175bb544a62",
+     "latency_ms": 257.8,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 12
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 12
+       },
+       "file": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 15
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 56
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 649
+       }
+      },
+      "equal_timestamp_groups": 7,
+      "events_in_equal_timestamp_groups": 14,
+      "events_by_stream": {
+       "logon": 12,
+       "device": 12,
+       "file": 15,
+       "email": 56,
+       "http": 649
+      },
+      "events_by_phase": {
+       "before": 526,
+       "assessed_day": 218,
+       "after": 0
+      },
+      "lookback_events_read": 179,
+      "items_by_kind": {
+       "email": 56,
+       "email_burst": 6,
+       "file_copy": 15,
+       "logon_session": 6,
+       "usb_window": 6,
+       "web_block": 40
+      },
+      "patterns": {
+       "P1": 4,
+       "P2": 2,
+       "P3": 0,
+       "P4": 0,
+       "P5": 1
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "logon_session": 6,
+      "web_block": 40,
+      "email": 56,
+      "email_burst": 6,
+      "usb_window": 6,
+      "file_copy": 15
+     },
+     "warnings": [
+      "timezone_unknown",
+      "ingestion_time_unavailable_event_time_used",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:7204cb50cf5c",
+       "kind": "logon_session",
+       "start": "2010-07-27T07:50:00",
+       "end": "2010-07-27T15:38:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 15,
+        "n_web_visits": 162,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{X4A1-U1YT57OV-4996CJZA}",
+        "logon:{T5Y4-O4OX58SS-2763QBZL}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:9139d63f5bef",
+       "kind": "email",
+       "start": "2010-07-27T10:31:32",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 20.9,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{N0F3-R4AN00ZG-8527UHGB}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:9139d63f5bef",
+       "kind": "email_burst",
+       "start": "2010-07-27T10:31:32",
+       "end": "2010-07-27T11:01:33",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 10,
+        "gap_minutes": 15,
+        "n_external_recipients": 4,
+        "attachments": 8
+       },
+       "n_refs": 10,
+       "refs_sample": [
+        "email:{N0F3-R4AN00ZG-8527UHGB}",
+        "email:{O5E0-L7RX89FG-8084PHCR}",
+        "email:{W8L9-E5GC33YY-8698VEST}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:bc55a78b7a7d",
+       "kind": "email",
+       "start": "2010-07-27T10:33:11",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 18.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{O5E0-L7RX89FG-8084PHCR}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7f11ae5375a1",
+       "kind": "email",
+       "start": "2010-07-27T10:34:32",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 31.8,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{W8L9-E5GC33YY-8698VEST}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:0b249b7b3929",
+       "kind": "email",
+       "start": "2010-07-27T10:35:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 22.0,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{R3T5-C5YV30FD-6292TQKK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:bfea3e19a946",
+       "kind": "email",
+       "start": "2010-07-27T10:40:02",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 4,
+        "size_kb": 23.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T3Z7-B0DU92HN-3355LSDC}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:fc83a5aedeb4",
+       "kind": "email",
+       "start": "2010-07-27T10:40:54",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 1,
+        "attachments": 1,
+        "size_kb": 46.4,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{X1E5-O4JK44XL-3146JPCU}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:56f23686e7c6",
+       "kind": "email",
+       "start": "2010-07-27T10:46:36",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 1,
+        "size_kb": 20.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S1S7-W8GU74SO-4274TJPV}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:ecc927267c9f",
+       "kind": "email",
+       "start": "2010-07-27T10:51:41",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 1,
+        "attachments": 1,
+        "size_kb": 36.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{P7P2-K1WW93JY-7947SYUP}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:e9871d14756e",
+       "kind": "email",
+       "start": "2010-07-27T10:58:43",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 1,
+        "size_kb": 31.1,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{X3S8-B0WB24CZ-4238LGCA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:1427f96b8cc5",
+       "kind": "email",
+       "start": "2010-07-27T11:01:33",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 21.0,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Q1B3-E2TI50KZ-0900LMPS}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P2",
+       "start": "2010-07-30T05:48:47",
+       "end": "2010-07-30T06:05:11",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=20",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{V0D0-T6IT16IA-1346XAMX}",
+        "logon:{E5Z8-M5ZP32BX-6662OQQQ}",
+        "device:{C0O2-U8QV79FP-3878TWBS}",
+        "device:{Z4J5-I2PP00QZ-1877AVVJ}"
+       ]
+      },
+      {
+       "pattern_id": "P5",
+       "start": "2010-07-30T05:48:47",
+       "end": "2010-07-30T21:16:17",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "after_hours_sessions_with_device_activity=2"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "logon:{V0D0-T6IT16IA-1346XAMX}",
+        "logon:{E5Z8-M5ZP32BX-6662OQQQ}",
+        "logon:{N2V7-L0SV52SI-0770UHNW}",
+        "logon:{L4L3-X6WU68LU-5259EBYN}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T05:51:32",
+       "end": "2010-07-30T05:53:07",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=8",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{C0O2-U8QV79FP-3878TWBS}",
+        "device:{Z4J5-I2PP00QZ-1877AVVJ}",
+        "file:{E3N1-N1YC79IB-8214XHJC}",
+        "file:{Q1G0-D8DN43LP-5764CRGG}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T05:54:04",
+       "end": "2010-07-30T05:54:45",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=2",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{N4I2-F4WO00JP-0670ADCT}",
+        "device:{S9J3-N0BE53KO-1417IACS}",
+        "file:{Q6R1-D2JN63SS-5195DSMM}",
+        "file:{Q2O4-Z2IO73TW-5707BAQH}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T05:55:33",
+       "end": "2010-07-30T05:55:47",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=1",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{U5M8-Y3KQ06TN-7282EOEK}",
+        "device:{D3V0-A1YL50VV-9593SQZN}",
+        "file:{O2J1-H1LI69NO-0784VYZV}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T06:00:30",
+       "end": "2010-07-30T06:01:02",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=4",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{F2V5-Z2IL30RE-5857MKEC}",
+        "device:{U3D6-R0OY80QU-7452KNGW}",
+        "file:{Z3U6-X5XR93DS-7269ITNJ}",
+        "file:{Y1S7-G2RX05CM-4596KCIG}"
+       ]
+      },
+      {
+       "pattern_id": "P2",
+       "start": "2010-07-30T19:56:44",
+       "end": "2010-07-30T21:16:17",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=1",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{N2V7-L0SV52SI-0770UHNW}",
+        "logon:{L4L3-X6WU68LU-5259EBYN}",
+        "device:{A9P7-Q1LR28YZ-1188RVYV}",
+        "device:{F8O0-R3QY89LS-1747DJSB}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "candidate_mapping",
+       "evidence_strength": "moderate",
+       "rule": "M-USB-01",
+       "supporting_patterns": [
+        "P1",
+        "P2"
+       ],
+       "observed": [
+        "Files were recorded as copied to removable media while a USB connection was open on the same computer.",
+        "4 USB window(s) with copies",
+        "Some of these copies happened inside after-hours sessions."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1074.001",
+       "technique_name": "Local Data Staging",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-STAGE-01",
+       "supporting_patterns": [],
+       "observed": [
+        "15 removable-media copy record(s); no local staging records exist."
+       ],
+       "required_unobserved": [
+        "files collected into a local directory or archive before transfer",
+        "local file creation / file paths"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1078",
+       "technique_name": "Valid Accounts",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-ACCT-01",
+       "supporting_patterns": [],
+       "observed": [
+        "1 session(s) started after hours."
+       ],
+       "required_unobserved": [
+        "use of another person's credentials",
+        "which computers are assigned to the employee",
+        "authentication anomalies"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "AC-20(2)"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "MP-7"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The detection-time timeline covers 3 day(s) before the assessed day. It contains 7 timing pattern(s) of type(s) P1, P2, P5; these are timing relationships between recorded events, not causes. 1 ATT&CK reference(s) are candidates for analyst review.",
+      "key_points": [
+       "S1: an after-hours session with device activity, from hour 5.81 to hour 6.09 relative to the start of the assessed day, involving 21 timeline item(s).",
+       "S2: repeated after-hours sessions with device activity, from hour 5.81 to hour 21.27 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "S3: removable-media copies inside a USB connection window, from hour 5.86 to hour 5.89 relative to the start of the assessed day, involving 9 timeline item(s).",
+       "S4: removable-media copies inside a USB connection window, from hour 5.9 to hour 5.91 relative to the start of the assessed day, involving 3 timeline item(s).",
+       "M1: T1052.001 is a candidate reference (evidence strength: moderate).",
+       "M2: T1074.001 is not mapped (evidence strength: none).",
+       "M3: T1048 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AC-20(2), AU-11, AU-12, AU-3, AU-8, AU-9."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Event time is used in place of ingestion time.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 357.7,
+      "warm_ms": 258.3
+     }
+    },
+    "retrospective": {
+     "mode": "retrospective",
+     "window": [
+      "2010-07-27",
+      "2010-08-02"
+     ],
+     "cutoff": "2010-08-03T00:00:00",
+     "timeline_key": "24da1e4c678f95f5166dd67b8f83e9db4a3014221f5e88417e26eccdcb896233",
+     "latency_ms": 292.1,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 14
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 12
+       },
+       "file": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 15
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 71
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 811
+       }
+      },
+      "equal_timestamp_groups": 7,
+      "events_in_equal_timestamp_groups": 14,
+      "events_by_stream": {
+       "logon": 14,
+       "device": 12,
+       "file": 15,
+       "email": 71,
+       "http": 811
+      },
+      "events_by_phase": {
+       "before": 526,
+       "assessed_day": 218,
+       "after": 179
+      },
+      "lookback_events_read": 179,
+      "items_by_kind": {
+       "email": 71,
+       "email_burst": 9,
+       "file_copy": 15,
+       "logon_session": 7,
+       "usb_window": 6,
+       "web_block": 49
+      },
+      "patterns": {
+       "P1": 4,
+       "P2": 2,
+       "P3": 0,
+       "P4": 0,
+       "P5": 1
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "logon_session": 7,
+      "web_block": 49,
+      "email": 71,
+      "email_burst": 9,
+      "usb_window": 6,
+      "file_copy": 15
+     },
+     "warnings": [
+      "timezone_unknown",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:7204cb50cf5c",
+       "kind": "logon_session",
+       "start": "2010-07-27T07:50:00",
+       "end": "2010-07-27T15:38:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 15,
+        "n_web_visits": 162,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{X4A1-U1YT57OV-4996CJZA}",
+        "logon:{T5Y4-O4OX58SS-2763QBZL}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:9139d63f5bef",
+       "kind": "email",
+       "start": "2010-07-27T10:31:32",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 20.9,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{N0F3-R4AN00ZG-8527UHGB}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:9139d63f5bef",
+       "kind": "email_burst",
+       "start": "2010-07-27T10:31:32",
+       "end": "2010-07-27T11:01:33",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 10,
+        "gap_minutes": 15,
+        "n_external_recipients": 4,
+        "attachments": 8
+       },
+       "n_refs": 10,
+       "refs_sample": [
+        "email:{N0F3-R4AN00ZG-8527UHGB}",
+        "email:{O5E0-L7RX89FG-8084PHCR}",
+        "email:{W8L9-E5GC33YY-8698VEST}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:bc55a78b7a7d",
+       "kind": "email",
+       "start": "2010-07-27T10:33:11",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 18.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{O5E0-L7RX89FG-8084PHCR}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7f11ae5375a1",
+       "kind": "email",
+       "start": "2010-07-27T10:34:32",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 31.8,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{W8L9-E5GC33YY-8698VEST}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:0b249b7b3929",
+       "kind": "email",
+       "start": "2010-07-27T10:35:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 22.0,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{R3T5-C5YV30FD-6292TQKK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:bfea3e19a946",
+       "kind": "email",
+       "start": "2010-07-27T10:40:02",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 4,
+        "size_kb": 23.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T3Z7-B0DU92HN-3355LSDC}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:fc83a5aedeb4",
+       "kind": "email",
+       "start": "2010-07-27T10:40:54",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 1,
+        "attachments": 1,
+        "size_kb": 46.4,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{X1E5-O4JK44XL-3146JPCU}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:56f23686e7c6",
+       "kind": "email",
+       "start": "2010-07-27T10:46:36",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 1,
+        "size_kb": 20.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S1S7-W8GU74SO-4274TJPV}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:ecc927267c9f",
+       "kind": "email",
+       "start": "2010-07-27T10:51:41",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 1,
+        "attachments": 1,
+        "size_kb": 36.6,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{P7P2-K1WW93JY-7947SYUP}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:e9871d14756e",
+       "kind": "email",
+       "start": "2010-07-27T10:58:43",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 1,
+        "size_kb": 31.1,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{X3S8-B0WB24CZ-4238LGCA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:1427f96b8cc5",
+       "kind": "email",
+       "start": "2010-07-27T11:01:33",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 21.0,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Q1B3-E2TI50KZ-0900LMPS}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P2",
+       "start": "2010-07-30T05:48:47",
+       "end": "2010-07-30T06:05:11",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=20",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{V0D0-T6IT16IA-1346XAMX}",
+        "logon:{E5Z8-M5ZP32BX-6662OQQQ}",
+        "device:{C0O2-U8QV79FP-3878TWBS}",
+        "device:{Z4J5-I2PP00QZ-1877AVVJ}"
+       ]
+      },
+      {
+       "pattern_id": "P5",
+       "start": "2010-07-30T05:48:47",
+       "end": "2010-07-30T21:16:17",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "after_hours_sessions_with_device_activity=2"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "logon:{V0D0-T6IT16IA-1346XAMX}",
+        "logon:{E5Z8-M5ZP32BX-6662OQQQ}",
+        "logon:{N2V7-L0SV52SI-0770UHNW}",
+        "logon:{L4L3-X6WU68LU-5259EBYN}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T05:51:32",
+       "end": "2010-07-30T05:53:07",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=8",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{C0O2-U8QV79FP-3878TWBS}",
+        "device:{Z4J5-I2PP00QZ-1877AVVJ}",
+        "file:{E3N1-N1YC79IB-8214XHJC}",
+        "file:{Q1G0-D8DN43LP-5764CRGG}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T05:54:04",
+       "end": "2010-07-30T05:54:45",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=2",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{N4I2-F4WO00JP-0670ADCT}",
+        "device:{S9J3-N0BE53KO-1417IACS}",
+        "file:{Q6R1-D2JN63SS-5195DSMM}",
+        "file:{Q2O4-Z2IO73TW-5707BAQH}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T05:55:33",
+       "end": "2010-07-30T05:55:47",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=1",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{U5M8-Y3KQ06TN-7282EOEK}",
+        "device:{D3V0-A1YL50VV-9593SQZN}",
+        "file:{O2J1-H1LI69NO-0784VYZV}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-07-30T06:00:30",
+       "end": "2010-07-30T06:01:02",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=4",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{F2V5-Z2IL30RE-5857MKEC}",
+        "device:{U3D6-R0OY80QU-7452KNGW}",
+        "file:{Z3U6-X5XR93DS-7269ITNJ}",
+        "file:{Y1S7-G2RX05CM-4596KCIG}"
+       ]
+      },
+      {
+       "pattern_id": "P2",
+       "start": "2010-07-30T19:56:44",
+       "end": "2010-07-30T21:16:17",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=1",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{N2V7-L0SV52SI-0770UHNW}",
+        "logon:{L4L3-X6WU68LU-5259EBYN}",
+        "device:{A9P7-Q1LR28YZ-1188RVYV}",
+        "device:{F8O0-R3QY89LS-1747DJSB}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "candidate_mapping",
+       "evidence_strength": "moderate",
+       "rule": "M-USB-01",
+       "supporting_patterns": [
+        "P1",
+        "P2"
+       ],
+       "observed": [
+        "Files were recorded as copied to removable media while a USB connection was open on the same computer.",
+        "4 USB window(s) with copies",
+        "Some of these copies happened inside after-hours sessions."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1074.001",
+       "technique_name": "Local Data Staging",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-STAGE-01",
+       "supporting_patterns": [],
+       "observed": [
+        "15 removable-media copy record(s); no local staging records exist."
+       ],
+       "required_unobserved": [
+        "files collected into a local directory or archive before transfer",
+        "local file creation / file paths"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1078",
+       "technique_name": "Valid Accounts",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-ACCT-01",
+       "supporting_patterns": [],
+       "observed": [
+        "1 session(s) started after hours."
+       ],
+       "required_unobserved": [
+        "use of another person's credentials",
+        "which computers are assigned to the employee",
+        "authentication anomalies"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "AC-20(2)"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "MP-7"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it. It contains 7 timing pattern(s) of type(s) P1, P2, P5; these are timing relationships between recorded events, not causes. 1 ATT&CK reference(s) are candidates for analyst review.",
+      "key_points": [
+       "S1: an after-hours session with device activity, from hour 5.81 to hour 6.09 relative to the start of the assessed day, involving 21 timeline item(s).",
+       "S2: repeated after-hours sessions with device activity, from hour 5.81 to hour 21.27 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "S3: removable-media copies inside a USB connection window, from hour 5.86 to hour 5.89 relative to the start of the assessed day, involving 9 timeline item(s).",
+       "S4: removable-media copies inside a USB connection window, from hour 5.9 to hour 5.91 relative to the start of the assessed day, involving 3 timeline item(s).",
+       "M1: T1052.001 is a candidate reference (evidence strength: moderate).",
+       "M2: T1074.001 is not mapped (evidence strength: none).",
+       "M3: T1048 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AC-20(2), AU-11, AU-12, AU-3, AU-8, AU-9."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 282.0,
+      "warm_ms": 292.7
+     }
+    }
+   },
+   "post_run_ground_truth_description": "labelled insider day"
+  },
+  {
+   "case": "btl0226_xgboost_missed",
+   "employee": "BTL0226",
+   "date": "2010-10-08",
+   "selection_reason": "risk band critical, XGBoost normal; agents: file",
+   "stored_phase6_7a": {
+    "risk_band": "critical",
+    "assessment_status": "complete",
+    "xgb": "normal",
+    "domains": [
+     "file"
+    ],
+    "disagreements": [
+     "agent_finding_without_model_flag"
+    ]
+   },
+   "alert_open": true,
+   "views": {
+    "detection_time": {
+     "mode": "detection_time",
+     "window": [
+      "2010-10-05",
+      "2010-10-08"
+     ],
+     "cutoff": "2010-10-09T00:00:00",
+     "timeline_key": "7dfbd205540cf4c738f0663dfaefabd9478105ae0a5ad93a1adf246349c9e078",
+     "latency_ms": 278.9,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 18
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 12
+       },
+       "file": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 4
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 36
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 381
+       }
+      },
+      "equal_timestamp_groups": 2,
+      "events_in_equal_timestamp_groups": 4,
+      "events_by_stream": {
+       "logon": 18,
+       "device": 12,
+       "file": 4,
+       "email": 36,
+       "http": 381
+      },
+      "events_by_phase": {
+       "before": 334,
+       "assessed_day": 117,
+       "after": 0
+      },
+      "lookback_events_read": 107,
+      "items_by_kind": {
+       "email": 36,
+       "email_burst": 5,
+       "file_copy": 4,
+       "logon_session": 7,
+       "usb_window": 6,
+       "web_block": 47
+      },
+      "patterns": {
+       "P1": 2,
+       "P2": 3,
+       "P3": 0,
+       "P4": 0,
+       "P5": 1
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 47,
+      "logon_session": 7,
+      "email": 36,
+      "email_burst": 5,
+      "usb_window": 6,
+      "file_copy": 4
+     },
+     "warnings": [
+      "timezone_unknown",
+      "ingestion_time_unavailable_event_time_used",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:11b4c18164b6",
+       "kind": "logon_session",
+       "start": "2010-10-05T07:49:00",
+       "end": "2010-10-05T19:07:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 1,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 93,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 3,
+       "refs_sample": [
+        "logon:{Q7M0-J6TV05PG-3606MZWU}",
+        "logon:{F8A9-I4TN54EZ-5341IAFE}",
+        "logon:{I6V5-V0SK81GF-6588RUPX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:9bf5cfae43c2",
+       "kind": "email",
+       "start": "2010-10-05T16:14:26",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 20.2,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G2G7-O7HM12HX-4836HMKK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:9bf5cfae43c2",
+       "kind": "email_burst",
+       "start": "2010-10-05T16:14:26",
+       "end": "2010-10-05T16:24:10",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 9,
+        "gap_minutes": 15,
+        "n_external_recipients": 19,
+        "attachments": 7
+       },
+       "n_refs": 9,
+       "refs_sample": [
+        "email:{G2G7-O7HM12HX-4836HMKK}",
+        "email:{S6W0-F1LC64HL-8188MTGF}",
+        "email:{L4A2-C2HQ89JW-4662PMVH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:8afc44bebedd",
+       "kind": "email",
+       "start": "2010-10-05T16:16:32",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 1,
+        "size_kb": 28.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S6W0-F1LC64HL-8188MTGF}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:a7e324263995",
+       "kind": "email",
+       "start": "2010-10-05T16:18:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 37.9,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{L4A2-C2HQ89JW-4662PMVH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:f82392a3b282",
+       "kind": "email",
+       "start": "2010-10-05T16:18:45",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 21.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{K2W8-E4KO83RC-8942SCRA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:e5498d544763",
+       "kind": "email",
+       "start": "2010-10-05T16:19:20",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 42.4,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{H9G8-U7TL50WN-0761LEYX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b676ca4eef21",
+       "kind": "email",
+       "start": "2010-10-05T16:21:26",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 5,
+        "attachments": 6,
+        "size_kb": 28.0,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{N5V0-N1BJ54CT-4131CHIT}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:19b28b7f1b91",
+       "kind": "email",
+       "start": "2010-10-05T16:21:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 33.0,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{J8K1-L3SP02BL-6652LROW}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7425ab4452cf",
+       "kind": "email",
+       "start": "2010-10-05T16:23:20",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 29.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{J6Q1-E8IS43VQ-6200BROX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b9ab6a6e3593",
+       "kind": "email",
+       "start": "2010-10-05T16:24:10",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 32.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{M8V1-K7JL31UZ-9072TQYK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "logon_session:cf08b33cf39d",
+       "kind": "logon_session",
+       "start": "2010-10-06T05:07:42",
+       "end": "2010-10-06T06:30:39",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": true,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": true,
+        "after_hours_activity": true,
+        "n_device_events": 6,
+        "n_file_copies": 1,
+        "n_emails": 0,
+        "n_web_visits": 2,
+        "after_hours_device_item_ids": [
+         "usb_window:c584588fe1cd",
+         "usb_window:10336e0d4753",
+         "usb_window:c9fea6284736",
+         "file_copy:b19d41105302"
+        ]
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{G5P3-K9TJ06VG-8333MSVO}",
+        "logon:{J9Z4-G8XN72YW-9299LRZG}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P2",
+       "start": "2010-10-06T05:07:42",
+       "end": "2010-10-06T06:30:39",
+       "relation": "temporal_containment",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=4",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{G5P3-K9TJ06VG-8333MSVO}",
+        "logon:{J9Z4-G8XN72YW-9299LRZG}",
+        "device:{W0T6-W8CG29YL-3928BLOK}",
+        "device:{V2W2-F1BR63PO-0623KQDP}"
+       ]
+      },
+      {
+       "pattern_id": "P5",
+       "start": "2010-10-06T05:07:42",
+       "end": "2010-10-08T05:41:17",
+       "relation": "temporal_containment",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "after_hours_sessions_with_device_activity=3"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "logon:{G5P3-K9TJ06VG-8333MSVO}",
+        "logon:{J9Z4-G8XN72YW-9299LRZG}",
+        "logon:{B3D5-C0JD16NA-6963WQHG}",
+        "logon:{Q0Q4-Y0HC07DO-5514PQDI}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-10-06T05:12:53",
+       "end": "2010-10-06T05:14:31",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=1",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{D9Y7-Z1DF11IL-7363EUPU}",
+        "device:{X7R9-T5FO24KR-0686GJLF}",
+        "file:{S1W0-G9VS49WM-9201UDXZ}"
+       ]
+      },
+      {
+       "pattern_id": "P2",
+       "start": "2010-10-06T22:25:52",
+       "end": "2010-10-06T23:29:40",
+       "relation": "temporal_containment",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=1",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{B3D5-C0JD16NA-6963WQHG}",
+        "logon:{Q0Q4-Y0HC07DO-5514PQDI}",
+        "device:{K0O3-V9KP39LG-0175UALA}",
+        "device:{U8W1-W4ON31SX-7413TZZI}"
+       ]
+      },
+      {
+       "pattern_id": "P2",
+       "start": "2010-10-08T02:58:22",
+       "end": "2010-10-08T05:41:17",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=5",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{L8A3-G5XF16QP-2283QGVC}",
+        "logon:{R8K1-V4TL21KL-6516PEJR}",
+        "device:{H3M7-S7JQ52ZG-3592TVPD}",
+        "device:{X6F2-Q4JT74FD-8615DMWA}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-10-08T04:27:17",
+       "end": "2010-10-08T05:13:44",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=3",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{Z3K1-W6GA95OQ-2788SYXR}",
+        "device:{P1X0-O1VH84WK-7419WAND}",
+        "file:{G8W6-U0JA05WD-4285LGAF}",
+        "file:{Q2Z2-X6IJ14TN-4190PAIZ}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "candidate_mapping",
+       "evidence_strength": "moderate",
+       "rule": "M-USB-01",
+       "supporting_patterns": [
+        "P1",
+        "P2"
+       ],
+       "observed": [
+        "Files were recorded as copied to removable media while a USB connection was open on the same computer.",
+        "2 USB window(s) with copies",
+        "Some of these copies happened inside after-hours sessions."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1074.001",
+       "technique_name": "Local Data Staging",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-STAGE-01",
+       "supporting_patterns": [],
+       "observed": [
+        "4 removable-media copy record(s); no local staging records exist."
+       ],
+       "required_unobserved": [
+        "files collected into a local directory or archive before transfer",
+        "local file creation / file paths"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1567.002",
+       "technique_name": "Exfiltration to Cloud Storage",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-CLOUD-01",
+       "supporting_patterns": [],
+       "observed": [
+        "Cloud-storage-category visits only; no nearby removable-media copy."
+       ],
+       "required_unobserved": [
+        "an upload or transfer to the service",
+        "what was transferred",
+        "the request method / bytes sent"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1078",
+       "technique_name": "Valid Accounts",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-ACCT-01",
+       "supporting_patterns": [],
+       "observed": [
+        "3 session(s) started after hours."
+       ],
+       "required_unobserved": [
+        "use of another person's credentials",
+        "which computers are assigned to the employee",
+        "authentication anomalies"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "AC-20(2)"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "MP-7"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The detection-time timeline covers 3 day(s) before the assessed day. It contains 6 timing pattern(s) of type(s) P1, P2, P5; these are timing relationships between recorded events, not causes. 1 ATT&CK reference(s) are candidates for analyst review.",
+      "key_points": [
+       "S1: an after-hours session with device activity, from hour -42.87 to hour -41.49 relative to the start of the assessed day, involving 5 timeline item(s).",
+       "S2: repeated after-hours sessions with device activity, from hour -42.87 to hour 5.69 relative to the start of the assessed day, involving 3 timeline item(s).",
+       "S3: removable-media copies inside a USB connection window, from hour -42.79 to hour -42.76 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "S4: an after-hours session with device activity, from hour -25.57 to hour -24.51 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "M1: T1052.001 is a candidate reference (evidence strength: moderate).",
+       "M2: T1074.001 is not mapped (evidence strength: none).",
+       "M3: T1567.002 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AC-20(2), AU-11, AU-12, AU-3, AU-8, AU-9."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Event time is used in place of ingestion time.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 285.0,
+      "warm_ms": 279.3
+     }
+    },
+    "retrospective": {
+     "mode": "retrospective",
+     "window": [
+      "2010-10-05",
+      "2010-10-11"
+     ],
+     "cutoff": "2010-10-12T00:00:00",
+     "timeline_key": "e2579b11c45f3c9248b8c7dfb9ddbc80abc062adfc89b8132e71a2e350a79b37",
+     "latency_ms": 265.6,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 21
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 12
+       },
+       "file": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 4
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 45
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 474
+       }
+      },
+      "equal_timestamp_groups": 3,
+      "events_in_equal_timestamp_groups": 6,
+      "events_by_stream": {
+       "logon": 21,
+       "device": 12,
+       "file": 4,
+       "email": 45,
+       "http": 474
+      },
+      "events_by_phase": {
+       "before": 334,
+       "assessed_day": 117,
+       "after": 105
+      },
+      "lookback_events_read": 107,
+      "items_by_kind": {
+       "email": 45,
+       "email_burst": 6,
+       "file_copy": 4,
+       "logon_session": 8,
+       "usb_window": 6,
+       "web_block": 58
+      },
+      "patterns": {
+       "P1": 2,
+       "P2": 3,
+       "P3": 0,
+       "P4": 0,
+       "P5": 1
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 58,
+      "logon_session": 8,
+      "email": 45,
+      "email_burst": 6,
+      "usb_window": 6,
+      "file_copy": 4
+     },
+     "warnings": [
+      "timezone_unknown",
+      "employee_stream_activity_ends_inside_window:file",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:11b4c18164b6",
+       "kind": "logon_session",
+       "start": "2010-10-05T07:49:00",
+       "end": "2010-10-05T19:07:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 1,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 93,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 3,
+       "refs_sample": [
+        "logon:{Q7M0-J6TV05PG-3606MZWU}",
+        "logon:{F8A9-I4TN54EZ-5341IAFE}",
+        "logon:{I6V5-V0SK81GF-6588RUPX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:9bf5cfae43c2",
+       "kind": "email",
+       "start": "2010-10-05T16:14:26",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 20.2,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G2G7-O7HM12HX-4836HMKK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:9bf5cfae43c2",
+       "kind": "email_burst",
+       "start": "2010-10-05T16:14:26",
+       "end": "2010-10-05T16:24:10",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 9,
+        "gap_minutes": 15,
+        "n_external_recipients": 19,
+        "attachments": 7
+       },
+       "n_refs": 9,
+       "refs_sample": [
+        "email:{G2G7-O7HM12HX-4836HMKK}",
+        "email:{S6W0-F1LC64HL-8188MTGF}",
+        "email:{L4A2-C2HQ89JW-4662PMVH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:8afc44bebedd",
+       "kind": "email",
+       "start": "2010-10-05T16:16:32",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 1,
+        "size_kb": 28.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S6W0-F1LC64HL-8188MTGF}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:a7e324263995",
+       "kind": "email",
+       "start": "2010-10-05T16:18:16",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 37.9,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{L4A2-C2HQ89JW-4662PMVH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:f82392a3b282",
+       "kind": "email",
+       "start": "2010-10-05T16:18:45",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 21.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{K2W8-E4KO83RC-8942SCRA}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:e5498d544763",
+       "kind": "email",
+       "start": "2010-10-05T16:19:20",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 42.4,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{H9G8-U7TL50WN-0761LEYX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b676ca4eef21",
+       "kind": "email",
+       "start": "2010-10-05T16:21:26",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 5,
+        "attachments": 6,
+        "size_kb": 28.0,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{N5V0-N1BJ54CT-4131CHIT}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:19b28b7f1b91",
+       "kind": "email",
+       "start": "2010-10-05T16:21:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 33.0,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{J8K1-L3SP02BL-6652LROW}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7425ab4452cf",
+       "kind": "email",
+       "start": "2010-10-05T16:23:20",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 29.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{J6Q1-E8IS43VQ-6200BROX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b9ab6a6e3593",
+       "kind": "email",
+       "start": "2010-10-05T16:24:10",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 32.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{M8V1-K7JL31UZ-9072TQYK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "logon_session:cf08b33cf39d",
+       "kind": "logon_session",
+       "start": "2010-10-06T05:07:42",
+       "end": "2010-10-06T06:30:39",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": true,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": true,
+        "after_hours_activity": true,
+        "n_device_events": 6,
+        "n_file_copies": 1,
+        "n_emails": 0,
+        "n_web_visits": 2,
+        "after_hours_device_item_ids": [
+         "usb_window:c584588fe1cd",
+         "usb_window:10336e0d4753",
+         "usb_window:c9fea6284736",
+         "file_copy:b19d41105302"
+        ]
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{G5P3-K9TJ06VG-8333MSVO}",
+        "logon:{J9Z4-G8XN72YW-9299LRZG}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P2",
+       "start": "2010-10-06T05:07:42",
+       "end": "2010-10-06T06:30:39",
+       "relation": "temporal_containment",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=4",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{G5P3-K9TJ06VG-8333MSVO}",
+        "logon:{J9Z4-G8XN72YW-9299LRZG}",
+        "device:{W0T6-W8CG29YL-3928BLOK}",
+        "device:{V2W2-F1BR63PO-0623KQDP}"
+       ]
+      },
+      {
+       "pattern_id": "P5",
+       "start": "2010-10-06T05:07:42",
+       "end": "2010-10-08T05:41:17",
+       "relation": "temporal_containment",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "after_hours_sessions_with_device_activity=3"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "logon:{G5P3-K9TJ06VG-8333MSVO}",
+        "logon:{J9Z4-G8XN72YW-9299LRZG}",
+        "logon:{B3D5-C0JD16NA-6963WQHG}",
+        "logon:{Q0Q4-Y0HC07DO-5514PQDI}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-10-06T05:12:53",
+       "end": "2010-10-06T05:14:31",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=1",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{D9Y7-Z1DF11IL-7363EUPU}",
+        "device:{X7R9-T5FO24KR-0686GJLF}",
+        "file:{S1W0-G9VS49WM-9201UDXZ}"
+       ]
+      },
+      {
+       "pattern_id": "P2",
+       "start": "2010-10-06T22:25:52",
+       "end": "2010-10-06T23:29:40",
+       "relation": "temporal_containment",
+       "phase": "before",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=1",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{B3D5-C0JD16NA-6963WQHG}",
+        "logon:{Q0Q4-Y0HC07DO-5514PQDI}",
+        "device:{K0O3-V9KP39LG-0175UALA}",
+        "device:{U8W1-W4ON31SX-7413TZZI}"
+       ]
+      },
+      {
+       "pattern_id": "P2",
+       "start": "2010-10-08T02:58:22",
+       "end": "2010-10-08T05:41:17",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=5",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{L8A3-G5XF16QP-2283QGVC}",
+        "logon:{R8K1-V4TL21KL-6516PEJR}",
+        "device:{H3M7-S7JQ52ZG-3592TVPD}",
+        "device:{X6F2-Q4JT74FD-8615DMWA}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-10-08T04:27:17",
+       "end": "2010-10-08T05:13:44",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=3",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{Z3K1-W6GA95OQ-2788SYXR}",
+        "device:{P1X0-O1VH84WK-7419WAND}",
+        "file:{G8W6-U0JA05WD-4285LGAF}",
+        "file:{Q2Z2-X6IJ14TN-4190PAIZ}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "candidate_mapping",
+       "evidence_strength": "moderate",
+       "rule": "M-USB-01",
+       "supporting_patterns": [
+        "P1",
+        "P2"
+       ],
+       "observed": [
+        "Files were recorded as copied to removable media while a USB connection was open on the same computer.",
+        "2 USB window(s) with copies",
+        "Some of these copies happened inside after-hours sessions."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1074.001",
+       "technique_name": "Local Data Staging",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-STAGE-01",
+       "supporting_patterns": [],
+       "observed": [
+        "4 removable-media copy record(s); no local staging records exist."
+       ],
+       "required_unobserved": [
+        "files collected into a local directory or archive before transfer",
+        "local file creation / file paths"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1567.002",
+       "technique_name": "Exfiltration to Cloud Storage",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-CLOUD-01",
+       "supporting_patterns": [],
+       "observed": [
+        "Cloud-storage-category visits only; no nearby removable-media copy."
+       ],
+       "required_unobserved": [
+        "an upload or transfer to the service",
+        "what was transferred",
+        "the request method / bytes sent"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1078",
+       "technique_name": "Valid Accounts",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-ACCT-01",
+       "supporting_patterns": [],
+       "observed": [
+        "3 session(s) started after hours."
+       ],
+       "required_unobserved": [
+        "use of another person's credentials",
+        "which computers are assigned to the employee",
+        "authentication anomalies"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "AC-20(2)"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "MP-7"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it. It contains 6 timing pattern(s) of type(s) P1, P2, P5; these are timing relationships between recorded events, not causes. 1 ATT&CK reference(s) are candidates for analyst review.",
+      "key_points": [
+       "S1: an after-hours session with device activity, from hour -42.87 to hour -41.49 relative to the start of the assessed day, involving 5 timeline item(s).",
+       "S2: repeated after-hours sessions with device activity, from hour -42.87 to hour 5.69 relative to the start of the assessed day, involving 3 timeline item(s).",
+       "S3: removable-media copies inside a USB connection window, from hour -42.79 to hour -42.76 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "S4: an after-hours session with device activity, from hour -25.57 to hour -24.51 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "M1: T1052.001 is a candidate reference (evidence strength: moderate).",
+       "M2: T1074.001 is not mapped (evidence strength: none).",
+       "M3: T1567.002 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AC-20(2), AU-11, AU-12, AU-3, AU-8, AU-9."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "A log source ends for this employee inside the window.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 320.4,
+      "warm_ms": 266.0
+     }
+    }
+   },
+   "post_run_ground_truth_description": "labelled insider day"
+  },
+  {
+   "case": "ccl0068_critical_false_positive",
+   "employee": "CCL0068",
+   "date": "2010-11-29",
+   "selection_reason": "risk band critical, XGBoost normal; agents: email",
+   "stored_phase6_7a": {
+    "risk_band": "critical",
+    "assessment_status": "complete",
+    "xgb": "normal",
+    "domains": [
+     "email"
+    ],
+    "disagreements": [
+     "agent_finding_without_model_flag"
+    ]
+   },
+   "alert_open": true,
+   "views": {
+    "detection_time": {
+     "mode": "detection_time",
+     "window": [
+      "2010-11-26",
+      "2010-11-29"
+     ],
+     "cutoff": "2010-11-30T00:00:00",
+     "timeline_key": "02c6e19f2f374e16811200d99804f8f441b76f3d4ee9a408f7ef45e08a0686c5",
+     "latency_ms": 283.1,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 2
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 4
+       },
+       "file": {
+        "status": "no_recorded_activity",
+        "reason": null,
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 9
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 95
+       }
+      },
+      "equal_timestamp_groups": 2,
+      "events_in_equal_timestamp_groups": 4,
+      "events_by_stream": {
+       "logon": 2,
+       "device": 4,
+       "file": 0,
+       "email": 9,
+       "http": 95
+      },
+      "events_by_phase": {
+       "before": 0,
+       "assessed_day": 110,
+       "after": 0
+      },
+      "lookback_events_read": 0,
+      "items_by_kind": {
+       "email": 9,
+       "email_burst": 1,
+       "logon_session": 1,
+       "usb_window": 2,
+       "web_block": 7
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 0,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "logon_session": 1,
+      "web_block": 7,
+      "usb_window": 2,
+      "email": 9,
+      "email_burst": 1
+     },
+     "warnings": [
+      "timezone_unknown",
+      "ingestion_time_unavailable_event_time_used",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:a28e3f4b40c9",
+       "kind": "logon_session",
+       "start": "2010-11-29T07:54:00",
+       "end": "2010-11-29T17:58:00",
+       "relation": "paired_by_rule",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 4,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 95,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{H3R2-E6CK19QA-5639PBXS}",
+        "logon:{E0Y0-X1CQ51XC-2956CNXF}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "usb_window:e3148e84b64a",
+       "kind": "usb_window",
+       "start": "2010-11-29T10:11:05",
+       "end": "2010-11-29T10:22:05",
+       "relation": "paired_by_rule",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "disconnect",
+        "device_identifier": null,
+        "n_file_copies": 0,
+        "file_copy_item_ids": [],
+        "after_hours_connect": false
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "device:{H2K2-Y8YJ73LF-3754MKSK}",
+        "device:{T2X9-U5VY04XV-8941WFDS}"
+       ],
+       "warnings": [
+        "device_identity_unknown"
+       ]
+      },
+      {
+       "id": "usb_window:9e44633de1a0",
+       "kind": "usb_window",
+       "start": "2010-11-29T10:39:33",
+       "end": "2010-11-29T10:43:03",
+       "relation": "paired_by_rule",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "disconnect",
+        "device_identifier": null,
+        "n_file_copies": 0,
+        "file_copy_item_ids": [],
+        "after_hours_connect": false
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "device:{R7Y8-H0JV61QE-3523KRMX}",
+        "device:{U6X8-H1MY85GA-7392ROLY}"
+       ],
+       "warnings": [
+        "device_identity_unknown"
+       ]
+      },
+      {
+       "id": "email:bb028010a9a0",
+       "kind": "email",
+       "start": "2010-11-29T16:16:42",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 19.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{B8X0-P0HS04GC-1950MGKW}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:bb028010a9a0",
+       "kind": "email_burst",
+       "start": "2010-11-29T16:16:42",
+       "end": "2010-11-29T16:19:19",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 9,
+        "gap_minutes": 15,
+        "n_external_recipients": 20,
+        "attachments": 0
+       },
+       "n_refs": 9,
+       "refs_sample": [
+        "email:{B8X0-P0HS04GC-1950MGKW}",
+        "email:{S1B4-V1EY03DD-7860ZGXE}",
+        "email:{L3R5-F0HX08CH-1507NURO}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b33d176e20ff",
+       "kind": "email",
+       "start": "2010-11-29T16:16:58",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 4,
+        "attachments": 0,
+        "size_kb": 32.9,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S1B4-V1EY03DD-7860ZGXE}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:1d20aae90bc4",
+       "kind": "email",
+       "start": "2010-11-29T16:17:20",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 21.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{L3R5-F0HX08CH-1507NURO}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7c0dcf37da8f",
+       "kind": "email",
+       "start": "2010-11-29T16:17:46",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 36.4,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Y8Q7-B6UU82YD-3918FXBT}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:836b8833a82c",
+       "kind": "email",
+       "start": "2010-11-29T16:18:08",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 22.9,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Z5A3-X7XS87LL-8242PUVH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:96887d5cbb1d",
+       "kind": "email",
+       "start": "2010-11-29T16:18:15",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 0,
+        "size_kb": 24.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{W2K6-N5XH47MR-1801GHEN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:08a692eea836",
+       "kind": "email",
+       "start": "2010-11-29T16:19:10",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 29.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{H2P5-A8CV93UQ-7471ZSXC}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:bd7b8168204b",
+       "kind": "email",
+       "start": "2010-11-29T16:19:14",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 5,
+        "attachments": 0,
+        "size_kb": 22.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{B4V1-B5GT86DE-1542WTTR}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-USB-01",
+       "supporting_patterns": [],
+       "observed": [
+        "USB connections were recorded without any removable-media copy inside them."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The detection-time timeline covers 3 day(s) before the assessed day and contains no timing pattern. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "M1: T1052.001 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AU-11, AU-12, AU-3, AU-8, AU-9, CM-8."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Event time is used in place of ingestion time.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 274.6,
+      "warm_ms": 283.2
+     }
+    },
+    "retrospective": {
+     "mode": "retrospective",
+     "window": [
+      "2010-11-26",
+      "2010-12-02"
+     ],
+     "cutoff": "2010-12-03T00:00:00",
+     "timeline_key": "3df64f8ff1b58bf5220bc553a2c9710f4caf24f09e7dd5370fe2e23fa645fe16",
+     "latency_ms": 267.4,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 8
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 14
+       },
+       "file": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 2
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 36
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 380
+       }
+      },
+      "equal_timestamp_groups": 3,
+      "events_in_equal_timestamp_groups": 6,
+      "events_by_stream": {
+       "logon": 8,
+       "device": 14,
+       "file": 2,
+       "email": 36,
+       "http": 380
+      },
+      "events_by_phase": {
+       "before": 0,
+       "assessed_day": 110,
+       "after": 330
+      },
+      "lookback_events_read": 0,
+      "items_by_kind": {
+       "email": 36,
+       "email_burst": 4,
+       "file_copy": 2,
+       "logon_session": 4,
+       "usb_window": 7,
+       "web_block": 35
+      },
+      "patterns": {
+       "P1": 1,
+       "P2": 0,
+       "P3": 0,
+       "P4": 1,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "logon_session": 4,
+      "web_block": 35,
+      "usb_window": 7,
+      "email": 36,
+      "email_burst": 4,
+      "file_copy": 2
+     },
+     "warnings": [
+      "timezone_unknown",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:a28e3f4b40c9",
+       "kind": "logon_session",
+       "start": "2010-11-29T07:54:00",
+       "end": "2010-11-29T17:58:00",
+       "relation": "paired_by_rule",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 4,
+        "n_file_copies": 0,
+        "n_emails": 9,
+        "n_web_visits": 95,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{H3R2-E6CK19QA-5639PBXS}",
+        "logon:{E0Y0-X1CQ51XC-2956CNXF}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "usb_window:e3148e84b64a",
+       "kind": "usb_window",
+       "start": "2010-11-29T10:11:05",
+       "end": "2010-11-29T10:22:05",
+       "relation": "paired_by_rule",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "disconnect",
+        "device_identifier": null,
+        "n_file_copies": 0,
+        "file_copy_item_ids": [],
+        "after_hours_connect": false
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "device:{H2K2-Y8YJ73LF-3754MKSK}",
+        "device:{T2X9-U5VY04XV-8941WFDS}"
+       ],
+       "warnings": [
+        "device_identity_unknown"
+       ]
+      },
+      {
+       "id": "usb_window:9e44633de1a0",
+       "kind": "usb_window",
+       "start": "2010-11-29T10:39:33",
+       "end": "2010-11-29T10:43:03",
+       "relation": "paired_by_rule",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "disconnect",
+        "device_identifier": null,
+        "n_file_copies": 0,
+        "file_copy_item_ids": [],
+        "after_hours_connect": false
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "device:{R7Y8-H0JV61QE-3523KRMX}",
+        "device:{U6X8-H1MY85GA-7392ROLY}"
+       ],
+       "warnings": [
+        "device_identity_unknown"
+       ]
+      },
+      {
+       "id": "email:bb028010a9a0",
+       "kind": "email",
+       "start": "2010-11-29T16:16:42",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 19.2,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{B8X0-P0HS04GC-1950MGKW}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:bb028010a9a0",
+       "kind": "email_burst",
+       "start": "2010-11-29T16:16:42",
+       "end": "2010-11-29T16:19:19",
+       "relation": "inferred_temporal_association",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 9,
+        "gap_minutes": 15,
+        "n_external_recipients": 20,
+        "attachments": 0
+       },
+       "n_refs": 9,
+       "refs_sample": [
+        "email:{B8X0-P0HS04GC-1950MGKW}",
+        "email:{S1B4-V1EY03DD-7860ZGXE}",
+        "email:{L3R5-F0HX08CH-1507NURO}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:b33d176e20ff",
+       "kind": "email",
+       "start": "2010-11-29T16:16:58",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 4,
+        "n_external_recipients": 4,
+        "attachments": 0,
+        "size_kb": 32.9,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S1B4-V1EY03DD-7860ZGXE}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:1d20aae90bc4",
+       "kind": "email",
+       "start": "2010-11-29T16:17:20",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 21.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{L3R5-F0HX08CH-1507NURO}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:7c0dcf37da8f",
+       "kind": "email",
+       "start": "2010-11-29T16:17:46",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 36.4,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Y8Q7-B6UU82YD-3918FXBT}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:836b8833a82c",
+       "kind": "email",
+       "start": "2010-11-29T16:18:08",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 22.9,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Z5A3-X7XS87LL-8242PUVH}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:96887d5cbb1d",
+       "kind": "email",
+       "start": "2010-11-29T16:18:15",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 3,
+        "attachments": 0,
+        "size_kb": 24.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{W2K6-N5XH47MR-1801GHEN}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:08a692eea836",
+       "kind": "email",
+       "start": "2010-11-29T16:19:10",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 29.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{H2P5-A8CV93UQ-7471ZSXC}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:bd7b8168204b",
+       "kind": "email",
+       "start": "2010-11-29T16:19:14",
+       "end": null,
+       "relation": "observed",
+       "phase": "assessed_day",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 5,
+        "n_external_recipients": 5,
+        "attachments": 0,
+        "size_kb": 22.8,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{B4V1-B5GT86DE-1542WTTR}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P4",
+       "start": "2010-11-30T08:28:19",
+       "end": "2010-11-30T08:33:34",
+       "relation": "inferred_temporal_association",
+       "phase": "after",
+       "post_assessment_context": true,
+       "matched": [
+        "external_recipients=5",
+        "attachments=1",
+        "prior_device_or_copy_items=1"
+       ],
+       "missing": [
+        "link_between_copied_files_and_attachments",
+        "attachment_names_and_content",
+        "recipient_relationship"
+       ],
+       "refs_sample": [
+        "device:{W9L0-D3XF91YQ-1766VQVV}",
+        "device:{P2X3-M3GX31ON-6750OZTI}",
+        "email:{Y1P4-Q7VI01TP-6058CYXI}"
+       ]
+      },
+      {
+       "pattern_id": "P1",
+       "start": "2010-12-01T10:04:19",
+       "end": "2010-12-01T10:08:10",
+       "relation": "inferred_temporal_association",
+       "phase": "after",
+       "post_assessment_context": true,
+       "matched": [
+        "usb_connect_observed",
+        "removable_media_copies_observed=2",
+        "same_computer",
+        "copy_time_within_connect_window",
+        "unambiguous_device_pairing"
+       ],
+       "missing": [
+        "device_identifier",
+        "file_name_and_content",
+        "file_sensitivity",
+        "authorization_status"
+       ],
+       "refs_sample": [
+        "device:{M3M3-J6PM04QG-2356IQAK}",
+        "device:{E6P8-D8UY78BD-7482OJVN}",
+        "file:{J7A0-F2SV49AB-9362KMHQ}",
+        "file:{I2N3-A6BM86QZ-4690GKXM}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "candidate_mapping",
+       "evidence_strength": "limited",
+       "rule": "M-USB-01",
+       "supporting_patterns": [
+        "P1"
+       ],
+       "observed": [
+        "Files were recorded as copied to removable media while a USB connection was open on the same computer.",
+        "1 USB window(s) with copies"
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "after",
+       "post_assessment_context": true
+      },
+      {
+       "technique_id": "T1074.001",
+       "technique_name": "Local Data Staging",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-STAGE-01",
+       "supporting_patterns": [],
+       "observed": [
+        "2 removable-media copy record(s); no local staging records exist."
+       ],
+       "required_unobserved": [
+        "files collected into a local directory or archive before transfer",
+        "local file creation / file paths"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "context_only",
+       "evidence_strength": "weak",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [
+        "P4"
+       ],
+       "observed": [
+        "An email with attachments to an external recipient followed USB or removable-media activity within the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "after",
+       "post_assessment_context": true
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-CORRELATE",
+       "AU-6(3)"
+      ],
+      [
+       "REC-CORRELATE",
+       "DE.AE-03"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-DLP-COVERAGE",
+       "DE.CM-09"
+      ],
+      [
+       "REC-DLP-COVERAGE",
+       "SC-7(10)"
+      ],
+      [
+       "REC-DLP-COVERAGE",
+       "SI-4(4)"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "AC-20(2)"
+      ],
+      [
+       "REC-MEDIA-POLICY",
+       "MP-7"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it. It contains 2 timing pattern(s) of type(s) P1, P4; these are timing relationships between recorded events, not causes. 1 ATT&CK reference(s) are candidates for analyst review.",
+      "key_points": [
+       "S1: an external email with attachments after device activity, from hour 32.47 to hour 32.56 relative to the start of the assessed day, involving 2 timeline item(s). It falls after the assessed day and is post-assessment context.",
+       "S2: removable-media copies inside a USB connection window, from hour 58.07 to hour 58.14 relative to the start of the assessed day, involving 3 timeline item(s). It falls after the assessed day and is post-assessment context.",
+       "M1: T1052.001 is a candidate reference (evidence strength: limited).",
+       "M2: T1074.001 is not mapped (evidence strength: none).",
+       "M3: T1048 is context only (evidence strength: weak).",
+       "Organisational control reviews are suggested under AC-20(2), AU-11, AU-12, AU-3, AU-6(3), AU-8."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 283.5,
+      "warm_ms": 267.7
+     }
+    }
+   },
+   "post_run_ground_truth_description": "not a labelled insider day"
+  },
+  {
+   "case": "xgboost_flag_without_agent_finding",
+   "employee": "BDV0168",
+   "date": "2010-08-10",
+   "selection_reason": "earliest XGBoost-flagged day whose agents report no personal-baseline finding",
+   "stored_phase6_7a": {
+    "risk_band": "medium",
+    "assessment_status": "complete",
+    "xgb": "suspicious",
+    "domains": [],
+    "disagreements": [
+     "model_flag_without_agent_finding"
+    ]
+   },
+   "alert_open": true,
+   "views": {
+    "detection_time": {
+     "mode": "detection_time",
+     "window": [
+      "2010-08-07",
+      "2010-08-10"
+     ],
+     "cutoff": "2010-08-11T00:00:00",
+     "timeline_key": "35a73ebab5cb1088e9015d7e7a327a7c732ef0f50c047671b166b3588c7f3597",
+     "latency_ms": 288.4,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 6
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 2
+       },
+       "file": {
+        "status": "unknown_coverage",
+        "reason": "window_beyond_employee_observed_span",
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 30
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 325
+       }
+      },
+      "equal_timestamp_groups": 3,
+      "events_in_equal_timestamp_groups": 6,
+      "events_by_stream": {
+       "logon": 6,
+       "device": 2,
+       "file": 0,
+       "email": 30,
+       "http": 325
+      },
+      "events_by_phase": {
+       "before": 175,
+       "assessed_day": 188,
+       "after": 0
+      },
+      "lookback_events_read": 200,
+      "items_by_kind": {
+       "email": 30,
+       "email_burst": 3,
+       "logon_session": 3,
+       "usb_window": 1,
+       "web_block": 20
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 1,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 20,
+      "logon_session": 3,
+      "email": 30,
+      "email_burst": 3,
+      "usb_window": 1
+     },
+     "warnings": [
+      "timezone_unknown",
+      "ingestion_time_unavailable_event_time_used",
+      "employee_stream_activity_ends_before_window:file",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:3c32183405d7",
+       "kind": "logon_session",
+       "start": "2010-08-09T07:52:00",
+       "end": "2010-08-09T15:53:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 15,
+        "n_web_visits": 158,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{B3A3-Y4BF22CU-2103BLLQ}",
+        "logon:{T8C9-Y5OJ26JR-0506UXOU}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:c133ed900161",
+       "kind": "email",
+       "start": "2010-08-09T10:58:02",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 1,
+        "attachments": 1,
+        "size_kb": 22.0,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{R0X4-B0FG85PL-1613NPKL}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:48c9f62bb8b3",
+       "kind": "email",
+       "start": "2010-08-09T12:05:25",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 30.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G5O7-T4CV07KW-4668UEGK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:48c9f62bb8b3",
+       "kind": "email_burst",
+       "start": "2010-08-09T12:05:25",
+       "end": "2010-08-09T12:19:34",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 13,
+        "gap_minutes": 15,
+        "n_external_recipients": 10,
+        "attachments": 2
+       },
+       "n_refs": 13,
+       "refs_sample": [
+        "email:{G5O7-T4CV07KW-4668UEGK}",
+        "email:{P7P3-H4TP18MH-7503CCHJ}",
+        "email:{Z8O5-R3YK66PM-1743HHJJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:796991006b6f",
+       "kind": "email",
+       "start": "2010-08-09T12:07:17",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 67.9,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{P7P3-H4TP18MH-7503CCHJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:dd8efd766ccc",
+       "kind": "email",
+       "start": "2010-08-09T12:07:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 33.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Z8O5-R3YK66PM-1743HHJJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:3a1d8e796198",
+       "kind": "email",
+       "start": "2010-08-09T12:08:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 30.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T5N6-R3SB18AT-3289LHJB}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:adcb8c029389",
+       "kind": "email",
+       "start": "2010-08-09T12:09:26",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 23.9,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S3S3-F7QJ18MN-8615YETX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:334395c038c0",
+       "kind": "email",
+       "start": "2010-08-09T12:10:23",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 41.2,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{I6D5-T3XC86CT-6398SNNJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:22c492505401",
+       "kind": "email",
+       "start": "2010-08-09T12:14:25",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 29.5,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{D8X7-E3TC09AH-3533QPTR}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:70af5caa635a",
+       "kind": "email",
+       "start": "2010-08-09T12:14:51",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 30.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G6R6-M3WC01FP-7255JFDF}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:1cb25a4edf1b",
+       "kind": "email",
+       "start": "2010-08-09T12:15:45",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 1,
+        "size_kb": 36.2,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{W3G6-D7FZ33LW-5643UGGF}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P2",
+       "start": "2010-08-10T04:52:41",
+       "end": "2010-08-10T05:16:41",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=1",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{B0X8-R4PB58NP-6668RYVA}",
+        "logon:{F1A3-X6PF23ZR-7126GVJX}",
+        "device:{W9U7-Q3DO59CP-2875FDLE}",
+        "device:{W4U5-F0XC05SG-5537MBYV}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-USB-01",
+       "supporting_patterns": [],
+       "observed": [
+        "USB connections were recorded without any removable-media copy inside them."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1078",
+       "technique_name": "Valid Accounts",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-ACCT-01",
+       "supporting_patterns": [],
+       "observed": [
+        "1 session(s) started after hours."
+       ],
+       "required_unobserved": [
+        "use of another person's credentials",
+        "which computers are assigned to the employee",
+        "authentication anomalies"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The detection-time timeline covers 3 day(s) before the assessed day. It contains 1 timing pattern(s) of type(s) P2; these are timing relationships between recorded events, not causes. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "S1: an after-hours session with device activity, from hour 4.88 to hour 5.28 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "M1: T1052.001 is not mapped (evidence strength: none).",
+       "M2: T1048 is not mapped (evidence strength: none).",
+       "M3: T1078 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AU-11, AU-12, AU-3, AU-8, AU-9, CA-7."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "Event time is used in place of ingestion time.",
+       "A log source ends for this employee before the window.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 274.0,
+      "warm_ms": 288.7
+     }
+    },
+    "retrospective": {
+     "mode": "retrospective",
+     "window": [
+      "2010-08-07",
+      "2010-08-13"
+     ],
+     "cutoff": "2010-08-14T00:00:00",
+     "timeline_key": "b2a07c19d8f5b237848d23fa2e6f7f56aa1ea3818f5a4bddc6b6d308ffdb1b3a",
+     "latency_ms": 283.1,
+     "stats": {
+      "stream_coverage": {
+       "logon": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 12
+       },
+       "device": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 2
+       },
+       "file": {
+        "status": "unknown_coverage",
+        "reason": "window_beyond_employee_observed_span",
+        "events": 0
+       },
+       "email": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 70
+       },
+       "http": {
+        "status": "recorded_activity",
+        "reason": null,
+        "events": 811
+       }
+      },
+      "equal_timestamp_groups": 9,
+      "events_in_equal_timestamp_groups": 18,
+      "events_by_stream": {
+       "logon": 12,
+       "device": 2,
+       "file": 0,
+       "email": 70,
+       "http": 811
+      },
+      "events_by_phase": {
+       "before": 175,
+       "assessed_day": 188,
+       "after": 532
+      },
+      "lookback_events_read": 200,
+      "items_by_kind": {
+       "email": 70,
+       "email_burst": 9,
+       "logon_session": 6,
+       "usb_window": 1,
+       "web_block": 46
+      },
+      "patterns": {
+       "P1": 0,
+       "P2": 1,
+       "P3": 0,
+       "P4": 0,
+       "P5": 0
+      },
+      "duplicate_event_refs": 0
+     },
+     "item_kinds": {
+      "web_block": 46,
+      "logon_session": 6,
+      "email": 70,
+      "email_burst": 9,
+      "usb_window": 1
+     },
+     "warnings": [
+      "timezone_unknown",
+      "employee_stream_activity_ends_inside_window:device",
+      "employee_stream_activity_ends_before_window:file",
+      "imperfect_url_categories",
+      "equal_timestamps_present_order_unknown"
+     ],
+     "items_preview": [
+      {
+       "id": "logon_session:3c32183405d7",
+       "kind": "logon_session",
+       "start": "2010-08-09T07:52:00",
+       "end": "2010-08-09T15:53:00",
+       "relation": "paired_by_rule",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "end_reason": "logoff",
+        "additional_logons": 0,
+        "starts_after_hours": false,
+        "after_hours_activity": false,
+        "n_device_events": 0,
+        "n_file_copies": 0,
+        "n_emails": 15,
+        "n_web_visits": 158,
+        "after_hours_device_item_ids": []
+       },
+       "n_refs": 2,
+       "refs_sample": [
+        "logon:{B3A3-Y4BF22CU-2103BLLQ}",
+        "logon:{T8C9-Y5OJ26JR-0506UXOU}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:c133ed900161",
+       "kind": "email",
+       "start": "2010-08-09T10:58:02",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 3,
+        "n_external_recipients": 1,
+        "attachments": 1,
+        "size_kb": 22.0,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{R0X4-B0FG85PL-1613NPKL}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:48c9f62bb8b3",
+       "kind": "email",
+       "start": "2010-08-09T12:05:25",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 30.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G5O7-T4CV07KW-4668UEGK}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email_burst:48c9f62bb8b3",
+       "kind": "email_burst",
+       "start": "2010-08-09T12:05:25",
+       "end": "2010-08-09T12:19:34",
+       "relation": "inferred_temporal_association",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_emails": 13,
+        "gap_minutes": 15,
+        "n_external_recipients": 10,
+        "attachments": 2
+       },
+       "n_refs": 13,
+       "refs_sample": [
+        "email:{G5O7-T4CV07KW-4668UEGK}",
+        "email:{P7P3-H4TP18MH-7503CCHJ}",
+        "email:{Z8O5-R3YK66PM-1743HHJJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:796991006b6f",
+       "kind": "email",
+       "start": "2010-08-09T12:07:17",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 67.9,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{P7P3-H4TP18MH-7503CCHJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:dd8efd766ccc",
+       "kind": "email",
+       "start": "2010-08-09T12:07:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 2,
+        "attachments": 0,
+        "size_kb": 33.6,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{Z8O5-R3YK66PM-1743HHJJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:3a1d8e796198",
+       "kind": "email",
+       "start": "2010-08-09T12:08:48",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 30.3,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{T5N6-R3SB18AT-3289LHJB}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:adcb8c029389",
+       "kind": "email",
+       "start": "2010-08-09T12:09:26",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 23.9,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{S3S3-F7QJ18MN-8615YETX}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:334395c038c0",
+       "kind": "email",
+       "start": "2010-08-09T12:10:23",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 41.2,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{I6D5-T3XC86CT-6398SNNJ}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:22c492505401",
+       "kind": "email",
+       "start": "2010-08-09T12:14:25",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 0,
+        "attachments": 0,
+        "size_kb": 29.5,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{D8X7-E3TC09AH-3533QPTR}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:70af5caa635a",
+       "kind": "email",
+       "start": "2010-08-09T12:14:51",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 1,
+        "n_external_recipients": 1,
+        "attachments": 0,
+        "size_kb": 30.5,
+        "internal_sender": false
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{G6R6-M3WC01FP-7255JFDF}"
+       ],
+       "warnings": []
+      },
+      {
+       "id": "email:1cb25a4edf1b",
+       "kind": "email",
+       "start": "2010-08-09T12:15:45",
+       "end": null,
+       "relation": "observed",
+       "phase": "before",
+       "after_hours": false,
+       "summary": {
+        "n_recipients": 2,
+        "n_external_recipients": 0,
+        "attachments": 1,
+        "size_kb": 36.2,
+        "internal_sender": true
+       },
+       "n_refs": 1,
+       "refs_sample": [
+        "email:{W3G6-D7FZ33LW-5643UGGF}"
+       ],
+       "warnings": []
+      }
+     ],
+     "patterns": [
+      {
+       "pattern_id": "P2",
+       "start": "2010-08-10T04:52:41",
+       "end": "2010-08-10T05:16:41",
+       "relation": "temporal_containment",
+       "phase": "assessed_day",
+       "post_assessment_context": false,
+       "matched": [
+        "logon_session_observed",
+        "after_hours_device_or_copy_items=1",
+        "same_computer"
+       ],
+       "missing": [
+        "business_justification",
+        "authorization_status",
+        "file_sensitivity"
+       ],
+       "refs_sample": [
+        "logon:{B0X8-R4PB58NP-6668RYVA}",
+        "logon:{F1A3-X6PF23ZR-7126GVJX}",
+        "device:{W9U7-Q3DO59CP-2875FDLE}",
+        "device:{W4U5-F0XC05SG-5537MBYV}"
+       ]
+      }
+     ],
+     "attack_mappings": [
+      {
+       "technique_id": "T1052.001",
+       "technique_name": "Exfiltration over USB",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-USB-01",
+       "supporting_patterns": [],
+       "observed": [
+        "USB connections were recorded without any removable-media copy inside them."
+       ],
+       "required_unobserved": [
+        "authorisation status of the copy",
+        "identity and ownership of the device",
+        "file names, contents and sensitivity",
+        "whether the data left organisational control"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1048",
+       "technique_name": "Exfiltration Over Alternative Protocol",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-EMAIL-01",
+       "supporting_patterns": [],
+       "observed": [
+        "External email with attachments only; no preceding device activity in the rule window."
+       ],
+       "required_unobserved": [
+        "a link between the copied files and the attachments",
+        "attachment names and contents",
+        "a non-standard transfer protocol"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      },
+      {
+       "technique_id": "T1078",
+       "technique_name": "Valid Accounts",
+       "status": "no_mapping",
+       "evidence_strength": "none",
+       "rule": "M-ACCT-01",
+       "supporting_patterns": [],
+       "observed": [
+        "1 session(s) started after hours."
+       ],
+       "required_unobserved": [
+        "use of another person's credentials",
+        "which computers are assigned to the employee",
+        "authentication anomalies"
+       ],
+       "phase": "assessed_day",
+       "post_assessment_context": false
+      }
+     ],
+     "recommendations": [
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-12"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "AU-3"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "CM-8"
+      ],
+      [
+       "REC-DEVICE-LOGGING",
+       "PR.PS-04"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "CA-7"
+      ],
+      [
+       "REC-FEATURE-MAPPING",
+       "ID.IM-01"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-11"
+      ],
+      [
+       "REC-PRESERVE",
+       "AU-9"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-06"
+      ],
+      [
+       "REC-PRESERVE",
+       "RS.AN-07"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "AU-8"
+      ],
+      [
+       "REC-TIMESTAMPS",
+       "PR.PS-04"
+      ],
+      [
+       "REC-TRIAGE",
+       "DE.AE-02"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4"
+      ],
+      [
+       "REC-TRIAGE",
+       "IR-4(6)"
+      ],
+      [
+       "REC-TRIAGE",
+       "PM-12"
+      ],
+      [
+       "REC-TRIAGE",
+       "RS.MA-02"
+      ]
+     ],
+     "narrative": {
+      "status": "policy_blocked",
+      "provider": "template",
+      "attempts": 0,
+      "grounding_passed": true,
+      "summary": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it. It contains 1 timing pattern(s) of type(s) P2; these are timing relationships between recorded events, not causes. No ATT&CK reference is a candidate.",
+      "key_points": [
+       "S1: an after-hours session with device activity, from hour 4.88 to hour 5.28 relative to the start of the assessed day, involving 2 timeline item(s).",
+       "M1: T1052.001 is not mapped (evidence strength: none).",
+       "M2: T1048 is not mapped (evidence strength: none).",
+       "M3: T1078 is not mapped (evidence strength: none).",
+       "Organisational control reviews are suggested under AU-11, AU-12, AU-3, AU-8, AU-9, CA-7."
+      ],
+      "data_gaps": [
+       "Timestamps have no time zone.",
+       "A log source ends for this employee inside the window.",
+       "A log source ends for this employee before the window.",
+       "Web categories come from an imperfect keyword rule.",
+       "USB records have no device identifier."
+      ]
+     },
+     "latency": {
+      "cold_ms": 296.2,
+      "warm_ms": 283.7
+     }
+    }
+   },
+   "post_run_ground_truth_description": "labelled insider day"
+  }
+ ],
+ "bulk": {
+  "pattern_days": {
+   "P1": 77,
+   "P3": 6,
+   "P4": 28,
+   "P2": 19,
+   "P5": 8
+  },
+  "mapping_counts": {
+   "T1048|context_only": 28,
+   "T1048|no_mapping": 340,
+   "T1052.001|candidate_mapping": 77,
+   "T1052.001|no_mapping": 21,
+   "T1074.001|no_mapping": 77,
+   "T1078|no_mapping": 129,
+   "T1567.002|context_only": 6,
+   "T1567.002|no_mapping": 219
+  },
+  "recommendation_days": {
+   "REC-TIMESTAMPS": 671,
+   "REC-FEATURE-MAPPING": 547,
+   "REC-DEVICE-LOGGING": 98,
+   "REC-MEDIA-POLICY": 77,
+   "REC-PRESERVE": 86,
+   "REC-TRIAGE": 86,
+   "REC-CORRELATE": 33,
+   "REC-DLP-COVERAGE": 33,
+   "REC-AUDIT-COVERAGE": 2
+  },
+  "post_run_description": {
+   "insider_day|T1052.001_candidate": 18,
+   "insider_day|no_candidate": 10,
+   "other_day|T1052.001_candidate": 59,
+   "other_day|no_candidate": 584
+  }
+ },
+ "performance": {
+  "case_builds": 12,
+  "cold_ms": {
+   "median": 285.0,
+   "max": 408.7
+  },
+  "warm_ms": {
+   "median": 283.2,
+   "max": 321.9
+  },
+  "bulk_detection_time": {
+   "days": 671,
+   "seconds": 188.7,
+   "median_ms": 260.5,
+   "p95_ms": 452.8,
+   "max_ms": 583.3
+  },
+  "rss_mb": {
+   "start": 114.7,
+   "after_cases": 557.5,
+   "peak_observed": 419.9
+  },
+  "total_seconds": 195.9,
+  "network_calls": 0,
+  "external_llm_allowed": false
+ }
+}

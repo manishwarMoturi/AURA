@@ -1,0 +1,299 @@
+{
+  "generated": "2026-12-16 13:17:48",
+  "external_llm_calls": 0,
+  "assessment_rebuild_sec": 117.5,
+  "local": {
+    "assessments": 671,
+    "alerts": 24,
+    "analyses_cached": 671
+  },
+  "agent_run_1": {
+    "days": 671,
+    "created": 3355,
+    "existing": 0,
+    "sec": 14.52
+  },
+  "agent_run_2": {
+    "days": 671,
+    "created": 0,
+    "existing": 3355,
+    "sec": 13.57
+  },
+  "network_attempts_while_disabled": 0,
+  "fake_provider_pass": {
+    "sec": 19.35,
+    "narrative_statuses": {
+      "ok": 2517,
+      "cache_hit": 838
+    },
+    "fake_groq_calls": 1850,
+    "fake_gemini_calls": 667,
+    "routing_note": "agent narratives -> groq first, case summaries -> gemini first",
+    "network_attempts": 0
+  },
+  "network_attempts_total_offline": 0,
+  "invariance_local": {
+    "scores_unchanged": true,
+    "alerts_unchanged": true,
+    "n_assessments": 671,
+    "n_alerts": 24
+  },
+  "live_readonly": {
+    "checked": true,
+    "assessments": 671,
+    "alerts": 24,
+    "score_fingerprint_before": "adcbd53653c64544ef431ce2ca563de744a765e5ef5a750f92a40589921fa4c7",
+    "alert_fingerprint_before": "9f632036ef0cb6f72db06d605e4551df77dbb3aea19f5bbeeba20d7bee1d9016",
+    "counts_before": {
+      "employees": 16,
+      "daily_activity_features": 960,
+      "behavioral_baselines": 6720,
+      "behavioral_memory": 960,
+      "detection_results": 671,
+      "alerts": 24,
+      "analyst_feedback": 0,
+      "audit_logs": 1494,
+      "aura_user_access": 0,
+      "risk_scoring_config": 1,
+      "risk_assessments": 671,
+      "agent_results": 3355,
+      "agent_narratives": 0,
+      "llm_invocations": 1
+    },
+    "local_equals_live_scores": true,
+    "per_day_differences": 0,
+    "score_fingerprint_after": "adcbd53653c64544ef431ce2ca563de744a765e5ef5a750f92a40589921fa4c7",
+    "alert_fingerprint_after": "9f632036ef0cb6f72db06d605e4551df77dbb3aea19f5bbeeba20d7bee1d9016",
+    "alert_statuses_after": {
+      "open": 24
+    },
+    "counts_after": {
+      "employees": 16,
+      "daily_activity_features": 960,
+      "behavioral_baselines": 6720,
+      "behavioral_memory": 960,
+      "detection_results": 671,
+      "alerts": 24,
+      "analyst_feedback": 0,
+      "audit_logs": 1494,
+      "aura_user_access": 0,
+      "risk_scoring_config": 1,
+      "risk_assessments": 671,
+      "agent_results": 3355,
+      "agent_narratives": 0,
+      "llm_invocations": 1
+    },
+    "scores_unchanged": true,
+    "alerts_unchanged": true,
+    "counts_unchanged": "all identical"
+  },
+  "agent_status_counts": {
+    "behavior:insufficient_history": 79,
+    "behavior:ok": 592,
+    "communication:insufficient_history": 79,
+    "communication:ok": 592,
+    "device:insufficient_history": 79,
+    "device:ok": 592,
+    "file_access:insufficient_history": 79,
+    "file_access:ok": 592
+  },
+  "signal_strength": {
+    "behavior": {
+      "n": 592,
+      "mean": 0.0201,
+      "p50": 0.0,
+      "share_zero": 0.9645,
+      "max": 0.9796
+    },
+    "device": {
+      "n": 592,
+      "mean": 0.0034,
+      "p50": 0.0,
+      "share_zero": 0.9932,
+      "max": 0.5
+    },
+    "communication": {
+      "n": 592,
+      "mean": 0.0246,
+      "p50": 0.0,
+      "share_zero": 0.9713,
+      "max": 0.9657
+    },
+    "file_access": {
+      "n": 592,
+      "mean": 0.0049,
+      "p50": 0.0,
+      "share_zero": 0.9949,
+      "max": 0.9933
+    }
+  },
+  "consensus_disagreements": {
+    "none": 612,
+    "agent_finding_without_model_flag": 40,
+    "model_flag_without_agent_finding": 19
+  },
+  "consensus_variations": {
+    "cross_domain_strength_variation": 41
+  },
+  "consensus_completeness": {
+    "not_assessed": 79,
+    "complete": 592
+  },
+  "days_with_engine_domain_without_agent_finding": {
+    "none": 604,
+    "any": 67
+  },
+  "unique_finding_domains_per_day": {
+    "0": 630,
+    "1": 38,
+    "2": 2,
+    "3": 1
+  },
+  "agent_failures": [],
+  "n_agent_failures": 0,
+  "mean_timings_ms_per_day": {
+    "load_context_ms": 0.27,
+    "behavior_ms": 3.43,
+    "communication_ms": 4.07,
+    "device_ms": 1.81,
+    "file_access_ms": 1.33,
+    "consensus_ms": 0.06,
+    "case_summary_ms": 4.5,
+    "persist_ms": 1.35,
+    "total_ms": 21.51
+  },
+  "invocation_records": {
+    "policy_blocked": 6710
+  },
+  "repo_counts_after": {
+    "employees": 16,
+    "daily_activity_features": 960,
+    "behavioral_baselines": 6720,
+    "behavioral_memory": 960,
+    "detection_results": 671,
+    "alerts": 24,
+    "analyst_feedback": 0,
+    "risk_scoring_config": 1,
+    "risk_assessments": 671,
+    "agent_results": 3355,
+    "agent_narratives": 0,
+    "llm_invocations": 6710,
+    "audit_logs": 4752
+  },
+  "peak_rss_mb": 935.4,
+  "total_sec": 192.5,
+  "ground_truth_description_offline_only": {
+    "note": "labels used only to describe results after the run; never an agent input",
+    "insider_days": 28,
+    "normal_days": 643,
+    "share_with_any_agent_finding": {
+      "insider_days": 0.286,
+      "normal_days": 0.051
+    },
+    "mean_unique_finding_domains": {
+      "insider_days": 0.429,
+      "normal_days": 0.051
+    }
+  },
+  "per_day_sample": [
+    {
+      "employee": "RJB0088",
+      "date": "2010-08-02",
+      "risk_band": null,
+      "assessment_status": "incomplete",
+      "xgb": "normal",
+      "domains": [],
+      "disagreements": [
+        "none"
+      ],
+      "agents": {
+        "behavior": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "communication": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "device": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "file_access": [
+          "insufficient_history",
+          null,
+          []
+        ]
+      }
+    },
+    {
+      "employee": "RJB0088",
+      "date": "2010-08-03",
+      "risk_band": null,
+      "assessment_status": "incomplete",
+      "xgb": "normal",
+      "domains": [],
+      "disagreements": [
+        "none"
+      ],
+      "agents": {
+        "behavior": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "communication": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "device": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "file_access": [
+          "insufficient_history",
+          null,
+          []
+        ]
+      }
+    },
+    {
+      "employee": "RJB0088",
+      "date": "2010-08-04",
+      "risk_band": null,
+      "assessment_status": "incomplete",
+      "xgb": "normal",
+      "domains": [],
+      "disagreements": [
+        "none"
+      ],
+      "agents": {
+        "behavior": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "communication": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "device": [
+          "insufficient_history",
+          null,
+          []
+        ],
+        "file_access": [
+          "insufficient_history",
+          null,
+          []
+        ]
+      }
+    }
+  ]
+}

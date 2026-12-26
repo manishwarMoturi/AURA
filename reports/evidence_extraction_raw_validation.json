@@ -1,0 +1,33 @@
+{
+  "target_users": [
+    "ADC0391",
+    "ADF0397",
+    "AGB0186",
+    "AHD0848",
+    "AKH0758",
+    "ALB0892",
+    "ALC0788",
+    "ALH0402",
+    "AMM0014",
+    "ASD0577",
+    "BAH0875",
+    "BAK0964",
+    "BBS0039",
+    "BCB0679",
+    "BCR0581"
+  ],
+  "performance": {
+    "email_csv_scan_time_sec": 5.052873134613037,
+    "email_csv_rows_scanned": 2629979,
+    "file_csv_scan_time_sec": 0.7320935726165771,
+    "file_csv_rows_scanned": 445581
+  },
+  "n_email_events_scanned_rows_total": 2629979,
+  "n_email_events_matched": 29736,
+  "n_email_user_days": 4795,
+  "n_file_events_matched": 200,
+  "n_file_user_days": 62,
+  "schema_correction": "readme.txt confirms every file.csv row is a removable-media file copy by definition. The previous heuristic ('near_device_connect', used on the sparse answer-file data) is superseded for complete raw file.csv data: removable_device_related_count now simply equals file_activity_count for file.csv rows.",
+  "history_handling": "previously_unseen_recipient_domains for a given day is computed using only domains seen strictly before that day (per-user running set built in chronological order); today's own domains are added to the seen-set only after that day's novelty is recorded, so same-day repeats within one day are not falsely counted as 'previously unseen' from a future day's perspective.",
+  "kept_separate_from_15_feature_model": true
+}

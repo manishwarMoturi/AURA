@@ -1,0 +1,93 @@
+{
+ "GET /api/v1/dashboard/summary": {
+  "n": 5,
+  "median_ms": 21.6,
+  "p95_ms": 22.2,
+  "max_ms": 1948.5
+ },
+ "dashboard_summary_uncached_ms": 1771.8,
+ "GET /api/v1/employees": {
+  "n": 5,
+  "median_ms": 611.4,
+  "p95_ms": 713.8,
+  "max_ms": 728.3
+ },
+ "GET /api/v1/employees/c3e8e3a4-c171-4c8b-a5d2-804a11a1276e/risk-history": {
+  "n": 5,
+  "median_ms": 512.0,
+  "p95_ms": 538.8,
+  "max_ms": 543.9
+ },
+ "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12": {
+  "n": 5,
+  "median_ms": 1124.1,
+  "p95_ms": 1129.0,
+  "max_ms": 1143.8
+ },
+ "GET /api/v1/detections/25ac89dc-1c56-40f6-94f3-bf126526c12d": {
+  "n": 5,
+  "median_ms": 486.3,
+  "p95_ms": 509.4,
+  "max_ms": 716.4
+ },
+ "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12/agents": {
+  "n": 5,
+  "median_ms": 717.2,
+  "p95_ms": 717.7,
+  "max_ms": 819.9
+ },
+ "GET /api/v1/alerts": {
+  "n": 5,
+  "median_ms": 446.3,
+  "p95_ms": 450.6,
+  "max_ms": 456.7
+ },
+ "GET /api/v1/alerts/8c12562c-b1b2-4318-b000-a265cc7a1864": {
+  "n": 5,
+  "median_ms": 419.2,
+  "p95_ms": 425.0,
+  "max_ms": 511.8
+ },
+ "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930": {
+  "n": 5,
+  "median_ms": 1045.0,
+  "p95_ms": 1065.4,
+  "max_ms": 1069.1
+ },
+ "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/attack-mappings": {
+  "n": 5,
+  "median_ms": 727.4,
+  "p95_ms": 729.8,
+  "max_ms": 785.6
+ },
+ "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/recommendations": {
+  "n": 5,
+  "median_ms": 794.0,
+  "p95_ms": 825.9,
+  "max_ms": 843.2
+ },
+ "GET /api/v1/audit-logs": {
+  "n": 5,
+  "median_ms": 197.5,
+  "p95_ms": 208.6,
+  "max_ms": 292.7
+ },
+ "GET /api/v1/frameworks/attack/T1052.001": {
+  "n": 5,
+  "median_ms": 6.2,
+  "p95_ms": 6.3,
+  "max_ms": 58.9
+ },
+ "GET /api/v1/frameworks/nist/sp800_53r5:MP-7": {
+  "n": 5,
+  "median_ms": 6.5,
+  "p95_ms": 7.0,
+  "max_ms": 400.4
+ },
+ "POST /api/v1/investigations": {
+  "cold_ms": 1432.7,
+  "retrospective_ms": 1388.0,
+  "warm_cache_ms": 983.9,
+  "service_load_sec": 0.49
+ }
+}

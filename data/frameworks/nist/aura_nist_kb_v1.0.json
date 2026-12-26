@@ -1,0 +1,404 @@
+{
+ "kb_version": "nist_kb_v1.0",
+ "sources": {
+  "sp800_53r5": {
+   "file": "NIST_SP-800-53_rev5_catalog-min.json",
+   "sha256": "1cbaf5f25aa1c70610324e278323f1d3be380b9183a0e1f44074976d5da55291",
+   "download_url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json",
+   "publication_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "framework": "NIST SP 800-53 Rev. 5"
+  },
+  "csf2": {
+   "file": "NIST_CSF_v2.0_catalog.json",
+   "sha256": "0ac12904a4bcd877ec91be8e7ddc27278c88b0088c7db77d60ee24918e2563e2",
+   "download_url": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.6.0/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json",
+   "publication_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "framework": "NIST CSF 2.0"
+  },
+  "sp800_61r3": {
+   "file": "NIST.SP.800-61r3.pdf",
+   "sha256": "e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d",
+   "download_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+   "publication_url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "framework": "NIST SP 800-61 Rev. 3"
+  }
+ },
+ "sp800_53_catalog_version": "5.2.0",
+ "sp800_61r3_cited_outcomes": 106,
+ "entries": [
+  {
+   "entry_id": "sp800_53r5:MP-7",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "MP-7",
+   "official_text": "Media Use",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "removable media use policy"
+  },
+  {
+   "entry_id": "sp800_53r5:AC-20(2)",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AC-20(2)",
+   "official_text": "Portable Storage Devices — Restricted Use",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "portable storage devices on organizational systems"
+  },
+  {
+   "entry_id": "sp800_53r5:CM-8",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "CM-8",
+   "official_text": "System Component Inventory",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "inventory that could identify permitted devices"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-2",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-2",
+   "official_text": "Event Logging",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "which events are logged"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-3",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-3",
+   "official_text": "Content of Audit Records",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "content of audit records (e.g. device identifiers)"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-8",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-8",
+   "official_text": "Time Stamps",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "time stamps / time zone in records"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-12",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-12",
+   "official_text": "Audit Record Generation",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "audit record generation"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-6",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-6",
+   "official_text": "Audit Record Review, Analysis, and Reporting",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "audit record review"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-6(3)",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-6(3)",
+   "official_text": "Correlate Audit Record Repositories",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "correlation across log repositories"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-9",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-9",
+   "official_text": "Protection of Audit Information",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "protection of audit information"
+  },
+  {
+   "entry_id": "sp800_53r5:AU-11",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "AU-11",
+   "official_text": "Audit Record Retention",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "audit record retention"
+  },
+  {
+   "entry_id": "sp800_53r5:SC-7(10)",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "SC-7(10)",
+   "official_text": "Prevent Exfiltration",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "exfiltration prevention coverage review"
+  },
+  {
+   "entry_id": "sp800_53r5:SI-4",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "SI-4",
+   "official_text": "System Monitoring",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "system monitoring"
+  },
+  {
+   "entry_id": "sp800_53r5:SI-4(4)",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "SI-4(4)",
+   "official_text": "Inbound and Outbound Communications Traffic",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "outbound communications monitoring coverage"
+  },
+  {
+   "entry_id": "sp800_53r5:IR-4",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "IR-4",
+   "official_text": "Incident Handling",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "incident handling"
+  },
+  {
+   "entry_id": "sp800_53r5:IR-4(6)",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "IR-4(6)",
+   "official_text": "Insider Threats",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "insider-threat aspects of incident handling"
+  },
+  {
+   "entry_id": "sp800_53r5:IR-4(13)",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "IR-4(13)",
+   "official_text": "Behavior Analysis",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "behaviour analysis in incident handling"
+  },
+  {
+   "entry_id": "sp800_53r5:PM-12",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "PM-12",
+   "official_text": "Insider Threat Program",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "insider threat program governance"
+  },
+  {
+   "entry_id": "sp800_53r5:CA-7",
+   "source": "sp800_53r5",
+   "framework": "NIST SP 800-53 Rev. 5",
+   "framework_version": "Rev. 5 (OSCAL catalog 5.2.0)",
+   "identifier": "CA-7",
+   "official_text": "Continuous Monitoring",
+   "official_text_kind": "control title",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-53r5",
+   "aura_purpose_note": "continuous monitoring, including monitoring effectiveness"
+  },
+  {
+   "entry_id": "csf2:PR.PS-04",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "PR.PS-04",
+   "official_text": "Log records are generated and made available for continuous monitoring",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "log generation for monitoring"
+  },
+  {
+   "entry_id": "csf2:DE.CM-03",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "DE.CM-03",
+   "official_text": "Personnel activity and technology usage are monitored to find potentially adverse events",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "monitoring of personnel activity and technology usage"
+  },
+  {
+   "entry_id": "csf2:DE.CM-09",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "DE.CM-09",
+   "official_text": "Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "monitoring of computing hardware and data"
+  },
+  {
+   "entry_id": "csf2:DE.AE-02",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "DE.AE-02",
+   "official_text": "Potentially adverse events are analyzed to better understand associated activities",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "analysis of potentially adverse events"
+  },
+  {
+   "entry_id": "csf2:DE.AE-03",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "DE.AE-03",
+   "official_text": "Information is correlated from multiple sources",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "correlation of information from multiple sources"
+  },
+  {
+   "entry_id": "csf2:RS.MA-02",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "RS.MA-02",
+   "official_text": "Incident reports are triaged and validated",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "triage and validation"
+  },
+  {
+   "entry_id": "csf2:RS.AN-03",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "RS.AN-03",
+   "official_text": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "establishing what took place"
+  },
+  {
+   "entry_id": "csf2:RS.AN-06",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "RS.AN-06",
+   "official_text": "Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "recording investigation actions"
+  },
+  {
+   "entry_id": "csf2:RS.AN-07",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "RS.AN-07",
+   "official_text": "Incident data and metadata are collected, and their integrity and provenance are preserved",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "collecting incident data with integrity and provenance"
+  },
+  {
+   "entry_id": "csf2:ID.IM-01",
+   "source": "csf2",
+   "framework": "NIST CSF 2.0",
+   "framework_version": "2.0",
+   "identifier": "ID.IM-01",
+   "official_text": "Improvements are identified from evaluations",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+   "aura_purpose_note": "improvements from evaluations"
+  },
+  {
+   "entry_id": "sp800_61r3:RS.MA-02",
+   "source": "sp800_61r3",
+   "framework": "NIST SP 800-61 Rev. 3",
+   "framework_version": "Rev. 3 (April 2025)",
+   "identifier": "RS.MA-02",
+   "official_text": "Incident reports are triaged and validated",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "aura_purpose_note": "incident response profile: triage and validation"
+  },
+  {
+   "entry_id": "sp800_61r3:RS.AN-07",
+   "source": "sp800_61r3",
+   "framework": "NIST SP 800-61 Rev. 3",
+   "framework_version": "Rev. 3 (April 2025)",
+   "identifier": "RS.AN-07",
+   "official_text": "Incident data and metadata are collected, and their integrity and provenance are preserved",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "aura_purpose_note": "incident response profile: evidence integrity and provenance"
+  },
+  {
+   "entry_id": "sp800_61r3:RS.AN-06",
+   "source": "sp800_61r3",
+   "framework": "NIST SP 800-61 Rev. 3",
+   "framework_version": "Rev. 3 (April 2025)",
+   "identifier": "RS.AN-06",
+   "official_text": "Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "aura_purpose_note": "incident response profile: recording investigation actions"
+  },
+  {
+   "entry_id": "sp800_61r3:DE.AE-02",
+   "source": "sp800_61r3",
+   "framework": "NIST SP 800-61 Rev. 3",
+   "framework_version": "Rev. 3 (April 2025)",
+   "identifier": "DE.AE-02",
+   "official_text": "Potentially adverse events are analyzed to better understand associated activities",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "aura_purpose_note": "incident response profile: analysing adverse events"
+  },
+  {
+   "entry_id": "sp800_61r3:PR.PS-04",
+   "source": "sp800_61r3",
+   "framework": "NIST SP 800-61 Rev. 3",
+   "framework_version": "Rev. 3 (April 2025)",
+   "identifier": "PR.PS-04",
+   "official_text": "Log records are generated and made available for continuous monitoring",
+   "official_text_kind": "outcome statement",
+   "source_url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "aura_purpose_note": "incident response profile: log records for monitoring"
+  }
+ ]
+}

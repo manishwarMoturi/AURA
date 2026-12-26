@@ -1,0 +1,1920 @@
+{
+  "summary": {
+    "suite": "ueba",
+    "n_tests": 19,
+    "n_pass": 19,
+    "n_fail": 0,
+    "n_blocked": 0,
+    "by_category": {
+      "synthetic_unit": {
+        "pass": 11,
+        "fail": 0,
+        "blocked": 0
+      },
+      "cert_r4.2_records": {
+        "pass": 8,
+        "fail": 0,
+        "blocked": 0
+      }
+    },
+    "elapsed_sec": 44.8,
+    "rss_mb": 875.5
+  },
+  "category_definitions": {
+    "synthetic_unit": "Synthetic unit test (hand-built inputs, no CERT records)",
+    "cert_r4.2_records": "Test on real CERT r4.2 records (bounded subset, LocalRepository backend)",
+    "supabase_live": "Live call to the configured Supabase project",
+    "local_postgres": "Real PostgreSQL 17 (throwaway cluster) running the SQL migrations"
+  },
+  "tests": [
+    {
+      "test": "zero-inflated count history gives a finite, capped score",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "method=standard_z (MAD=0, zero-inflated history) + scale floor z=10.0"
+    },
+    {
+      "test": "constant (zero-variance) history + new value -> 'novel', no division by zero",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "USB device connections: 4 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. USB storage use is often legitimate (backups, presentations, approved transfers)."
+    },
+    {
+      "test": "constant history + same value -> no deviation",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "constant_history"
+    },
+    {
+      "test": "extreme values are capped at |z|=10 (never infinite)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "z=10.0"
+    },
+    {
+      "test": "weekend-activity metric is not applied on weekdays",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "not_applicable"
+    },
+    {
+      "test": "missing current stream is reported as missing, not scored as zero",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "current_stream_missing"
+    },
+    {
+      "test": "cold start: no deviations and no fabricated historical values",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "{'n_metrics': 13, 'n_scored': 0, 'n_insufficient_history': 10, 'n_stream_missing': 2, 'n_notable_increases': 0, 'notable_metrics': [], 'max_abs_z': None}"
+    },
+    {
+      "test": "decreases are reported but not flagged as notable",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "z=-4.0 band=mild"
+    },
+    {
+      "test": "scale floor prevents tiny spreads from inflating z (1 -> 2 logons not notable)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "z=2.0 method=standard_z (MAD=0, zero-inflated history) + scale floor"
+    },
+    {
+      "test": "job-search deviation carries the legitimacy + imperfect-mapping caveat",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "idence of wrongdoing. Job searching is a legitimate personal activity and is not evidence of malicious intent. This feature's raw-log mapping matched the training data on only 60.8% of validated days."
+    },
+    {
+      "test": "no NaN/Inf anywhere in a UEBA result",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "{'n_metrics': 13, 'n_scored': 10, 'n_insufficient_history': 0, 'n_stream_missing': 2, 'n_notable_increases': 3, 'notable_metrics': ['logon_count', 'usb_connect', 'http_visits'], 'max_abs_z': 10.0}"
+    },
+    {
+      "test": "all 671 stored UEBA profiles on real days are finite",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "671 stored analyses checked; non-finite=0"
+    },
+    {
+      "test": "descriptive comparison: ground-truth suspicious days vs other days (labels used only here)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "{\"normal_user_day\": {\"n_days\": 516, \"share_with_>=1_notable_ueba_increase\": 0.0465, \"mean_notable_ueba_increases\": 0.047, \"xgb_suspicious_rate\": 0.0058, \"not_scored\": 0}, \"insider_other_day\": {\"n_days\": 127, \"share_with_>=1_notable_ueba_increase\": 0.0709, \"mean_notable_ueba_increases\": 0.071, \"xgb_suspicious_rate\": 0.0472, \"not_scored\": 0}, \"gt_suspicious_day\": {\"n_days\": 28, \"share_with_>=1_notable_ueba_increase\": 0.2857, \"mean_notable_ueba_increases\": 0.607, \"xgb_suspicious_rate\": 0.4286, \"not_scored\": 0}}"
+    },
+    {
+      "test": "per-insider breakdown (scenario 1/1/2/3)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "{\"BTL0226\": {\"gt_days_in_window_active\": 7, \"gt_days_with_notable_ueba\": 3, \"gt_days_xgb_suspicious\": 3, \"other_days_with_notable_ueba\": 4, \"other_days\": 36}, \"BDV0168\": {\"gt_days_in_window_active\": 8, \"gt_days_with_notable_ueba\": 2, \"gt_days_xgb_suspicious\": 1, \"other_days_with_notable_ueba\": 2, \"other_days\": 34}, \"CCL0068\": {\"gt_days_in_window_active\": 11, \"gt_days_with_notable_ueba\": 1, \"gt_days_xgb_suspicious\": 8, \"other_days_with_notable_ueba\": 3, \"other_days\": 26}, \"BBS0039\": {\"gt_days_in_window_active\": 2, \"gt_days_with_notable_ueba\": 2, \"gt_days_xgb_suspicious\": 0, \"other_days_with_not"
+    },
+    {
+      "test": "integrated analysis returns all required sections (normal + unusual example)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "unusual=BDV0168@2010-07-30 notable=['logon_count', 'after_hours_logon', 'usb_connect', 'usb_connect_after_hours', 'removable_media_file_copies'] xgb=normal; normal=JCR0921@2010-08-12 xgb=normal"
+    },
+    {
+      "test": "scores kept separate (no combined risk score) and XGBoost threshold unchanged",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "threshold=0.927122175693512"
+    },
+    {
+      "test": "real day with http+email not ingested: XGBoost not scored, metrics marked missing",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "classification=not_scored missing_metrics=['distinct_pcs', 'http_visits', 'emails_sent', 'external_recipient_count', 'after_hours_email_count', 'new_external_domain_count', 'http_job_sites']"
+    },
+    {
+      "test": "real cold-start employee-day: no personalised deviations, explicit warning",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "{'n_metrics': 13, 'n_scored': 0, 'n_insufficient_history': 12, 'n_stream_missing': 0, 'n_notable_increases': 0, 'notable_metrics': [], 'max_abs_z': None}"
+    },
+    {
+      "test": "integrated analysis latency (model + baselines + UEBA + semantic retrieval)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "205 ms per integrated analysis over 17 real days"
+    }
+  ],
+  "cert_descriptive_by_group": {
+    "normal_user_day": {
+      "n_days": 516,
+      "share_with_>=1_notable_ueba_increase": 0.0465,
+      "mean_notable_ueba_increases": 0.047,
+      "xgb_suspicious_rate": 0.0058,
+      "not_scored": 0,
+      "most_common_notable_metrics": [
+        [
+          "external_recipient_count",
+          13
+        ],
+        [
+          "http_job_sites",
+          8
+        ],
+        [
+          "distinct_pcs",
+          1
+        ],
+        [
+          "logon_count",
+          1
+        ],
+        [
+          "after_hours_logon",
+          1
+        ]
+      ]
+    },
+    "insider_other_day": {
+      "n_days": 127,
+      "share_with_>=1_notable_ueba_increase": 0.0709,
+      "mean_notable_ueba_increases": 0.071,
+      "xgb_suspicious_rate": 0.0472,
+      "not_scored": 0,
+      "most_common_notable_metrics": [
+        [
+          "http_job_sites",
+          5
+        ],
+        [
+          "external_recipient_count",
+          4
+        ]
+      ]
+    },
+    "gt_suspicious_day": {
+      "n_days": 28,
+      "share_with_>=1_notable_ueba_increase": 0.2857,
+      "mean_notable_ueba_increases": 0.607,
+      "xgb_suspicious_rate": 0.4286,
+      "not_scored": 0,
+      "most_common_notable_metrics": [
+        [
+          "usb_connect",
+          4
+        ],
+        [
+          "http_job_sites",
+          3
+        ],
+        [
+          "usb_connect_after_hours",
+          3
+        ],
+        [
+          "removable_media_file_copies",
+          3
+        ],
+        [
+          "logon_count",
+          2
+        ]
+      ]
+    }
+  },
+  "cert_per_insider": {
+    "BTL0226": {
+      "gt_days_in_window_active": 7,
+      "gt_days_with_notable_ueba": 3,
+      "gt_days_xgb_suspicious": 3,
+      "other_days_with_notable_ueba": 4,
+      "other_days": 36
+    },
+    "BDV0168": {
+      "gt_days_in_window_active": 8,
+      "gt_days_with_notable_ueba": 2,
+      "gt_days_xgb_suspicious": 1,
+      "other_days_with_notable_ueba": 2,
+      "other_days": 34
+    },
+    "CCL0068": {
+      "gt_days_in_window_active": 11,
+      "gt_days_with_notable_ueba": 1,
+      "gt_days_xgb_suspicious": 8,
+      "other_days_with_notable_ueba": 3,
+      "other_days": 26
+    },
+    "BBS0039": {
+      "gt_days_in_window_active": 2,
+      "gt_days_with_notable_ueba": 2,
+      "gt_days_xgb_suspicious": 0,
+      "other_days_with_notable_ueba": 0,
+      "other_days": 31
+    }
+  },
+  "example_unusual_analysis": {
+    "employee": {
+      "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+      "source_dataset": "cert_r4.2",
+      "source_user_id": "BDV0168",
+      "role": "Salesman",
+      "department": "2 - Sales"
+    },
+    "activity_date": "2010-07-30",
+    "current_features": {
+      "logon_count": 3,
+      "logoff_count": 3,
+      "after_hours_logon": 1,
+      "weekend_logon": 0,
+      "distinct_pcs": 1,
+      "usb_connect": 6,
+      "usb_disconnect": 6,
+      "usb_connect_after_hours": 6,
+      "http_visits": 170,
+      "http_after_hours": 61,
+      "http_job_sites": 15,
+      "http_leak_sites": 1,
+      "http_cloud_storage": 0,
+      "day_of_week": 4,
+      "is_weekend": 0
+    },
+    "email_evidence": {
+      "emails_sent": 15,
+      "total_recipients": 30,
+      "external_recipient_count": 22,
+      "emails_with_external_recipients": 10,
+      "attachment_count": 4,
+      "total_size_bytes": 433736,
+      "after_hours_email_count": 0,
+      "new_external_domain_count": 0,
+      "email_history_days_before": 207
+    },
+    "file_evidence": {
+      "removable_media_file_copies": 15,
+      "after_hours_file_copies": 15,
+      "extension_counts": {
+        ".doc": 8,
+        ".jpg": 2,
+        ".pdf": 4,
+        ".zip": 1
+      }
+    },
+    "data_completeness": {
+      "streams": {
+        "logon": true,
+        "device": true,
+        "http": true,
+        "email": true,
+        "file": true
+      },
+      "status": "complete",
+      "activity_present": true
+    },
+    "supervised": {
+      "status": "scored",
+      "xgboost": {
+        "score": 0.04349,
+        "classification": "normal",
+        "threshold": 0.927122175693512,
+        "score_note": "Model output at the validation-tuned ~1% FPR threshold; not a calibrated probability of malicious intent."
+      },
+      "isolation_forest_experimental": {
+        "anomaly_score": 0.69918,
+        "note": "Unsupervised score; higher means more anomalous relative to normal training records. Not a calibrated probability and not combined with the supervised scores above."
+      },
+      "benchmark_random_forest": {
+        "suspicious_probability": 0.68191,
+        "predicted_label": "normal",
+        "threshold_used": 0.9301861824217247
+      },
+      "shap": {
+        "method": "SHAP (TreeExplainer) on XGBoost, top 5 by |SHAP|",
+        "top_contributing_features": [
+          {
+            "feature": "http_visits",
+            "value": 170.0,
+            "shap_value": -3.34169
+          },
+          {
+            "feature": "http_leak_sites",
+            "value": 1.0,
+            "shap_value": 3.02574
+          },
+          {
+            "feature": "http_job_sites",
+            "value": 15.0,
+            "shap_value": -1.57887
+          },
+          {
+            "feature": "after_hours_logon",
+            "value": 1.0,
+            "shap_value": -0.90157
+          },
+          {
+            "feature": "http_after_hours",
+            "value": 61.0,
+            "shap_value": -0.87308
+          }
+        ],
+        "disclaimer": "Feature attributions describe model sensitivity, not evidence of intent or wrongdoing."
+      },
+      "inference_latency_sec": 0.077921
+    },
+    "classification": "normal",
+    "threshold": {
+      "value": 0.927122175693512,
+      "version": "xgb_fpr_1pct_validation_v1"
+    },
+    "behavioral_deviations": {
+      "ueba_version": "ueba_v1.0",
+      "activity_date": "2010-07-30",
+      "day_type": "weekday",
+      "metrics": [
+        {
+          "metric": "logon_count",
+          "label": "Logons",
+          "represents": "login frequency",
+          "current_value": 3.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 1.0,
+            "mean": 0.955,
+            "std": 0.213,
+            "mad_scaled": 0.0,
+            "p90": 1.0,
+            "max": 1.0,
+            "zero_fraction": 0.045,
+            "trend": "flat"
+          },
+          "delta_vs_median": 2.0,
+          "empirical_exceedance": 0.0435,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+          "z_score": 4.0,
+          "z_capped": false,
+          "direction": "increase",
+          "band": "notable",
+          "notable": true,
+          "explanation": "Logons: 3 today vs a typical 1 (median of 22 prior weekdays in the last 30 days; historical max 1). Deviation score +4.0 (standard_z (MAD=0, zero-inflated history) + scale floor). Prior days at or above today's value: 4% (smoothed). Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing."
+        },
+        {
+          "metric": "after_hours_logon",
+          "label": "After-hours logons",
+          "represents": "after-hours logins",
+          "current_value": 1.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 1.0,
+          "empirical_exceedance": 0.0435,
+          "status": "ok",
+          "method": "novel_vs_constant_history",
+          "z_score": null,
+          "direction": "increase",
+          "band": "notable",
+          "notable": true,
+          "explanation": "After-hours logons: 1 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. Working late or early can have ordinary explanations (deadlines, time zones, shift changes)."
+        },
+        {
+          "metric": "weekend_logon",
+          "label": "Weekend logons",
+          "represents": "weekend activity",
+          "current_value": 0.0,
+          "status": "not_applicable",
+          "explanation": "Evaluated only on weekend days."
+        },
+        {
+          "metric": "distinct_pcs",
+          "label": "Distinct computers used",
+          "represents": "distinct computer usage",
+          "current_value": 1.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 1.0,
+            "mean": 0.955,
+            "std": 0.213,
+            "mad_scaled": 0.0,
+            "p90": 1.0,
+            "max": 1.0,
+            "zero_fraction": 0.045,
+            "trend": "flat"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 0.9565,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+          "z_score": 0.0,
+          "z_capped": false,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Distinct computers used: 1 today vs a typical 1 (median of 22 prior weekdays in the last 30 days; historical max 1). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history) + scale floor)."
+        },
+        {
+          "metric": "usb_connect",
+          "label": "USB device connections",
+          "represents": "USB connection frequency",
+          "current_value": 6.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 6.0,
+          "empirical_exceedance": 0.0435,
+          "status": "ok",
+          "method": "novel_vs_constant_history",
+          "z_score": null,
+          "direction": "increase",
+          "band": "notable",
+          "notable": true,
+          "explanation": "USB device connections: 6 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. USB storage use is often legitimate (backups, presentations, approved transfers)."
+        },
+        {
+          "metric": "usb_connect_after_hours",
+          "label": "After-hours USB connections",
+          "represents": "after-hours USB activity",
+          "current_value": 6.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 6.0,
+          "empirical_exceedance": 0.0435,
+          "status": "ok",
+          "method": "novel_vs_constant_history",
+          "z_score": null,
+          "direction": "increase",
+          "band": "notable",
+          "notable": true,
+          "explanation": "After-hours USB connections: 6 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. After-hours USB use alone is not evidence of wrongdoing."
+        },
+        {
+          "metric": "http_visits",
+          "label": "Web visits",
+          "represents": "web browsing volume",
+          "current_value": 170.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 162.0,
+            "mean": 154.318,
+            "std": 34.5,
+            "mad_scaled": 0.0,
+            "p90": 162.0,
+            "max": 162.0,
+            "zero_fraction": 0.045,
+            "trend": "flat"
+          },
+          "delta_vs_median": 8.0,
+          "empirical_exceedance": 0.0435,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history)",
+          "z_score": 0.232,
+          "z_capped": false,
+          "direction": "increase",
+          "band": "none",
+          "notable": false,
+          "explanation": "Web visits: 170 today vs a typical 162 (median of 22 prior weekdays in the last 30 days; historical max 162). Deviation score +0.2 (standard_z (MAD=0, zero-inflated history)). Prior days at or above today's value: 4% (smoothed)."
+        },
+        {
+          "metric": "emails_sent",
+          "label": "Emails sent",
+          "represents": "email volume",
+          "current_value": 15.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 15.0,
+            "mean": 14.091,
+            "std": 3.265,
+            "mad_scaled": 0.0,
+            "p90": 15.0,
+            "max": 15.0,
+            "zero_fraction": 0.045,
+            "trend": "flat"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 0.8696,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history)",
+          "z_score": 0.0,
+          "z_capped": false,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Emails sent: 15 today vs a typical 15 (median of 22 prior weekdays in the last 30 days; historical max 15). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history))."
+        },
+        {
+          "metric": "external_recipient_count",
+          "label": "External email recipients",
+          "represents": "external email recipients",
+          "current_value": 22.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 12.0,
+            "mean": 13.227,
+            "std": 10.392,
+            "mad_scaled": 11.119,
+            "p90": 24.0,
+            "max": 36.0,
+            "zero_fraction": 0.045,
+            "trend": "flat"
+          },
+          "delta_vs_median": 10.0,
+          "empirical_exceedance": 0.2609,
+          "status": "ok",
+          "method": "robust_z (median/MAD)",
+          "z_score": 0.899,
+          "z_capped": false,
+          "direction": "increase",
+          "band": "none",
+          "notable": false,
+          "explanation": "External email recipients: 22 today vs a typical 12 (median of 22 prior weekdays in the last 30 days; historical max 36). Deviation score +0.9 (robust_z (median/MAD)). Prior days at or above today's value: 26% (smoothed)."
+        },
+        {
+          "metric": "removable_media_file_copies",
+          "label": "Files copied to removable media",
+          "represents": "files copied to removable media",
+          "current_value": 15.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 15.0,
+          "empirical_exceedance": 0.0435,
+          "status": "ok",
+          "method": "novel_vs_constant_history",
+          "z_score": null,
+          "direction": "increase",
+          "band": "notable",
+          "notable": true,
+          "explanation": "Files copied to removable media: 15 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). The prior value was always 0; today's value has not been seen in this window. Unusual for this employee; this is a statistical deviation, not evidence of wrongdoing. Copying files to removable media can be part of normal work."
+        },
+        {
+          "metric": "after_hours_email_count",
+          "label": "After-hours emails",
+          "represents": "after-hours email",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "After-hours emails: 0 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "new_external_domain_count",
+          "label": "Previously unseen external recipient domains",
+          "represents": "previously unseen external recipient domains",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Previously unseen external recipient domains: 0 today vs a typical 0 (median of 22 prior weekdays in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "http_job_sites",
+          "label": "Job-site keyword web visits",
+          "represents": "job-site keyword browsing (imperfect HTTP mapping)",
+          "current_value": 15.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "weekday",
+            "n_observations": 22,
+            "median": 12.5,
+            "mean": 12.409,
+            "std": 8.905,
+            "mad_scaled": 7.413,
+            "p90": 20.800000000000004,
+            "max": 39.0,
+            "zero_fraction": 0.091,
+            "trend": "flat"
+          },
+          "delta_vs_median": 2.5,
+          "empirical_exceedance": 0.3478,
+          "status": "ok",
+          "method": "robust_z (median/MAD)",
+          "z_score": 0.337,
+          "z_capped": false,
+          "direction": "increase",
+          "band": "none",
+          "notable": false,
+          "explanation": "Job-site keyword web visits: 15 today vs a typical 12.5 (median of 22 prior weekdays in the last 30 days; historical max 39). Deviation score +0.3 (robust_z (median/MAD)). Prior days at or above today's value: 35% (smoothed)."
+        }
+      ],
+      "summary": {
+        "n_metrics": 13,
+        "n_scored": 12,
+        "n_insufficient_history": 0,
+        "n_stream_missing": 0,
+        "n_notable_increases": 5,
+        "notable_metrics": [
+          "logon_count",
+          "after_hours_logon",
+          "usb_connect",
+          "usb_connect_after_hours",
+          "removable_media_file_copies"
+        ],
+        "max_abs_z": 4.0
+      },
+      "data_completeness": {
+        "logon": true,
+        "device": true,
+        "http": true,
+        "email": true,
+        "file": true
+      },
+      "disclaimer": "Deviations compare this employee with their own history. They are statistical observations, not evidence of intent, and are not combined with the XGBoost score."
+    },
+    "historical_context": {
+      "7d": {
+        "n_observations": 7,
+        "status": "ok",
+        "metrics": {
+          "logon_count": {
+            "mean": 0.71,
+            "median": 1.0,
+            "trend": "increasing"
+          },
+          "after_hours_logon": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "usb_connect": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "http_visits": {
+            "mean": 114.71,
+            "median": 162.0,
+            "trend": "increasing"
+          },
+          "emails_sent": {
+            "mean": 10.14,
+            "median": 15.0,
+            "trend": "increasing"
+          },
+          "external_recipient_count": {
+            "mean": 8.29,
+            "median": 7.0,
+            "trend": "decreasing"
+          },
+          "removable_media_file_copies": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          }
+        }
+      },
+      "30d": {
+        "n_observations": 30,
+        "status": "ok",
+        "metrics": {
+          "logon_count": {
+            "mean": 0.7,
+            "median": 1.0,
+            "trend": "flat"
+          },
+          "after_hours_logon": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "usb_connect": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "http_visits": {
+            "mean": 113.17,
+            "median": 162.0,
+            "trend": "flat"
+          },
+          "emails_sent": {
+            "mean": 10.33,
+            "median": 15.0,
+            "trend": "flat"
+          },
+          "external_recipient_count": {
+            "mean": 9.7,
+            "median": 6.0,
+            "trend": "flat"
+          },
+          "removable_media_file_copies": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          }
+        }
+      },
+      "90d": {
+        "n_observations": 44,
+        "status": "ok",
+        "metrics": {
+          "logon_count": {
+            "mean": 0.7,
+            "median": 1.0,
+            "trend": "flat"
+          },
+          "after_hours_logon": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "usb_connect": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "http_visits": {
+            "mean": 113.98,
+            "median": 162.0,
+            "trend": "flat"
+          },
+          "emails_sent": {
+            "mean": 10.34,
+            "median": 15.0,
+            "trend": "flat"
+          },
+          "external_recipient_count": {
+            "mean": 8.84,
+            "median": 6.0,
+            "trend": "flat"
+          },
+          "removable_media_file_copies": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          }
+        }
+      }
+    },
+    "similar_historical_activity": {
+      "same_employee": [
+        {
+          "memory_id": 7934,
+          "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+          "source_user_id": "BDV0168",
+          "activity_date": "2010-06-29",
+          "summary": "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, one external recipient, several attachments.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-06-29",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 162,
+              "email": 15,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.8691
+        },
+        {
+          "memory_id": 7947,
+          "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+          "source_user_id": "BDV0168",
+          "activity_date": "2010-07-12",
+          "summary": "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes several job-search site visits. Several emails sent, one external recipient, several attachments.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-07-12",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 162,
+              "email": 14,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.8689
+        },
+        {
+          "memory_id": 7962,
+          "employee_id": "ef520a4b-21a4-43d6-93f2-4916eec0453d",
+          "source_user_id": "BDV0168",
+          "activity_date": "2010-07-27",
+          "summary": "Weekday activity. One logon, all during working hours. Very heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, several attachments.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-07-27",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 162,
+              "email": 15,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.859
+        }
+      ],
+      "feedback_cutoff_utc": "2010-07-30T00:00:00+00:00",
+      "reviewed_incidents": [],
+      "historical_patterns": [
+        {
+          "memory_id": 7815,
+          "employee_id": "98d62b28-4d96-4fa0-9747-b480f7a8c609",
+          "source_user_id": "BBS0039",
+          "activity_date": "2010-07-13",
+          "summary": "Weekday activity. Several logons, a few outside working hours. Used several different computers. Heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, one attachment.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-07-13",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 12,
+              "device": 0,
+              "http": 114,
+              "email": 11,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.892
+        },
+        {
+          "memory_id": 7803,
+          "employee_id": "98d62b28-4d96-4fa0-9747-b480f7a8c609",
+          "source_user_id": "BBS0039",
+          "activity_date": "2010-07-01",
+          "summary": "Weekday activity. A few logons, a few outside working hours. Used a few different computers. Heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, one attachment.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-07-01",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 8,
+              "device": 0,
+              "http": 114,
+              "email": 11,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.8878
+        },
+        {
+          "memory_id": 7814,
+          "employee_id": "98d62b28-4d96-4fa0-9747-b480f7a8c609",
+          "source_user_id": "BBS0039",
+          "activity_date": "2010-07-12",
+          "summary": "Weekday activity. A few logons, one outside working hours. Used a few different computers. Heavy web browsing, all during working hours. Includes a few job-search site visits. Several emails sent, several external recipients, a few attachments.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-07-12",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 4,
+              "device": 0,
+              "http": 114,
+              "email": 11,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.8862
+        }
+      ]
+    },
+    "activity_summary": "Weekday activity. A few logons, one outside working hours. Several removable USB device connections, several after hours. Several files copied to removable media (archive, document, image), several after hours. Very heavy web browsing, many visits after hours. Includes several job-search site visits, one leak-related site visit. Several emails sent, many external recipients, a few attachments.",
+    "evidence_references": {
+      "source": "cert_r4.2 raw logs (ids are the original CERT event ids)",
+      "cap_per_stream": 20,
+      "logon": {
+        "n": 6,
+        "ids": [
+          "{V0D0-T6IT16IA-1346XAMX}",
+          "{E5Z8-M5ZP32BX-6662OQQQ}",
+          "{A3J2-J3XP81NN-6860WWWG}",
+          "{C5T0-S9JF94QM-1081CYRU}",
+          "{N2V7-L0SV52SI-0770UHNW}",
+          "{L4L3-X6WU68LU-5259EBYN}"
+        ]
+      },
+      "device": {
+        "n": 12,
+        "ids": [
+          "{C0O2-U8QV79FP-3878TWBS}",
+          "{Z4J5-I2PP00QZ-1877AVVJ}",
+          "{N4I2-F4WO00JP-0670ADCT}",
+          "{S9J3-N0BE53KO-1417IACS}",
+          "{G8S6-I1UI99LW-5906QHAF}",
+          "{V8S8-V6PP26OG-8507YVJA}",
+          "{U5M8-Y3KQ06TN-7282EOEK}",
+          "{D3V0-A1YL50VV-9593SQZN}",
+          "{F2V5-Z2IL30RE-5857MKEC}",
+          "{U3D6-R0OY80QU-7452KNGW}",
+          "{A9P7-Q1LR28YZ-1188RVYV}",
+          "{F8O0-R3QY89LS-1747DJSB}"
+        ]
+      },
+      "http": {
+        "n": 170,
+        "ids_after_hours": [
+          "{K2D0-Z3HX14RH-8796POMM}",
+          "{N2C7-X0FP12FH-5398TXYG}",
+          "{W3S9-R4JD92BH-8704SDRI}",
+          "{N7I4-P8SJ50MR-2354MSUF}",
+          "{J3U5-G8TS21GH-5928UVQI}",
+          "{M4P5-E2XE54GS-2542YYWB}",
+          "{U5G5-R0YW47FU-8625JGHS}",
+          "{L4J9-S7DW58DV-1873VCWW}",
+          "{A1N9-Q0QH40KW-1790TNNT}",
+          "{C6O5-A4II52NJ-1243HFRY}",
+          "{R5R7-B2FX48XZ-9394YTGV}",
+          "{N6H9-Z0RP18DO-6231GMYE}",
+          "{C3Z2-Q6WW84XV-5630HSCH}",
+          "{B1Y0-P6MT13FD-0592CWVR}",
+          "{Q2U6-E2ZZ42QE-7767VEZR}",
+          "{V4J8-S6JG60TO-4277KFTN}",
+          "{A2E7-D3FE80WL-5707YZMG}",
+          "{B4Z5-A8WM72AN-6030DIWY}",
+          "{O8J5-E2CI50XU-1315RDJC}",
+          "{P8P1-L2PP01PR-0353EVME}"
+        ],
+        "ids_category_keyword_match": [
+          "{M4P5-E2XE54GS-2542YYWB}",
+          "{R9E4-H2NZ53EZ-1744MFZA}",
+          "{A1S4-E9FX95TW-1917YDEM}",
+          "{T6P9-K1QT54CF-3369TDPR}",
+          "{S0Z7-M8NN78SS-8576QYON}",
+          "{B8B7-P4VG89PE-5933RVCC}",
+          "{V9D5-E8EC06ZF-2436TSIR}",
+          "{U3L4-Z5WO68NR-5228YQKZ}",
+          "{N2V8-P6YC15VH-8765RWVA}",
+          "{T2B2-B5YB01CV-9575XZNU}",
+          "{V0A9-E5ZG65UM-4228TVSO}",
+          "{F8O8-A9XR64AA-1685FOVJ}",
+          "{T2Z3-S0FW40SY-7537STKJ}",
+          "{L5J2-J3UG18BF-7966HXUV}",
+          "{I8N6-U2ZZ74YG-8052WLBW}",
+          "{S6U1-V3TO37LT-1615KEZI}"
+        ]
+      },
+      "email": {
+        "n": 15,
+        "ids_external": [
+          "{H9O9-G8FE68ET-1219BFSA}",
+          "{A6N9-Y3YJ05RK-9041IBRN}",
+          "{L0W6-K7VG09TY-8732IFGO}",
+          "{N0B0-Q9GX58RN-2313SQBK}",
+          "{A7E8-J4KZ91SU-3922FZYA}",
+          "{X3Y8-Y2KC90PV-5605GFRT}",
+          "{E1V8-X3QB21NR-3281YWOM}",
+          "{C8E7-Z4EM43IV-7051XMVQ}",
+          "{K0R6-Q8DZ76GA-6326NCQH}",
+          "{C6T9-H0DG39BZ-5842QLXY}"
+        ]
+      },
+      "file": {
+        "n": 15,
+        "ids": [
+          "{E3N1-N1YC79IB-8214XHJC}",
+          "{Q1G0-D8DN43LP-5764CRGG}",
+          "{H3A1-U2PT42KU-5247HWSZ}",
+          "{T8F4-M4DL63YJ-9808CYWW}",
+          "{E6F7-O5BR56BF-8907QZDT}",
+          "{L7P6-S1SI58KY-7896BYWQ}",
+          "{C1E9-D7QU44XU-4773QMQJ}",
+          "{S1I0-T8EA46ZV-9482IXZD}",
+          "{Q6R1-D2JN63SS-5195DSMM}",
+          "{Q2O4-Z2IO73TW-5707BAQH}",
+          "{O2J1-H1LI69NO-0784VYZV}",
+          "{Z3U6-X5XR93DS-7269ITNJ}",
+          "{Y1S7-G2RX05CM-4596KCIG}",
+          "{T1E6-H7AI00LS-3043SWUD}",
+          "{P3I6-N2LX39NZ-9495YESP}"
+        ]
+      }
+    },
+    "data_quality_warnings": [
+      "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days), http_job_sites (60.8% exact match on validated raw r4.2 days), http_cloud_storage (85.4% exact match on validated raw r4.2 days). These feed the XGBoost model; treat their contributions with caution.",
+      "Raw CERT r4.2 and the model's training dataset share provenance; these results are not independent external validation."
+    ],
+    "feature_compatibility": {
+      "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "matches_service_version": true,
+      "imperfect_features": {
+        "http_after_hours": 0.731,
+        "http_job_sites": 0.608,
+        "http_cloud_storage": 0.854
+      },
+      "original_training_definitions": "unavailable; compatibility verified only on 10/15 features exactly and 2 more at 96.9%"
+    },
+    "versions": {
+      "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "threshold": "xgb_fpr_1pct_validation_v1",
+      "baseline": "stat_baseline_v1.0",
+      "ueba": "ueba_v1.0",
+      "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "embedding_model": "all-MiniLM-L6-v2_local_norm384"
+    },
+    "separation_note": "XGBoost, Isolation Forest, UEBA deviations and semantic similarity are reported separately and are NOT combined into a risk score. Outputs support human review only; they are not evidence of intent and must not drive employment or disciplinary decisions.",
+    "timing_sec": {
+      "model": 0.078,
+      "baselines_and_ueba": 0.0279,
+      "semantic_retrieval": 0.1763,
+      "total": 0.2826
+    }
+  },
+  "example_normal_analysis": {
+    "employee": {
+      "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+      "source_dataset": "cert_r4.2",
+      "source_user_id": "JCR0921",
+      "role": "Physicist",
+      "department": "1 - Research"
+    },
+    "activity_date": "2010-08-12",
+    "current_features": {
+      "logon_count": 1,
+      "logoff_count": 1,
+      "after_hours_logon": 0,
+      "weekend_logon": 0,
+      "distinct_pcs": 1,
+      "usb_connect": 0,
+      "usb_disconnect": 0,
+      "usb_connect_after_hours": 0,
+      "http_visits": 95,
+      "http_after_hours": 0,
+      "http_job_sites": 0,
+      "http_leak_sites": 0,
+      "http_cloud_storage": 6,
+      "day_of_week": 3,
+      "is_weekend": 0
+    },
+    "email_evidence": {
+      "emails_sent": 9,
+      "total_recipients": 21,
+      "external_recipient_count": 2,
+      "emails_with_external_recipients": 2,
+      "attachment_count": 0,
+      "total_size_bytes": 297835,
+      "after_hours_email_count": 0,
+      "new_external_domain_count": 0,
+      "email_history_days_before": 220
+    },
+    "file_evidence": {
+      "removable_media_file_copies": 0,
+      "after_hours_file_copies": 0,
+      "extension_counts": {}
+    },
+    "data_completeness": {
+      "streams": {
+        "logon": true,
+        "device": true,
+        "http": true,
+        "email": true,
+        "file": true
+      },
+      "status": "complete",
+      "activity_present": true
+    },
+    "supervised": {
+      "status": "scored",
+      "xgboost": {
+        "score": 0.01922,
+        "classification": "normal",
+        "threshold": 0.927122175693512,
+        "score_note": "Model output at the validation-tuned ~1% FPR threshold; not a calibrated probability of malicious intent."
+      },
+      "isolation_forest_experimental": {
+        "anomaly_score": 0.33876,
+        "note": "Unsupervised score; higher means more anomalous relative to normal training records. Not a calibrated probability and not combined with the supervised scores above."
+      },
+      "benchmark_random_forest": {
+        "suspicious_probability": 0.06317,
+        "predicted_label": "normal",
+        "threshold_used": 0.9301861824217247
+      },
+      "shap": {
+        "method": "SHAP (TreeExplainer) on XGBoost, top 5 by |SHAP|",
+        "top_contributing_features": [
+          {
+            "feature": "usb_connect",
+            "value": 0.0,
+            "shap_value": -1.43514
+          },
+          {
+            "feature": "http_cloud_storage",
+            "value": 6.0,
+            "shap_value": -1.10116
+          },
+          {
+            "feature": "usb_disconnect",
+            "value": 0.0,
+            "shap_value": -0.78693
+          },
+          {
+            "feature": "http_visits",
+            "value": 95.0,
+            "shap_value": -0.61785
+          },
+          {
+            "feature": "after_hours_logon",
+            "value": 0.0,
+            "shap_value": 0.438
+          }
+        ],
+        "disclaimer": "Feature attributions describe model sensitivity, not evidence of intent or wrongdoing."
+      },
+      "inference_latency_sec": 0.068658
+    },
+    "classification": "normal",
+    "threshold": {
+      "value": 0.927122175693512,
+      "version": "xgb_fpr_1pct_validation_v1"
+    },
+    "behavioral_deviations": {
+      "ueba_version": "ueba_v1.0",
+      "activity_date": "2010-08-12",
+      "day_type": "weekday",
+      "metrics": [
+        {
+          "metric": "logon_count",
+          "label": "Logons",
+          "represents": "login frequency",
+          "current_value": 1.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 1.0,
+            "mean": 0.8,
+            "std": 0.422,
+            "mad_scaled": 0.0,
+            "p90": 1.0,
+            "max": 1.0,
+            "zero_fraction": 0.2,
+            "trend": "decreasing"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 0.8182,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+          "z_score": 0.0,
+          "z_capped": false,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Logons: 1 today vs a typical 1 (median of 10 prior days in the last 30 days; historical max 1). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history) + scale floor)."
+        },
+        {
+          "metric": "after_hours_logon",
+          "label": "After-hours logons",
+          "represents": "after-hours logins",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "After-hours logons: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "weekend_logon",
+          "label": "Weekend logons",
+          "represents": "weekend activity",
+          "current_value": 0.0,
+          "status": "not_applicable",
+          "explanation": "Evaluated only on weekend days."
+        },
+        {
+          "metric": "distinct_pcs",
+          "label": "Distinct computers used",
+          "represents": "distinct computer usage",
+          "current_value": 1.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 1.0,
+            "mean": 0.8,
+            "std": 0.422,
+            "mad_scaled": 0.0,
+            "p90": 1.0,
+            "max": 1.0,
+            "zero_fraction": 0.2,
+            "trend": "decreasing"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 0.8182,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history) + scale floor",
+          "z_score": 0.0,
+          "z_capped": false,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Distinct computers used: 1 today vs a typical 1 (median of 10 prior days in the last 30 days; historical max 1). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history) + scale floor)."
+        },
+        {
+          "metric": "usb_connect",
+          "label": "USB device connections",
+          "represents": "USB connection frequency",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "USB device connections: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "usb_connect_after_hours",
+          "label": "After-hours USB connections",
+          "represents": "after-hours USB activity",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "After-hours USB connections: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "http_visits",
+          "label": "Web visits",
+          "represents": "web browsing volume",
+          "current_value": 95.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 95.0,
+            "mean": 76.0,
+            "std": 40.056,
+            "mad_scaled": 0.0,
+            "p90": 95.0,
+            "max": 95.0,
+            "zero_fraction": 0.2,
+            "trend": "decreasing"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 0.8182,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history)",
+          "z_score": 0.0,
+          "z_capped": false,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Web visits: 95 today vs a typical 95 (median of 10 prior days in the last 30 days; historical max 95). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history))."
+        },
+        {
+          "metric": "emails_sent",
+          "label": "Emails sent",
+          "represents": "email volume",
+          "current_value": 9.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 9.0,
+            "mean": 6.9,
+            "std": 3.755,
+            "mad_scaled": 0.0,
+            "p90": 9.0,
+            "max": 9.0,
+            "zero_fraction": 0.2,
+            "trend": "flat"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 0.7273,
+          "status": "ok",
+          "method": "standard_z (MAD=0, zero-inflated history)",
+          "z_score": 0.0,
+          "z_capped": false,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Emails sent: 9 today vs a typical 9 (median of 10 prior days in the last 30 days; historical max 9). Deviation score +0.0 (standard_z (MAD=0, zero-inflated history))."
+        },
+        {
+          "metric": "external_recipient_count",
+          "label": "External email recipients",
+          "represents": "external email recipients",
+          "current_value": 2.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 6.5,
+            "mean": 6.1,
+            "std": 4.864,
+            "mad_scaled": 6.672,
+            "p90": 11.1,
+            "max": 12.0,
+            "zero_fraction": 0.2,
+            "trend": "flat"
+          },
+          "delta_vs_median": -4.5,
+          "empirical_exceedance": 0.7273,
+          "status": "ok",
+          "method": "robust_z (median/MAD)",
+          "z_score": -0.674,
+          "z_capped": false,
+          "direction": "decrease",
+          "band": "none",
+          "notable": false,
+          "explanation": "External email recipients: 2 today vs a typical 6.5 (median of 10 prior days in the last 30 days; historical max 12). Deviation score -0.7 (robust_z (median/MAD))."
+        },
+        {
+          "metric": "removable_media_file_copies",
+          "label": "Files copied to removable media",
+          "represents": "files copied to removable media",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Files copied to removable media: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "after_hours_email_count",
+          "label": "After-hours emails",
+          "represents": "after-hours email",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "After-hours emails: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "new_external_domain_count",
+          "label": "Previously unseen external recipient domains",
+          "represents": "previously unseen external recipient domains",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "mad_scaled": 0.0,
+            "p90": 0.0,
+            "max": 0.0,
+            "zero_fraction": 1.0,
+            "trend": "insufficient_points"
+          },
+          "delta_vs_median": 0.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "constant_history",
+          "z_score": null,
+          "direction": "none",
+          "band": "none",
+          "notable": false,
+          "explanation": "Previously unseen external recipient domains: 0 today vs a typical 0 (median of 10 prior days in the last 30 days; historical max 0). Same as every prior observation."
+        },
+        {
+          "metric": "http_job_sites",
+          "label": "Job-site keyword web visits",
+          "represents": "job-site keyword browsing (imperfect HTTP mapping)",
+          "current_value": 0.0,
+          "historical": {
+            "window_days": 30,
+            "day_scope": "all",
+            "n_observations": 10,
+            "median": 1.0,
+            "mean": 1.5,
+            "std": 1.78,
+            "mad_scaled": 1.483,
+            "p90": 4.1,
+            "max": 5.0,
+            "zero_fraction": 0.4,
+            "trend": "flat"
+          },
+          "delta_vs_median": -1.0,
+          "empirical_exceedance": 1.0,
+          "status": "ok",
+          "method": "robust_z (median/MAD)",
+          "z_score": -0.674,
+          "z_capped": false,
+          "direction": "decrease",
+          "band": "none",
+          "notable": false,
+          "explanation": "Job-site keyword web visits: 0 today vs a typical 1 (median of 10 prior days in the last 30 days; historical max 5). Deviation score -0.7 (robust_z (median/MAD))."
+        }
+      ],
+      "summary": {
+        "n_metrics": 13,
+        "n_scored": 12,
+        "n_insufficient_history": 0,
+        "n_stream_missing": 0,
+        "n_notable_increases": 0,
+        "notable_metrics": [],
+        "max_abs_z": 0.674
+      },
+      "data_completeness": {
+        "logon": true,
+        "device": true,
+        "http": true,
+        "email": true,
+        "file": true
+      },
+      "disclaimer": "Deviations compare this employee with their own history. They are statistical observations, not evidence of intent, and are not combined with the XGBoost score."
+    },
+    "historical_context": {
+      "7d": {
+        "n_observations": 7,
+        "status": "ok",
+        "metrics": {
+          "logon_count": {
+            "mean": 0.71,
+            "median": 1.0,
+            "trend": "increasing"
+          },
+          "after_hours_logon": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "usb_connect": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "http_visits": {
+            "mean": 67.86,
+            "median": 95.0,
+            "trend": "increasing"
+          },
+          "emails_sent": {
+            "mean": 6.43,
+            "median": 9.0,
+            "trend": "increasing"
+          },
+          "external_recipient_count": {
+            "mean": 5.57,
+            "median": 5.0,
+            "trend": "flat"
+          },
+          "removable_media_file_copies": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          }
+        }
+      },
+      "30d": {
+        "n_observations": 10,
+        "status": "ok",
+        "metrics": {
+          "logon_count": {
+            "mean": 0.8,
+            "median": 1.0,
+            "trend": "decreasing"
+          },
+          "after_hours_logon": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "usb_connect": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          },
+          "http_visits": {
+            "mean": 76.0,
+            "median": 95.0,
+            "trend": "decreasing"
+          },
+          "emails_sent": {
+            "mean": 6.9,
+            "median": 9.0,
+            "trend": "flat"
+          },
+          "external_recipient_count": {
+            "mean": 6.1,
+            "median": 6.5,
+            "trend": "flat"
+          },
+          "removable_media_file_copies": {
+            "mean": 0.0,
+            "median": 0.0,
+            "trend": "insufficient_points"
+          }
+        }
+      },
+      "90d": {
+        "n_observations": 10,
+        "status": "insufficient_history",
+        "metrics": {}
+      }
+    },
+    "similar_historical_activity": {
+      "same_employee": [
+        {
+          "memory_id": 8289,
+          "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+          "source_user_id": "JCR0921",
+          "activity_date": "2010-08-10",
+          "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes several cloud-storage site visits. Several emails sent, a few external recipients.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-08-10",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 95,
+              "email": 9,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 1.0
+        },
+        {
+          "memory_id": 8283,
+          "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+          "source_user_id": "JCR0921",
+          "activity_date": "2010-08-04",
+          "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes a few job-search site visits, several cloud-storage site visits. Several emails sent, several external recipients, several attachments.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-08-04",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 95,
+              "email": 9,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.9714
+        },
+        {
+          "memory_id": 8285,
+          "employee_id": "a3f1a900-6abb-4508-973e-18084fc61026",
+          "source_user_id": "JCR0921",
+          "activity_date": "2010-08-06",
+          "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes a few job-search site visits, several cloud-storage site visits. Several emails sent, a few external recipients, several attachments.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-08-06",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 95,
+              "email": 9,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.9705
+        }
+      ],
+      "feedback_cutoff_utc": "2010-08-12T00:00:00+00:00",
+      "reviewed_incidents": [],
+      "historical_patterns": [
+        {
+          "memory_id": 8230,
+          "employee_id": "bd023e77-3401-4837-9d19-2a79302029c2",
+          "source_user_id": "HKB0418",
+          "activity_date": "2010-08-11",
+          "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes several cloud-storage site visits. Several emails sent, a few external recipients.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-08-11",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 95,
+              "email": 9,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 1.0
+        },
+        {
+          "memory_id": 8229,
+          "employee_id": "bd023e77-3401-4837-9d19-2a79302029c2",
+          "source_user_id": "HKB0418",
+          "activity_date": "2010-08-10",
+          "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes a few cloud-storage site visits. Several emails sent, several external recipients.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-08-10",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 95,
+              "email": 9,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.9994
+        },
+        {
+          "memory_id": 8523,
+          "employee_id": "286b0a96-e90f-482a-b4f7-3fe3044df3fd",
+          "source_user_id": "RJB0088",
+          "activity_date": "2010-08-04",
+          "summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes one cloud-storage site visit. Several emails sent, one external recipient.",
+          "evidence_refs": {
+            "daily_activity_date": "2010-08-04",
+            "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+            "event_counts": {
+              "logon": 2,
+              "device": 0,
+              "http": 95,
+              "email": 9,
+              "file": 0
+            }
+          },
+          "review_outcome": null,
+          "reviewed_at": null,
+          "similarity": 0.9897
+        }
+      ]
+    },
+    "activity_summary": "Weekday activity. One logon, all during working hours. Heavy web browsing, all during working hours. Includes several cloud-storage site visits. Several emails sent, a few external recipients.",
+    "evidence_references": {
+      "source": "cert_r4.2 raw logs (ids are the original CERT event ids)",
+      "cap_per_stream": 20,
+      "logon": {
+        "n": 2,
+        "ids": [
+          "{G2J2-G9GI93UO-2038QIVC}",
+          "{L7U5-A3FV29DI-4027SBXD}"
+        ]
+      },
+      "device": {
+        "n": 0,
+        "ids": []
+      },
+      "http": {
+        "n": 95,
+        "ids_after_hours": [],
+        "ids_category_keyword_match": [
+          "{L0A7-J9KL07LS-6886ZMWI}",
+          "{F9Z7-O1AK12OO-2140DLRL}",
+          "{G5Y4-H5SA58EU-6446XETV}",
+          "{F0L7-B6RY79DL-7296HQTP}",
+          "{V8O8-E8HA64ED-9891RMEX}",
+          "{G5Z2-O2RG60FI-2464QJVF}"
+        ]
+      },
+      "email": {
+        "n": 9,
+        "ids_external": [
+          "{L2F2-M5LI18NW-9784ALPC}",
+          "{B7Y3-F5JR55AU-0608KNTD}"
+        ]
+      },
+      "file": {
+        "n": 0,
+        "ids": []
+      }
+    },
+    "data_quality_warnings": [
+      "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days), http_job_sites (60.8% exact match on validated raw r4.2 days), http_cloud_storage (85.4% exact match on validated raw r4.2 days). These feed the XGBoost model; treat their contributions with caution.",
+      "Raw CERT r4.2 and the model's training dataset share provenance; these results are not independent external validation."
+    ],
+    "feature_compatibility": {
+      "feature_extraction_version": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "matches_service_version": true,
+      "imperfect_features": {
+        "http_after_hours": 0.731,
+        "http_job_sites": 0.608,
+        "http_cloud_storage": 0.854
+      },
+      "original_training_definitions": "unavailable; compatibility verified only on 10/15 features exactly and 2 more at 96.9%"
+    },
+    "versions": {
+      "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "threshold": "xgb_fpr_1pct_validation_v1",
+      "baseline": "stat_baseline_v1.0",
+      "ueba": "ueba_v1.0",
+      "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+      "embedding_model": "all-MiniLM-L6-v2_local_norm384"
+    },
+    "separation_note": "XGBoost, Isolation Forest, UEBA deviations and semantic similarity are reported separately and are NOT combined into a risk score. Outputs support human review only; they are not evidence of intent and must not drive employment or disciplinary decisions.",
+    "timing_sec": {
+      "model": 0.0687,
+      "baselines_and_ueba": 0.0332,
+      "semantic_retrieval": 0.0783,
+      "total": 0.1805
+    }
+  },
+  "integrated_analysis_ms_per_day": 205.3
+}

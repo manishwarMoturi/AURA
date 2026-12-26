@@ -1,0 +1,393 @@
+{
+  "train": {
+    "split": "train",
+    "n_records": 721303,
+    "n_unique_users": 2100,
+    "class_distribution": {
+      "0": 720255,
+      "1": 1048
+    },
+    "suspicious_rate": 0.0014529261627915038,
+    "scenario_distribution": {
+      "0": 720255,
+      "1": 116,
+      "2": 881,
+      "3": 12,
+      "4": 39
+    },
+    "date_range": [
+      "2010-01-02",
+      "2011-06-02"
+    ],
+    "missing_values": {},
+    "duplicate_records": 0,
+    "duplicate_records_ignoring_identity": 506979,
+    "feature_summary": {
+      "logon_count": {
+        "mean": 1.4357530746440816,
+        "std": 0.8247245911688859,
+        "min": 0.0,
+        "max": 9.0,
+        "median": 1.0
+      },
+      "logoff_count": {
+        "mean": 1.1775647682042083,
+        "std": 0.6899336689064035,
+        "min": 1.0,
+        "max": 8.0,
+        "median": 1.0
+      },
+      "after_hours_logon": {
+        "mean": 0.4294478187391429,
+        "std": 0.754435331478845,
+        "min": 0.0,
+        "max": 8.0,
+        "median": 0.0
+      },
+      "weekend_logon": {
+        "mean": 0.03690127449906627,
+        "std": 0.2750159682017903,
+        "min": 0.0,
+        "max": 8.0,
+        "median": 0.0
+      },
+      "distinct_pcs": {
+        "mean": 1.1659677001204765,
+        "std": 0.6814505491347775,
+        "min": 1.0,
+        "max": 7.0,
+        "median": 1.0
+      },
+      "usb_connect": {
+        "mean": 0.6110566571884493,
+        "std": 1.8775049632072618,
+        "min": 0.0,
+        "max": 14.0,
+        "median": 0.0
+      },
+      "usb_disconnect": {
+        "mean": 0.607202520993258,
+        "std": 1.8688584063441858,
+        "min": 0.0,
+        "max": 14.0,
+        "median": 0.0
+      },
+      "usb_connect_after_hours": {
+        "mean": 0.04485077699662971,
+        "std": 0.3325533417682255,
+        "min": 0.0,
+        "max": 10.0,
+        "median": 0.0
+      },
+      "http_visits": {
+        "mean": 85.38910970840271,
+        "std": 57.52857701389008,
+        "min": 0.0,
+        "max": 475.0,
+        "median": 95.0
+      },
+      "http_after_hours": {
+        "mean": 4.970187286064248,
+        "std": 8.654730997443018,
+        "min": 0.0,
+        "max": 322.0,
+        "median": 0.0
+      },
+      "http_job_sites": {
+        "mean": 2.7007956434397196,
+        "std": 5.903942938058804,
+        "min": 0.0,
+        "max": 287.0,
+        "median": 0.0
+      },
+      "http_leak_sites": {
+        "mean": 7.070537624271631e-05,
+        "std": 0.008408357450192399,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.0
+      },
+      "http_cloud_storage": {
+        "mean": 1.865393600192984,
+        "std": 4.598043953193484,
+        "min": 0.0,
+        "max": 120.0,
+        "median": 0.0
+      },
+      "day_of_week": {
+        "mean": 2.0578051110282365,
+        "std": 1.4778734275451635,
+        "min": 0.0,
+        "max": 6.0,
+        "median": 2.0
+      },
+      "is_weekend": {
+        "mean": 0.022018485989937654,
+        "std": 0.14674366125506386,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.0
+      }
+    }
+  },
+  "validation": {
+    "split": "validation",
+    "n_records": 154801,
+    "n_unique_users": 450,
+    "class_distribution": {
+      "0": 154621,
+      "1": 180
+    },
+    "suspicious_rate": 0.0011627831861551281,
+    "scenario_distribution": {
+      "0": 154621,
+      "1": 32,
+      "2": 146,
+      "3": 2
+    },
+    "date_range": [
+      "2010-01-02",
+      "2011-06-01"
+    ],
+    "missing_values": {},
+    "duplicate_records": 0,
+    "duplicate_records_ignoring_identity": 92156,
+    "feature_summary": {
+      "logon_count": {
+        "mean": 1.414590345023611,
+        "std": 0.7909411455037021,
+        "min": 0.0,
+        "max": 8.0,
+        "median": 1.0
+      },
+      "logoff_count": {
+        "mean": 1.1637134127040523,
+        "std": 0.6450067152157354,
+        "min": 1.0,
+        "max": 8.0,
+        "median": 1.0
+      },
+      "after_hours_logon": {
+        "mean": 0.41012008966350344,
+        "std": 0.691203991453031,
+        "min": 0.0,
+        "max": 6.0,
+        "median": 0.0
+      },
+      "weekend_logon": {
+        "mean": 0.034928714930782104,
+        "std": 0.28502844998723725,
+        "min": 0.0,
+        "max": 8.0,
+        "median": 0.0
+      },
+      "distinct_pcs": {
+        "mean": 1.1512910123319617,
+        "std": 0.6353230906630278,
+        "min": 1.0,
+        "max": 7.0,
+        "median": 1.0
+      },
+      "usb_connect": {
+        "mean": 0.7154346548148913,
+        "std": 2.0384634926136584,
+        "min": 0.0,
+        "max": 14.0,
+        "median": 0.0
+      },
+      "usb_disconnect": {
+        "mean": 0.7108933404822966,
+        "std": 2.029360269738325,
+        "min": 0.0,
+        "max": 14.0,
+        "median": 0.0
+      },
+      "usb_connect_after_hours": {
+        "mean": 0.055006104611727315,
+        "std": 0.3582240054892027,
+        "min": 0.0,
+        "max": 9.0,
+        "median": 0.0
+      },
+      "http_visits": {
+        "mean": 88.28377723658116,
+        "std": 56.9960542488157,
+        "min": 0.0,
+        "max": 285.0,
+        "median": 95.0
+      },
+      "http_after_hours": {
+        "mean": 5.325921667172692,
+        "std": 9.069870641328201,
+        "min": 0.0,
+        "max": 154.0,
+        "median": 0.0
+      },
+      "http_job_sites": {
+        "mean": 2.975148739349229,
+        "std": 5.827832066635157,
+        "min": 0.0,
+        "max": 100.0,
+        "median": 0.0
+      },
+      "http_leak_sites": {
+        "mean": 9.043869225650997e-05,
+        "std": 0.010166169087553136,
+        "min": 0.0,
+        "max": 2.0,
+        "median": 0.0
+      },
+      "http_cloud_storage": {
+        "mean": 1.8955756099766798,
+        "std": 4.559668277900425,
+        "min": 0.0,
+        "max": 98.0,
+        "median": 0.0
+      },
+      "day_of_week": {
+        "mean": 2.0492309481204902,
+        "std": 1.469319770334543,
+        "min": 0.0,
+        "max": 6.0,
+        "median": 2.0
+      },
+      "is_weekend": {
+        "mean": 0.019702715098739672,
+        "std": 0.13897713080671378,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.0
+      }
+    }
+  },
+  "test": {
+    "split": "test",
+    "n_records": 154303,
+    "n_unique_users": 450,
+    "class_distribution": {
+      "0": 154081,
+      "1": 222
+    },
+    "suspicious_rate": 0.0014387276981004905,
+    "scenario_distribution": {
+      "0": 154081,
+      "1": 12,
+      "2": 202,
+      "3": 8
+    },
+    "date_range": [
+      "2010-01-02",
+      "2011-06-01"
+    ],
+    "missing_values": {},
+    "duplicate_records": 0,
+    "duplicate_records_ignoring_identity": 97497,
+    "feature_summary": {
+      "logon_count": {
+        "mean": 1.4358502427042896,
+        "std": 0.7927061653335804,
+        "min": 0.0,
+        "max": 8.0,
+        "median": 1.0
+      },
+      "logoff_count": {
+        "mean": 1.1612282327628107,
+        "std": 0.6527478776232778,
+        "min": 1.0,
+        "max": 7.0,
+        "median": 1.0
+      },
+      "after_hours_logon": {
+        "mean": 0.39664815330874964,
+        "std": 0.7261904063574987,
+        "min": 0.0,
+        "max": 7.0,
+        "median": 0.0
+      },
+      "weekend_logon": {
+        "mean": 0.03190475881868791,
+        "std": 0.2603875329770666,
+        "min": 0.0,
+        "max": 7.0,
+        "median": 0.0
+      },
+      "distinct_pcs": {
+        "mean": 1.1513386000272192,
+        "std": 0.6440772151797598,
+        "min": 1.0,
+        "max": 7.0,
+        "median": 1.0
+      },
+      "usb_connect": {
+        "mean": 0.6960655333985729,
+        "std": 2.065454446017978,
+        "min": 0.0,
+        "max": 14.0,
+        "median": 0.0
+      },
+      "usb_disconnect": {
+        "mean": 0.6922937337576068,
+        "std": 2.056659585483378,
+        "min": 0.0,
+        "max": 14.0,
+        "median": 0.0
+      },
+      "usb_connect_after_hours": {
+        "mean": 0.05139887105240987,
+        "std": 0.36306368936497846,
+        "min": 0.0,
+        "max": 9.0,
+        "median": 0.0
+      },
+      "http_visits": {
+        "mean": 83.35941621355386,
+        "std": 58.95594203552548,
+        "min": 0.0,
+        "max": 400.0,
+        "median": 95.0
+      },
+      "http_after_hours": {
+        "mean": 4.552639935710906,
+        "std": 7.882741555590385,
+        "min": 0.0,
+        "max": 153.0,
+        "median": 0.0
+      },
+      "http_job_sites": {
+        "mean": 2.6650486380692535,
+        "std": 5.392725838484697,
+        "min": 0.0,
+        "max": 106.0,
+        "median": 0.0
+      },
+      "http_leak_sites": {
+        "mean": 4.53652877779434e-05,
+        "std": 0.0067352448922447985,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.0
+      },
+      "http_cloud_storage": {
+        "mean": 1.5855232885945185,
+        "std": 3.958101865095672,
+        "min": 0.0,
+        "max": 139.0,
+        "median": 0.0
+      },
+      "day_of_week": {
+        "mean": 2.0437256566625406,
+        "std": 1.463980352964537,
+        "min": 0.0,
+        "max": 6.0,
+        "median": 2.0
+      },
+      "is_weekend": {
+        "mean": 0.017990576981652982,
+        "std": 0.13291738267519496,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.0
+      }
+    }
+  }
+}

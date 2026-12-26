@@ -1,0 +1,93 @@
+{
+ "GET /api/v1/dashboard/summary": {
+  "n": 5,
+  "median_ms": 13.7,
+  "p95_ms": 23.3,
+  "max_ms": 7157.9
+ },
+ "dashboard_summary_uncached_ms": 6918.5,
+ "GET /api/v1/employees": {
+  "n": 5,
+  "median_ms": 1253.1,
+  "p95_ms": 1264.4,
+  "max_ms": 1297.0
+ },
+ "GET /api/v1/employees/c3e8e3a4-c171-4c8b-a5d2-804a11a1276e/risk-history": {
+  "n": 5,
+  "median_ms": 1145.9,
+  "p95_ms": 1355.1,
+  "max_ms": 1392.4
+ },
+ "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12": {
+  "n": 5,
+  "median_ms": 2040.3,
+  "p95_ms": 2070.3,
+  "max_ms": 2149.8
+ },
+ "GET /api/v1/detections/25ac89dc-1c56-40f6-94f3-bf126526c12d": {
+  "n": 5,
+  "median_ms": 1348.3,
+  "p95_ms": 1419.0,
+  "max_ms": 1438.2
+ },
+ "GET /api/v1/risk-assessments/9efa7f4e-e668-492f-a63a-b82f10eb0a12/agents": {
+  "n": 5,
+  "median_ms": 1642.8,
+  "p95_ms": 1649.4,
+  "max_ms": 1733.3
+ },
+ "GET /api/v1/alerts": {
+  "n": 5,
+  "median_ms": 1049.5,
+  "p95_ms": 1077.6,
+  "max_ms": 1145.1
+ },
+ "GET /api/v1/alerts/8c12562c-b1b2-4318-b000-a265cc7a1864": {
+  "n": 5,
+  "median_ms": 981.1,
+  "p95_ms": 1018.9,
+  "max_ms": 1029.6
+ },
+ "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930": {
+  "n": 5,
+  "median_ms": 1604.5,
+  "p95_ms": 1667.1,
+  "max_ms": 1740.3
+ },
+ "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/attack-mappings": {
+  "n": 5,
+  "median_ms": 1431.7,
+  "p95_ms": 1433.5,
+  "max_ms": 1434.3
+ },
+ "GET /api/v1/investigations/4620b6f9-1447-5072-b750-0f0ad5902930/recommendations": {
+  "n": 5,
+  "median_ms": 1380.8,
+  "p95_ms": 1413.6,
+  "max_ms": 1491.8
+ },
+ "GET /api/v1/audit-logs": {
+  "n": 5,
+  "median_ms": 819.5,
+  "p95_ms": 822.8,
+  "max_ms": 929.3
+ },
+ "GET /api/v1/frameworks/attack/T1052.001": {
+  "n": 5,
+  "median_ms": 11.1,
+  "p95_ms": 12.3,
+  "max_ms": 58.6
+ },
+ "GET /api/v1/frameworks/nist/sp800_53r5:MP-7": {
+  "n": 5,
+  "median_ms": 8.7,
+  "p95_ms": 10.4,
+  "max_ms": 609.0
+ },
+ "POST /api/v1/investigations": {
+  "cold_ms": 1848.8,
+  "retrospective_ms": 1884.1,
+  "warm_cache_ms": 1599.9,
+  "service_load_sec": 0.22
+ }
+}

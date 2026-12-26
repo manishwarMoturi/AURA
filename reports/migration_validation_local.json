@@ -1,0 +1,3358 @@
+{
+  "environment": "throwaway local PostgreSQL cluster (initdb), removed after run",
+  "postgres_version": "PostgreSQL 17.5 on x86_64-windows, compiled by msvc-19.43.34808, 64-bit",
+  "port": 55432,
+  "shimmed": [
+    "Supabase roles anon/authenticated/service_role",
+    "auth.uid()/auth.role()",
+    "Supabase default privileges for API roles (tables, sequences, functions)",
+    "pgvector type -> real[] with a SQL cosine operator; extension + HNSW index lines skipped"
+  ],
+  "not_validated_locally": [
+    "create extension vector",
+    "HNSW index on extensions.vector",
+    "pgvector <=> operator and vector(384) type",
+    "notify pgrst (no-op locally)",
+    "PostgREST request handling / real JWT claims"
+  ],
+  "pgvector_validated": false,
+  "migration_009": {
+    "sha256_009": "995b0f44d09a2764378a1a1adfd6f2e8e02726e7ef236dd257df389416e22161",
+    "sha256_009_rollback": "09d65c1f6ec1d0a014ba8ccda74dd13c040712693e3fda2a131474c00682a192",
+    "functions_created_by_009": 46,
+    "eligibility_equivalence": {
+      "n_evaluations": 511,
+      "n_cutoffs": 73,
+      "n_days": 7,
+      "mismatches": 0,
+      "status_counts": {
+        "no_alert": 105,
+        "no_effective_decision": 284,
+        "outstanding_review": 12,
+        "eligible": 47,
+        "partially_reviewed": 5,
+        "conflict": 41,
+        "needs_more_information": 17
+      }
+    },
+    "pre_009_privilege_snapshot_md5": "0383bdc4858d38fc1beea61ee148186e",
+    "file": "backend/database/migrations/proposed/009_human_centered_feedback.sql",
+    "executed_byte_identical": true,
+    "harness_transformations_of_009": "none (009 names no pgvector type)",
+    "harness_transformations_of_001_008": "002/003 only: extensions.vector(384) -> real[], create extension vector and HNSW index skipped"
+  },
+  "n_tests": 545,
+  "n_passed": 545,
+  "n_failed": 0,
+  "by_group": {
+    "existing": {
+      "passed": 55,
+      "failed": 0
+    },
+    "new": {
+      "passed": 56,
+      "failed": 0
+    },
+    "004": {
+      "passed": 48,
+      "failed": 0
+    },
+    "005": {
+      "passed": 56,
+      "failed": 0
+    },
+    "006": {
+      "passed": 73,
+      "failed": 0
+    },
+    "007": {
+      "passed": 7,
+      "failed": 0
+    },
+    "008": {
+      "passed": 34,
+      "failed": 0
+    },
+    "009": {
+      "passed": 202,
+      "failed": 0
+    },
+    "009-clean": {
+      "passed": 14,
+      "failed": 0
+    }
+  },
+  "elapsed_sec": 75.0,
+  "results": [
+    {
+      "test": "shim objects (Supabase roles/auth/default privileges/vector stand-in)",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "migration files execute in order 001 -> 002 -> 003 (-> 004)",
+      "group": "existing",
+      "passed": true,
+      "detail": "['001_initial_schema.sql', '002_vector_memory.sql', '003_security_policies.sql', '004_risk_scoring.sql', '005_agent_intelligence.sql', '006_timeline_frameworks.sql', '007_post_assessment_phase.sql', '008_alert_workflow.sql']"
+    },
+    {
+      "test": "apply 001_initial_schema.sql",
+      "group": "existing",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_employees_updated_at\" for relation \"public.employees\" does not exist, skipping\nNOTICE:  trigger \"trg_daf_updated_at\" for relation \"public.daily_activity_features\" does not exist, skipping\nNOTICE:  trigger \"trg_alerts_updated_at\" for relation \"public.alerts\" does not exist, skipping\nNOTICE:  trigger \"trg_alerts_timeline\" for relation \"public.alerts\" does not exist, skipping\nNOTICE:  trigger \"trg_feedback_timeline\" for relation \"public.analyst_feedback\" does not exist, skippi"
+    },
+    {
+      "test": "apply 002_vector_memory.sql",
+      "group": "existing",
+      "passed": true,
+      "detail": "NOTICE:  schema \"extensions\" already exists, skipping\nNOTICE:  trigger \"trg_audit_bm_ins\" for relation \"public.behavioral_memory\" does not exist, skipping"
+    },
+    {
+      "test": "apply 003_security_policies.sql",
+      "group": "existing",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_audit_user_access\" for relation \"public.aura_user_access\" does not exist, skipping\nNOTICE:  function public.match_behavioral_memory(pg_catalog.float4[],text,date,text,text,uuid,pg_catalog.int4) does not exist, skipping\nNOTICE:  policy \"employees_select\" for relation \"public.employees\" does not exist, skipping\nNOTICE:  policy \"daf_select\" for relation \"public.daily_activity_features\" does not exist, skipping\nNOTICE:  policy \"bb_select\" for relation \"public.behavioral_baselin"
+    },
+    {
+      "test": "re-apply 001_initial_schema.sql (idempotency)",
+      "group": "existing",
+      "passed": true,
+      "detail": "NOTICE:  extension \"pgcrypto\" already exists, skipping\nNOTICE:  relation \"employees\" already exists, skipping\nNOTICE:  relation \"daily_activity_features\" already exists, skipping\nNOTICE:  relation \"idx_daf_employee_version_date\" already exists, skipping\nNOTICE:  relation \"behavioral_baselines\" already exists, skipping\nNOTICE:  relation \"idx_bb_employee_date\" already exists, skipping\nNOTICE:  relation \"detection_results\" already exists, skipping\nNOTICE:  relation \"idx_dr_employee_date\" already ex"
+    },
+    {
+      "test": "re-apply 002_vector_memory.sql (idempotency)",
+      "group": "existing",
+      "passed": true,
+      "detail": "NOTICE:  schema \"extensions\" already exists, skipping\nNOTICE:  relation \"behavioral_memory\" already exists, skipping\nNOTICE:  relation \"idx_bm_employee_date\" already exists, skipping"
+    },
+    {
+      "test": "re-apply 003_security_policies.sql (idempotency)",
+      "group": "existing",
+      "passed": true,
+      "detail": "NOTICE:  relation \"aura_user_access\" already exists, skipping\nNOTICE:  function public.match_behavioral_memory(pg_catalog.float4[],text,date,text,text,uuid,pg_catalog.int4) does not exist, skipping\nNOTICE:  policy \"bm_select\" for relation \"public.behavioral_memory\" does not exist, skipping"
+    },
+    {
+      "test": "all 9 tables exist",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='9'"
+    },
+    {
+      "test": "RLS enabled on all 9 tables",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='9'"
+    },
+    {
+      "test": "no policy uses an unconditional `true` qual",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "service_role inserts employees",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "duplicate (source_dataset, source_user_id) rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"employees_source_identity_uq\"\\nDETAIL:  Key (source_dataset, source_user_id)=(cert_r4.2, AAA0001) already exists.'"
+    },
+    {
+      "test": "invalid source_dataset format rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"employees\" violates check constraint \"employees_source_dataset_fmt\"\\nDETAIL:  Failing row contains (9d1e35f6-8247-476a-8564-ce0f8c826890, CERT R4.2!, X, null, null, null, null, null, null, t, 2026-12-18 00:07:43.401386+05:30, 2026-12-18 00:07:43.401386+05:30).'"
+    },
+    {
+      "test": "insert daily features",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "idempotent upsert (ON CONFLICT DO UPDATE) keeps 1 row",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='1:3'"
+    },
+    {
+      "test": "negative activity count rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"daily_activity_features\" violates check constraint \"daf_after_hours_le_logons\"\\nDETAIL:  Failing row contains (5, 11111111-1111-1111-1111-111111111111, 2010-06-03, -1, 1, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 3, 0, null, null, {\"logon\": true}, complete, t, fx1, {}, 2026-12-18 00:07:43.884137+05:30, 2026-12-18 00:07:43.884137+05:30).'"
+    },
+    {
+      "test": "inconsistent is_weekend rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"daily_activity_features\" violates check constraint \"daf_weekend_consistent\"\\nDETAIL:  Failing row contains (6, 11111111-1111-1111-1111-111111111111, 2010-06-05, 1, 1, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 5, 0, null, null, {\"logon\": true}, complete, t, fx1, {}, 2026-12-18 00:07:44.012402+05:30, 2026-12-18 00:07:44.012402+05:30).'"
+    },
+    {
+      "test": "after_hours_logon > logon_count rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"daily_activity_features\" violates check constraint \"daf_after_hours_le_logons\"\\nDETAIL:  Failing row contains (7, 11111111-1111-1111-1111-111111111111, 2010-06-04, 1, 1, 2, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 4, 0, null, null, {\"logon\": true}, complete, t, fx1, {}, 2026-12-18 00:07:44.1431+05:30, 2026-12-18 00:07:44.1431+05:30).'"
+    },
+    {
+      "test": "invalid completeness_status rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"daily_activity_features\" violates check constraint \"daily_activity_features_completeness_status_check\"\\nDETAIL:  Failing row contains (8, 11111111-1111-1111-1111-111111111111, 2010-06-07, 1, 1, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, null, null, {\"logon\": true}, unknown, t, fx1, {}, 2026-12-18 00:07:44.275892+05:30, 2026-12-18 00:07:44.275892+05:30).'"
+    },
+    {
+      "test": "day_of_week inconsistent with activity_date rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"daily_activity_features\" violates check constraint \"daf_dow_matches_date\"\\nDETAIL:  Failing row contains (9, 11111111-1111-1111-1111-111111111111, 2010-06-08, 1, 1, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 4, 0, null, null, {\"logon\": true}, complete, t, fx1, {}, 2026-12-18 00:07:44.384068+05:30, 2026-12-18 00:07:44.384068+05:30).'"
+    },
+    {
+      "test": "[1.3] a second feature_extraction_version for the same day coexists (no overwrite)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='fx1=3,fx2=7'"
+    },
+    {
+      "test": "baseline using current/future history rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"behavioral_baselines\" violates check constraint \"bb_no_future_history\"\\nDETAIL:  Failing row contains (1, 11111111-1111-1111-1111-111111111111, 2010-06-10, 7, all, 2010-06-03, 2010-06-10, 5, 4, ok, null, null, null, null, null, fx1, b1, 2026-12-18 00:07:44.635156+05:30).'"
+    },
+    {
+      "test": "baseline window wider than window_days rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"behavioral_baselines\" violates check constraint \"bb_window_bounds\"\\nDETAIL:  Failing row contains (2, 11111111-1111-1111-1111-111111111111, 2010-06-10, 7, all, 2010-05-01, 2010-06-09, 5, 4, ok, null, null, null, null, null, fx1, b1, 2026-12-18 00:07:44.739512+05:30).'"
+    },
+    {
+      "test": "insufficient-history baseline cannot carry statistics",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"behavioral_baselines\" violates check constraint \"bb_stats_only_when_ok\"\\nDETAIL:  Failing row contains (3, 11111111-1111-1111-1111-111111111111, 2010-06-10, 7, all, 2010-06-03, 2010-06-09, 2, 4, insufficient_history, {\"x\": 1}, null, null, null, null, fx1, b1, 2026-12-18 00:07:44.847549+05:30).'"
+    },
+    {
+      "test": "valid baseline accepted",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "baseline claiming more observations than window days rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"behavioral_baselines\" violates check constraint \"bb_obs_within_window\"\\nDETAIL:  Failing row contains (5, 11111111-1111-1111-1111-111111111111, 2010-06-11, 7, all, 2010-06-04, 2010-06-10, 9, 4, ok, null, null, null, null, null, fx1, b1, 2026-12-18 00:07:45.072501+05:30).'"
+    },
+    {
+      "test": "[1.3] baselines for two extraction versions coexist for the same day/window",
+      "group": "new",
+      "passed": true,
+      "detail": "output='2'"
+    },
+    {
+      "test": "insert behavioral_memory rows",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[1.3] memories with another template / extraction version coexist for the same day",
+      "group": "new",
+      "passed": true,
+      "detail": "output='3'"
+    },
+    {
+      "test": "RPC same_employee excludes future days, other employees and other datasets",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='day one|day two'"
+    },
+    {
+      "test": "RPC historical_patterns stays in source dataset and before date (service_role)",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='3'"
+    },
+    {
+      "test": "RPC date boundary is strict (< before_date)",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.3] RPC filters by summary template version",
+      "group": "new",
+      "passed": true,
+      "detail": "output='day one t2'"
+    },
+    {
+      "test": "[1.3] RPC filters by feature extraction version",
+      "group": "new",
+      "passed": true,
+      "detail": "output='day one fx2'"
+    },
+    {
+      "test": "[1.4] same_employee with an employee from another dataset returns nothing (alternative filter)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "detection: score present but classification not_scored rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"detection_results\" violates check constraint \"dr_score_iff_scored\"\\nDETAIL:  Failing row contains (c6a9d7f4-a82b-485d-8cee-dc0112aced75, 11111111-1111-1111-1111-111111111111, 2010-06-02, null, 0.5, not_scored, null, null, null, null, fx1, m, t, null, [], 2026-12-18 00:07:46.265694+05:30).'"
+    },
+    {
+      "test": "detection: score outside [0,1] rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"detection_results\" violates check constraint \"detection_results_xgboost_score_check\"\\nDETAIL:  Failing row contains (b7a87460-4ab3-4a13-8de4-b0eaa42e55dd, 11111111-1111-1111-1111-111111111111, 2010-06-02, null, 1.5, suspicious, 0.9, null, null, null, fx1, m, t, null, [], 2026-12-18 00:07:46.365116+05:30).'"
+    },
+    {
+      "test": "detection: threshold without score rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"detection_results\" violates check constraint \"dr_threshold_iff_scored\"\\nDETAIL:  Failing row contains (92d14362-0a26-4d1f-9ce7-7f4df271f467, 11111111-1111-1111-1111-111111111111, 2010-06-02, null, null, not_scored, 0.9, null, null, null, fx1, m, t, null, [], 2026-12-18 00:07:46.455929+05:30).'"
+    },
+    {
+      "test": "[1.2] detection referencing ANOTHER employee's daily record rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"detection_results\" violates foreign key constraint \"dr_daily_feature_same_employee_date\"\\nDETAIL:  Key (daily_feature_id, employee_id, activity_date)=(3, 11111111-1111-1111-1111-111111111111, 2010-06-01) is not present in table \"daily_activity_features\".'"
+    },
+    {
+      "test": "[1.2] detection referencing the employee's record for a DIFFERENT date rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"detection_results\" violates foreign key constraint \"dr_daily_feature_same_employee_date\"\\nDETAIL:  Key (daily_feature_id, employee_id, activity_date)=(2, 11111111-1111-1111-1111-111111111111, 2010-06-01) is not present in table \"daily_activity_features\".'"
+    },
+    {
+      "test": "[1.2] detection referencing its own employee/date record accepted",
+      "group": "new",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "detection for second employee",
+      "group": "new",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[1.2] alert whose employee differs from its detection's employee rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"alerts\" violates foreign key constraint \"alerts_detection_same_employee\"\\nDETAIL:  Key (detection_id, employee_id)=(44444444-4444-4444-4444-444444444444, 22222222-2222-2222-2222-222222222222) is not present in table \"detection_results\".'"
+    },
+    {
+      "test": "[1.1] alert created before its activity date rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  alert created_at (2010-05-01 14:30:00+05:30) precedes its activity date (2010-06-02)\\nCONTEXT:  PL/pgSQL function aura_check_alert_timeline() line 6 at RAISE'"
+    },
+    {
+      "test": "replay alert created the morning after the activity day",
+      "group": "new",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[1.1] feedback dated before its alert was created rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  feedback reviewed_at (2010-06-02 17:30:00+05:30) precedes alert creation (2010-06-03 14:30:00+05:30)\\nCONTEXT:  PL/pgSQL function aura_check_feedback_timeline() line 6 at RAISE'"
+    },
+    {
+      "test": "replay feedback: false_positive on 2010-06-05, revised to true_positive on 2010-06-20",
+      "group": "new",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "second alert for the same detection rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"alerts_one_per_detection\"\\nDETAIL:  Key (detection_id)=(44444444-4444-4444-4444-444444444444) already exists.'"
+    },
+    {
+      "test": "alert risk_score outside 0-100 rejected",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"alerts\" violates check constraint \"alerts_risk_score_check\"\\nDETAIL:  Failing row contains (55555555-5555-5555-5555-555555555555, 11111111-1111-1111-1111-111111111111, 44444444-4444-4444-4444-444444444444, open, xgboost_threshold, {}, 150.00, 2010-06-03 14:30:00+05:30, 2026-12-18 00:07:48.204016+05:30).'"
+    },
+    {
+      "test": "[1.1] evaluating 2010-06-05: feedback reviewed later that day is NOT visible",
+      "group": "new",
+      "passed": true,
+      "detail": "output='none'"
+    },
+    {
+      "test": "[1.1] evaluating 2010-06-06: only the 06-05 outcome (false_positive) is visible",
+      "group": "new",
+      "passed": true,
+      "detail": "output='day two:false_positive'"
+    },
+    {
+      "test": "[1.1] a caller-supplied FUTURE cutoff is clamped to the evaluated day",
+      "group": "new",
+      "passed": true,
+      "detail": "output='day two:false_positive'"
+    },
+    {
+      "test": "[1.1] evaluating 2010-06-30: the later revised outcome (true_positive) is used",
+      "group": "new",
+      "passed": true,
+      "detail": "output='day two:true_positive'"
+    },
+    {
+      "test": "[1.1] an earlier caller-supplied cutoff is respected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='none'"
+    },
+    {
+      "test": "[1.1] same_employee scope shows only outcomes available before the cutoff",
+      "group": "new",
+      "passed": true,
+      "detail": "output='day one:-|day two:false_positive'"
+    },
+    {
+      "test": "[1.5] triggers wrote audit rows for employees, daily features, baselines, memory, detections, alerts, feedback",
+      "group": "new",
+      "passed": true,
+      "detail": "output='alerts,analyst_feedback,behavioral_baselines,behavioral_memory,daily_activity_features,detection_results,employees'"
+    },
+    {
+      "test": "[1.5] backend actor header is recorded for service_role",
+      "group": "new",
+      "passed": true,
+      "detail": "output='service_role:analyst:alice'"
+    },
+    {
+      "test": "[1.5] audit entries are transactional (failed or rolled-back operations leave none)",
+      "group": "new",
+      "passed": true,
+      "detail": "before=16 after=16"
+    },
+    {
+      "test": "[1.5] service_role cannot UPDATE audit_logs (no privilege)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table audit_logs'"
+    },
+    {
+      "test": "[1.5] service_role cannot DELETE audit_logs (no privilege)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table audit_logs'"
+    },
+    {
+      "test": "[1.5] service_role cannot TRUNCATE audit_logs (no privilege)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table audit_logs'"
+    },
+    {
+      "test": "[1.5] even the table owner's UPDATE is blocked by the append-only trigger",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  audit_logs is append-only (UPDATE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_audit_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[1.5] even the table owner's DELETE is blocked by the append-only trigger",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  audit_logs is append-only (DELETE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_audit_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[1.5] even the table owner's TRUNCATE is blocked by trigger",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  audit_logs is append-only (TRUNCATE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_audit_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[1.6] service_role has no TRUNCATE on any AURA table",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.6] service_role cannot DELETE daily features, detections, baselines, memory, alerts, feedback or audit",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.6] anon has no privilege of any kind on any AURA table",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.6] anon/PUBLIC cannot EXECUTE any AURA function",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.6] every SECURITY DEFINER function in public has a fixed search_path",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.6] authenticated cannot EXECUTE service-only functions",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[2.3] aura_schema_report() (service_role) lists 9 tables, all with RLS",
+      "group": "new",
+      "passed": true,
+      "detail": "output='9'"
+    },
+    {
+      "test": "[1.4] cross-employee flag on a plain analyst is rejected",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"aura_user_access\" violates check constraint \"aua_cross_requires_senior\"\\nDETAIL:  Failing row contains (aaaaaaaa-0000-0000-0000-000000000001, analyst, {cert_r4.2}, t, 2026-12-18 00:07:51.276281+05:30).'"
+    },
+    {
+      "test": "grant access rows",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[1.5] access-permission changes are audited (5 grants + 2 changes)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='7'"
+    },
+    {
+      "test": "anon denied SELECT on employees",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table employees'"
+    },
+    {
+      "test": "anon denied SELECT on daily_activity_features",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table daily_activity_features'"
+    },
+    {
+      "test": "anon denied SELECT on behavioral_memory",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table behavioral_memory'"
+    },
+    {
+      "test": "anon denied SELECT on detection_results",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table detection_results'"
+    },
+    {
+      "test": "anon denied SELECT on alerts",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table alerts'"
+    },
+    {
+      "test": "anon denied SELECT on audit_logs",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table audit_logs'"
+    },
+    {
+      "test": "anon denied SELECT on aura_user_access",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table aura_user_access'"
+    },
+    {
+      "test": "anon denied INSERT on employees",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table employees'"
+    },
+    {
+      "test": "anon denied EXECUTE match_behavioral_memory",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function match_behavioral_memory'"
+    },
+    {
+      "test": "authenticated user WITHOUT access row sees 0 employees",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "analyst with cert_r4.2 access sees only cert_r4.2 employees",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='3'"
+    },
+    {
+      "test": "analyst scoped to another dataset sees 0 cert_r4.2 daily features",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "authenticated cannot INSERT employees",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table employees'"
+    },
+    {
+      "test": "authenticated cannot UPDATE daily features",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table daily_activity_features'"
+    },
+    {
+      "test": "analyst cannot read audit_logs (0 rows via RLS)",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "analyst cannot insert feedback under another analyst's id",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  new row violates row-level security policy for table \"analyst_feedback\"'"
+    },
+    {
+      "test": "analyst can insert feedback under own id",
+      "group": "existing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "analyst can update alert status",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='under_review'"
+    },
+    {
+      "test": "analyst cannot set alert risk_score (column not granted)",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table alerts'"
+    },
+    {
+      "test": "[1.1] analyst cannot backdate feedback (reviewed_at not granted)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table analyst_feedback'"
+    },
+    {
+      "test": "[1.5] alert status change by an analyst is audited with the analyst's identity",
+      "group": "new",
+      "passed": true,
+      "detail": "output='authenticated:aaaaaaaa-0000-0000-0000-000000000001|under_review'"
+    },
+    {
+      "test": "[1.4] analyst cannot SELECT behavioral_memory directly (RPC only)",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table behavioral_memory'"
+    },
+    {
+      "test": "[1.4] senior analyst cannot SELECT behavioral_memory directly either",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table behavioral_memory'"
+    },
+    {
+      "test": "[1.4] analyst same_employee retrieval through the RPC works",
+      "group": "new",
+      "passed": true,
+      "detail": "output='2'"
+    },
+    {
+      "test": "[1.4] analyst cross-employee retrieval (historical_patterns) is refused",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  cross-employee retrieval (historical_patterns) not permitted\\nCONTEXT:  PL/pgSQL function match_behavioral_memory(real[],text,date,text,text,text,text,uuid,integer,timestamp with time zone) line 18 at RAISE'"
+    },
+    {
+      "test": "[1.4] analyst reviewed_incidents retrieval is refused",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  cross-employee retrieval (reviewed_incidents) not permitted\\nCONTEXT:  PL/pgSQL function match_behavioral_memory(real[],text,date,text,text,text,text,uuid,integer,timestamp with time zone) line 18 at RAISE'"
+    },
+    {
+      "test": "[1.4] analyst using an unauthorised source dataset id is refused",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  not authorised for source dataset cert_r5.2\\nCONTEXT:  PL/pgSQL function match_behavioral_memory(real[],text,date,text,text,text,text,uuid,integer,timestamp with time zone) line 11 at RAISE'"
+    },
+    {
+      "test": "[1.4] senior analyst WITH grant gets historical_patterns",
+      "group": "new",
+      "passed": true,
+      "detail": "output='3'"
+    },
+    {
+      "test": "[1.4] senior analyst granted cert_r5.2 only cannot query cert_r4.2",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  not authorised for source dataset cert_r4.2\\nCONTEXT:  PL/pgSQL function match_behavioral_memory(real[],text,date,text,text,text,text,uuid,integer,timestamp with time zone) line 11 at RAISE'"
+    },
+    {
+      "test": "[1.4] auditor can read audit logs",
+      "group": "new",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[1.4] auditor cannot read employee data",
+      "group": "new",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[1.4] auditor cannot use semantic retrieval",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  not authorised for source dataset cert_r4.2\\nCONTEXT:  PL/pgSQL function match_behavioral_memory(real[],text,date,text,text,text,text,uuid,integer,timestamp with time zone) line 11 at RAISE'"
+    },
+    {
+      "test": "[1.5] authenticated cannot INSERT audit rows directly",
+      "group": "new",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table audit_logs'"
+    },
+    {
+      "test": "authenticated denied aura_storage_usage()",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_storage_usage'"
+    },
+    {
+      "test": "service_role can call aura_storage_usage()",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "authenticated denied direct SELECT on aura_user_access",
+      "group": "existing",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table aura_user_access'"
+    },
+    {
+      "test": "[004] apply 004_risk_scoring.sql onto a database with existing data",
+      "group": "004",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_rsc_immutable\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  trigger \"trg_rsc_no_truncate\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  trigger \"trg_rsc_creator\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  trigger \"trg_alerts_risk_check\" for relation \"public.alerts\" does not exist, skipping\nNOTICE:  trigger \"trg_audit_alerts_risk\" for relation \"public.alerts\" does not exist, skippin"
+    },
+    {
+      "test": "[004] re-apply 004 (idempotency)",
+      "group": "004",
+      "passed": true,
+      "detail": "NOTICE:  relation \"risk_scoring_config\" already exists, skipping\nNOTICE:  relation \"risk_assessments\" already exists, skipping\nNOTICE:  relation \"idx_ra_employee_date\" already exists, skipping\nNOTICE:  relation \"idx_ra_band\" already exists, skipping\nNOTICE:  column \"risk_assessment_id\" of relation \"alerts\" already exists, skipping\nNOTICE:  column \"risk_scoring_version\" of relation \"alerts\" already exists, skipping"
+    },
+    {
+      "test": "[004] RLS enabled on all 11 tables",
+      "group": "004",
+      "passed": true,
+      "detail": "output='11'"
+    },
+    {
+      "test": "[004] no unconditional policies after 004",
+      "group": "004",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[004] existing alert kept its data; risk columns added and NULL",
+      "group": "004",
+      "passed": true,
+      "detail": "output='under_review|null|null'"
+    },
+    {
+      "test": "[004] service_role publishes a scoring configuration; created_by comes from the session",
+      "group": "004",
+      "passed": true,
+      "detail": "service_role:backend"
+    },
+    {
+      "test": "[004] created_by is not client-controlled",
+      "group": "004",
+      "passed": true,
+      "detail": "output='true'"
+    },
+    {
+      "test": "[004] configurations are immutable (UPDATE blocked)",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_scoring_config'"
+    },
+    {
+      "test": "[004] configurations are immutable even for the table owner (UPDATE)",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  risk_scoring_config rows are immutable; publish a new scoring_version instead\\nCONTEXT:  PL/pgSQL function aura_block_config_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[004] configurations cannot be deleted (owner)",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  risk_scoring_config rows are immutable; publish a new scoring_version instead\\nCONTEXT:  PL/pgSQL function aura_block_config_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[004] unordered band thresholds rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_scoring_config\" violates check constraint \"rsc_bands_ordered\"\\nDETAIL:  Failing row contains (risk_bad, weighted_mean_corroboration, {\"xgboost\": {\"weight\": 1}}, {xgboost,ueba}, {isolation_forest}, {}, {}, {}, {}, {\"high\": 70, \"medium\": 80, \"critical\": 90}, daily, {\"half_life_days\": 7}, 7.00, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, {}, service_role:backend, 2026-12-18 00:07:56.261154+05:30).'"
+    },
+    {
+      "test": "[004] configuration publication is audited",
+      "group": "004",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[004] grant an admin access row",
+      "group": "004",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[004] admin may publish a new configuration version",
+      "group": "004",
+      "passed": true,
+      "detail": "output='authenticated:aaaaaaaa-0000-0000-0000-0000000000ad'"
+    },
+    {
+      "test": "[004] analyst may NOT publish configurations",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row violates row-level security policy for table \"risk_scoring_config\"'"
+    },
+    {
+      "test": "[004] analyst can read configurations",
+      "group": "004",
+      "passed": true,
+      "detail": "output='2'"
+    },
+    {
+      "test": "[004] assessment consistent with its detection accepted",
+      "group": "004",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[004] assessment for another employee's detection rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"risk_assessments\" violates foreign key constraint \"ra_detection_consistent\"\\nDETAIL:  Key (detection_id, employee_id, activity_date, feature_extraction_version, model_version)=(44444444-4444-4444-4444-444444444444, 22222222-2222-2222-2222-222222222222, 2010-06-02, fx1, m) is not present in table \"detection_results\".'"
+    },
+    {
+      "test": "[004] assessment with a different date than its detection rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"risk_assessments\" violates foreign key constraint \"ra_detection_consistent\"\\nDETAIL:  Key (detection_id, employee_id, activity_date, feature_extraction_version, model_version)=(44444444-4444-4444-4444-444444444444, 11111111-1111-1111-1111-111111111111, 2010-06-03, fx1, m) is not present in table \"detection_results\".'"
+    },
+    {
+      "test": "[004] assessment with a different extraction version than its detection rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"risk_assessments\" violates foreign key constraint \"ra_detection_consistent\"\\nDETAIL:  Key (detection_id, employee_id, activity_date, feature_extraction_version, model_version)=(44444444-4444-4444-4444-444444444444, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx2, m) is not present in table \"detection_results\".'"
+    },
+    {
+      "test": "[004] duplicate assessment for the same versions rejected (idempotency key)",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"ra_unique\"\\nDETAIL:  Key (employee_id, activity_date, feature_extraction_version, model_version, scoring_version)=(11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v1) already exists.'"
+    },
+    {
+      "test": "[004] a second scoring version coexists for the same day",
+      "group": "004",
+      "passed": true,
+      "detail": "output='2'"
+    },
+    {
+      "test": "[004] not_assessed with a score rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_assessments\" violates check constraint \"ra_not_assessed_has_no_score\"\\nDETAIL:  Failing row contains (ca90cbf1-6772-4ad0-8659-a5ecbc1bdd9e, 11111111-1111-1111-1111-111111111111, 2010-06-01, null, fx1, m, b1, risk_v1, 10.0000, 40.0000, null, not_assessed, 1.0000, [], {}, {}, {}, [], 2026-12-18 00:07:57.149598+05:30).'"
+    },
+    {
+      "test": "[004] incomplete assessment presented as low rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_assessments\" violates check constraint \"ra_incomplete_not_low\"\\nDETAIL:  Failing row contains (91c6cc9d-9cb8-4311-9e41-6ff8cedb2ff7, 11111111-1111-1111-1111-111111111111, 2010-06-01, null, fx1, m, b1, risk_v1, 5.0000, 40.0000, low, incomplete, 0.5000, [], {}, {}, {}, [], 2026-12-18 00:07:57.21139+05:30).'"
+    },
+    {
+      "test": "[004] score outside 0-100 rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_assessments\" violates check constraint \"risk_assessments_daily_score_check\"\\nDETAIL:  Failing row contains (92eaf97e-08f4-4697-b988-59605aa0e1db, 11111111-1111-1111-1111-111111111111, 2010-06-01, null, fx1, m, b1, risk_v1, 120.0000, 40.0000, high, complete, 1.0000, [], {}, {}, {}, [], 2026-12-18 00:07:57.277613+05:30).'"
+    },
+    {
+      "test": "[004] not_assessed without score/band accepted",
+      "group": "004",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[004] assessment inserts are audited",
+      "group": "004",
+      "passed": true,
+      "detail": "output='3'"
+    },
+    {
+      "test": "[004] alert risk_score without a linked assessment rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"alerts\" violates check constraint \"alerts_risk_score_needs_assessment\"\\nDETAIL:  Failing row contains (55555555-5555-5555-5555-555555555555, 11111111-1111-1111-1111-111111111111, 44444444-4444-4444-4444-444444444444, under_review, xgboost_threshold, {}, 72.50, 2010-06-03 14:30:00+05:30, 2026-12-18 00:07:57.627993+05:30, null, null).'"
+    },
+    {
+      "test": "[004] alert risk_score that differs from the assessment's score rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  alerts.risk_score (99.00) must equal the daily score of assessment 552be2c4-21b8-472a-815b-a2a17d63b166 (72.50)\\nCONTEXT:  PL/pgSQL function aura_check_alert_risk() line 7 at RAISE'"
+    },
+    {
+      "test": "[004] alert risk_score populated from its persisted assessment",
+      "group": "004",
+      "passed": true,
+      "detail": "output='72.50|under_review'"
+    },
+    {
+      "test": "[004] risk-score attachment is audited",
+      "group": "004",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[004] a score from another scoring version does not silently replace it",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  alert 55555555-5555-5555-5555-555555555555 already carries a score from scoring version risk_v1; it is not replaced\\nCONTEXT:  PL/pgSQL function aura_check_alert_risk() line 14 at RAISE'"
+    },
+    {
+      "test": "[004] an assessment of another employee cannot be attached",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"alerts\" violates foreign key constraint \"alerts_risk_assessment_same_employee\"\\nDETAIL:  Key (risk_assessment_id, employee_id, risk_scoring_version)=(1553776d-429f-4db7-a459-421558973d02, 22222222-2222-2222-2222-222222222222, risk_v2) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[004] unknown alert_source rejected",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"alerts\" violates check constraint \"alerts_source_known\"\\nDETAIL:  Failing row contains (fb5d9d12-da39-4d17-ae02-ec5dfce3b523, 22222222-2222-2222-2222-222222222222, 66666666-6666-6666-6666-666666666666, open, made_up, {}, null, 2010-06-02 14:30:00+05:30, 2026-12-18 00:07:58.067946+05:30, null, null).'"
+    },
+    {
+      "test": "[004] analyst status change still works and leaves the risk score untouched",
+      "group": "004",
+      "passed": true,
+      "detail": "output='escalated|72.50'"
+    },
+    {
+      "test": "[004] analyst cannot write risk_score / assessment link",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table alerts'"
+    },
+    {
+      "test": "[004] analyst sees assessments of permitted datasets",
+      "group": "004",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[004] analyst of another dataset sees no assessments",
+      "group": "004",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[004] analyst cannot insert assessments",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_assessments'"
+    },
+    {
+      "test": "[004] anon denied SELECT on risk_scoring_config",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_scoring_config'"
+    },
+    {
+      "test": "[004] anon denied SELECT on risk_assessments",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_assessments'"
+    },
+    {
+      "test": "[004] service_role cannot DELETE assessments",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_assessments'"
+    },
+    {
+      "test": "[004] service_role cannot TRUNCATE assessments",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_assessments'"
+    },
+    {
+      "test": "[004] every SECURITY DEFINER function still has a fixed search_path",
+      "group": "004",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[004] anon/PUBLIC cannot EXECUTE any AURA function (incl. 004)",
+      "group": "004",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[004] aura_storage_usage() covers the 11 tables",
+      "group": "004",
+      "passed": true,
+      "detail": "output='11'"
+    },
+    {
+      "test": "[004] aura_risk_schema_report() available to service_role",
+      "group": "004",
+      "passed": true,
+      "detail": "output='true'"
+    },
+    {
+      "test": "[004] authenticated denied aura_risk_schema_report()",
+      "group": "004",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_risk_schema_report'"
+    },
+    {
+      "test": "[005] apply 005_agent_intelligence.sql onto a database with existing data",
+      "group": "005",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_ar_immutable\" for relation \"public.agent_results\" does not exist, skipping\nNOTICE:  trigger \"trg_an_immutable\" for relation \"public.agent_narratives\" does not exist, skipping\nNOTICE:  trigger \"trg_llm_inv_append_only\" for relation \"public.llm_invocations\" does not exist, skipping\nNOTICE:  trigger \"trg_llm_inv_no_truncate\" for relation \"public.llm_invocations\" does not exist, skipping\nNOTICE:  trigger \"trg_ar_no_truncate\" for relation \"public.agent_results\" does not exist, s"
+    },
+    {
+      "test": "[005] re-apply 005 (idempotency)",
+      "group": "005",
+      "passed": true,
+      "detail": "NOTICE:  relation \"agent_results\" already exists, skipping\nNOTICE:  relation \"idx_ar_employee_date\" already exists, skipping\nNOTICE:  relation \"agent_narratives\" already exists, skipping\nNOTICE:  relation \"llm_invocations\" already exists, skipping\nNOTICE:  relation \"idx_llm_inv_time\" already exists, skipping"
+    },
+    {
+      "test": "[005] RLS enabled on all 14 tables",
+      "group": "005",
+      "passed": true,
+      "detail": "output='14'"
+    },
+    {
+      "test": "[005] no unconditional policies after 005",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] agent result consistent with its assessment accepted",
+      "group": "005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[005] agent result for another employee's assessment rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"agent_results\" violates foreign key constraint \"ar_assessment_consistent\"\\nDETAIL:  Key (risk_assessment_id, employee_id, activity_date, feature_extraction_version, model_version, scoring_version)=(552be2c4-21b8-472a-815b-a2a17d63b166, 22222222-2222-2222-2222-222222222222, 2010-06-02, fx1, m, risk_v1) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[005] agent result with another date than its assessment rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"agent_results\" violates foreign key constraint \"ar_assessment_consistent\"\\nDETAIL:  Key (risk_assessment_id, employee_id, activity_date, feature_extraction_version, model_version, scoring_version)=(552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-03, fx1, m, risk_v1) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[005] agent result with another extraction version rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"agent_results\" violates foreign key constraint \"ar_assessment_consistent\"\\nDETAIL:  Key (risk_assessment_id, employee_id, activity_date, feature_extraction_version, model_version, scoring_version)=(552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx2, m, risk_v1) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[005] agent result claiming another scoring version rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"agent_results\" violates foreign key constraint \"ar_assessment_consistent\"\\nDETAIL:  Key (risk_assessment_id, employee_id, activity_date, feature_extraction_version, model_version, scoring_version)=(552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v9) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[005] duplicate (assessment, agent, versions) rejected (idempotency key)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"ar_unique\"\\nDETAIL:  Key (risk_assessment_id, agent_name, agent_version, schema_version)=(552be2c4-21b8-472a-815b-a2a17d63b166, device, agent_v1, schema_v1) already exists.'"
+    },
+    {
+      "test": "[005] a new agent version coexists for the same assessment",
+      "group": "005",
+      "passed": true,
+      "detail": "output='2'"
+    },
+    {
+      "test": "[005] not_available with a signal strength rejected (missing is never zero risk)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_results\" violates check constraint \"ar_signal_only_when_ok\"\\nDETAIL:  Failing row contains (e55b6fe0-ecf2-4ed0-bed6-f3ff29d2c75f, 552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v1, agent, communication, agent_v1, schema_v1, not_available, 0.0000, USB connections above own history, {}, {}, [], [], {}, decision support, null, 2026-12-18 00:08:00.721041+05:30).'"
+    },
+    {
+      "test": "[005] failed agent with a signal strength rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_results\" violates check constraint \"ar_signal_only_when_ok\"\\nDETAIL:  Failing row contains (197fccb8-e9be-420f-9af0-267e07b18e10, 552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v1, agent, file_access, agent_v1, schema_v1, failed, 0.1000, USB connections above own history, {}, {}, [], [], {}, decision support, null, 2026-12-18 00:08:00.791449+05:30).'"
+    },
+    {
+      "test": "[005] insufficient_history without a signal accepted",
+      "group": "005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[005] signal strength outside 0-1 rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_results\" violates check constraint \"agent_results_signal_strength_check\"\\nDETAIL:  Failing row contains (be9e90e5-66b4-4ae7-9af5-49c087809f1b, 552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v1, agent, communication, agent_v1, schema_v1, ok, 1.5000, USB connections above own history, {}, {}, [], [], {}, decision support, null, 2026-12-18 00:08:00.936686+05:30).'"
+    },
+    {
+      "test": "[005] consensus row with a signal rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_results\" violates check constraint \"ar_consensus_has_no_signal\"\\nDETAIL:  Failing row contains (2ca0c34f-f0ee-4dfe-8756-416947ca8698, 552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v1, consensus, consensus, agent_v1, schema_v1, ok, 0.5000, USB connections above own history, {}, {}, [], [], {}, decision support, null, 2026-12-18 00:08:01.004029+05:30).'"
+    },
+    {
+      "test": "[005] result_kind / agent_name mismatch rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_results\" violates check constraint \"ar_kind_matches_name\"\\nDETAIL:  Failing row contains (d5d562b7-05ec-4adb-894e-f030e9d44945, 552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-02, fx1, m, risk_v1, consensus, device, agent_v3, schema_v1, ok, null, USB connections above own history, {}, {}, [], [], {}, decision support, null, 2026-12-18 00:08:01.072057+05:30).'"
+    },
+    {
+      "test": "[005] consensus row accepted",
+      "group": "005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[005] agent results are immutable (service_role UPDATE has no privilege)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table agent_results'"
+    },
+    {
+      "test": "[005] agent results are immutable even for the table owner (trigger)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  agent_results rows are immutable (UPDATE not permitted); store a new agent/schema/prompt version instead\\nCONTEXT:  PL/pgSQL function aura_block_agent_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[005] service_role cannot DELETE agent results",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table agent_results'"
+    },
+    {
+      "test": "[005] service_role cannot TRUNCATE agent results",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table agent_results'"
+    },
+    {
+      "test": "[005] agent result inserts are audited",
+      "group": "005",
+      "passed": true,
+      "detail": "output='4'"
+    },
+    {
+      "test": "[005] validated narrative stored separately from the finding",
+      "group": "005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[005] narrative that failed grounding rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_narratives\" violates check constraint \"an_grounding_passed\"\\nDETAIL:  Failing row contains (2af5e14c-336d-4356-9897-afbacd793396, 763cd1af-84b4-459e-8f81-04b7030c6277, 11111111-1111-1111-1111-111111111111, agent_narrative, groq, openai/gpt-oss-20b, p2, s1, san1, scope1, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, {}, {\"passed\": false}, 2026-12-18 00:08:01.739814+05:30).'"
+    },
+    {
+      "test": "[005] narrative attached to another employee's result rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"agent_narratives\" violates foreign key constraint \"an_result_same_employee\"\\nDETAIL:  Key (agent_result_id, employee_id)=(763cd1af-84b4-459e-8f81-04b7030c6277, 22222222-2222-2222-2222-222222222222) is not present in table \"agent_results\".'"
+    },
+    {
+      "test": "[005] template/unknown provider narratives are not stored",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"agent_narratives\" violates check constraint \"agent_narratives_provider_check\"\\nDETAIL:  Failing row contains (dfd22d13-d998-4d5a-a658-eaa182782c9a, 763cd1af-84b4-459e-8f81-04b7030c6277, 11111111-1111-1111-1111-111111111111, agent_narrative, template, openai/gpt-oss-20b, p4, s1, san1, scope1, bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb, {}, {\"passed\": true}, 2026-12-18 00:08:01.877156+05:30).'"
+    },
+    {
+      "test": "[005] duplicate narrative (same result/provider/model/prompt) rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"an_unique\"\\nDETAIL:  Key (agent_result_id, task, provider, model, prompt_version, schema_version)=(763cd1af-84b4-459e-8f81-04b7030c6277, agent_narrative, groq, openai/gpt-oss-20b, p1, s1) already exists.'"
+    },
+    {
+      "test": "[005] narratives are immutable (owner UPDATE blocked by trigger)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  agent_narratives rows are immutable (UPDATE not permitted); store a new agent/schema/prompt version instead\\nCONTEXT:  PL/pgSQL function aura_block_agent_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[005] invocation metadata insert; actor comes from the session",
+      "group": "005",
+      "passed": true,
+      "detail": "output='service_role:aura-agents'"
+    },
+    {
+      "test": "[005] client cannot set the invocation actor (column not granted)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table llm_invocations'"
+    },
+    {
+      "test": "[005] unknown invocation status rejected",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"llm_invocations\" violates check constraint \"llm_invocations_status_check\"\\nDETAIL:  Failing row contains (2, 2026-12-18 00:08:02.222409+05:30, service_role:backend, agent_narrative, fake, m, p1, s1, san1, scope1, null, 0, made_up, null, null, null, null, null).'"
+    },
+    {
+      "test": "[005] llm_invocations UPDATE blocked (no privilege)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table llm_invocations'"
+    },
+    {
+      "test": "[005] llm_invocations DELETE blocked (no privilege)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table llm_invocations'"
+    },
+    {
+      "test": "[005] llm_invocations append-only even for the owner (UPDATE)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  llm_invocations rows are immutable (UPDATE not permitted); store a new agent/schema/prompt version instead\\nCONTEXT:  PL/pgSQL function aura_block_agent_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[005] llm_invocations append-only even for the owner (DELETE)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  llm_invocations rows are immutable (DELETE not permitted); store a new agent/schema/prompt version instead\\nCONTEXT:  PL/pgSQL function aura_block_agent_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[005] llm_invocations append-only even for the owner (TRUNCATE)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  llm_invocations rows are immutable (TRUNCATE not permitted); store a new agent/schema/prompt version instead\\nCONTEXT:  PL/pgSQL function aura_block_agent_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[005] no prompt/response text column exists on llm_invocations",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] analyst sees agent results of permitted datasets",
+      "group": "005",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[005] analyst of another dataset sees no agent results",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] analyst sees narratives of permitted datasets",
+      "group": "005",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[005] analyst cannot read invocation metadata (0 rows via RLS)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] auditor can read invocation metadata",
+      "group": "005",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[005] auditor cannot read agent results (no dataset access)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] analyst cannot insert agent results",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table agent_results'"
+    },
+    {
+      "test": "[005] anon denied SELECT on agent_results",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table agent_results'"
+    },
+    {
+      "test": "[005] anon denied SELECT on agent_narratives",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table agent_narratives'"
+    },
+    {
+      "test": "[005] anon denied SELECT on llm_invocations",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table llm_invocations'"
+    },
+    {
+      "test": "[005] existing risk assessments unchanged by 005 and agent writes",
+      "group": "005",
+      "passed": true,
+      "detail": "output='77cf26b3c7023b05487f96d2543154e9'"
+    },
+    {
+      "test": "[005] existing alerts (status, risk score, version) unchanged",
+      "group": "005",
+      "passed": true,
+      "detail": "output='62c70b53de1aa8af125237515dd70563'"
+    },
+    {
+      "test": "[005] every SECURITY DEFINER function still has a fixed search_path",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] anon/PUBLIC cannot EXECUTE any AURA function (incl. 005)",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[005] aura_storage_usage() covers the 14 tables",
+      "group": "005",
+      "passed": true,
+      "detail": "output='14'"
+    },
+    {
+      "test": "[005] aura_agent_schema_report() available to service_role",
+      "group": "005",
+      "passed": true,
+      "detail": "output='true'"
+    },
+    {
+      "test": "[005] authenticated denied aura_agent_schema_report()",
+      "group": "005",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_agent_schema_report'"
+    },
+    {
+      "test": "[005] employee erasure still cascades through agent results and narratives",
+      "group": "005",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[006] apply 006_timeline_frameworks.sql onto a database with existing data",
+      "group": "006",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_it_immutable\" for relation \"public.investigation_timelines\" does not exist, skipping\nNOTICE:  trigger \"trg_am_immutable\" for relation \"public.attack_mappings\" does not exist, skipping\nNOTICE:  trigger \"trg_sr_immutable\" for relation \"public.security_recommendations\" does not exist, skipping\nNOTICE:  trigger \"trg_it_no_truncate\" for relation \"public.investigation_timelines\" does not exist, skipping\nNOTICE:  trigger \"trg_am_no_truncate\" for relation \"public.attack_mappings\" d"
+    },
+    {
+      "test": "[006] re-apply 006 (idempotency)",
+      "group": "006",
+      "passed": true,
+      "detail": "NOTICE:  relation \"investigation_timelines\" already exists, skipping\nNOTICE:  relation \"idx_it_employee_date\" already exists, skipping\nNOTICE:  relation \"idx_it_assessment\" already exists, skipping\nNOTICE:  relation \"attack_mappings\" already exists, skipping\nNOTICE:  relation \"idx_am_employee\" already exists, skipping\nNOTICE:  relation \"security_recommendations\" already exists, skipping\nNOTICE:  relation \"idx_sr_employee\" already exists, skipping"
+    },
+    {
+      "test": "[006] RLS enabled on all 17 tables",
+      "group": "006",
+      "passed": true,
+      "detail": "output='17'"
+    },
+    {
+      "test": "[006] no unconditional policies after 006",
+      "group": "006",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[006] detection-time timeline consistent with employee, dataset and assessment accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] duplicate timeline identity rejected (idempotency key)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"it_unique\"\\nDETAIL:  Key (employee_id, activity_date, mode, window_start, window_end, cutoff, normalization_version, builder_version, sequence_rules_version)=(11111111-1111-1111-1111-111111111111, 2010-06-02, detection_time, 2010-05-30, 2010-06-02, 2010-06-03 00:00:00, norm_v2, tb_v1, rules_v1) already exists.'"
+    },
+    {
+      "test": "[006] timeline claiming another source dataset than the employee's rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"investigation_timelines\" violates foreign key constraint \"it_employee_dataset\"\\nDETAIL:  Key (employee_id, source_dataset)=(11111111-1111-1111-1111-111111111111, cert_r5.2) is not present in table \"employees\".'"
+    },
+    {
+      "test": "[006] timeline linked to another employee's assessment rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"investigation_timelines\" violates foreign key constraint \"it_assessment_consistent\"\\nDETAIL:  Key (risk_assessment_id, employee_id, activity_date)=(552be2c4-21b8-472a-815b-a2a17d63b166, 22222222-2222-2222-2222-222222222222, 2010-06-02) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[006] timeline linked to an assessment of another date rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"investigation_timelines\" violates foreign key constraint \"it_assessment_consistent\"\\nDETAIL:  Key (risk_assessment_id, employee_id, activity_date)=(552be2c4-21b8-472a-815b-a2a17d63b166, 11111111-1111-1111-1111-111111111111, 2010-06-01) is not present in table \"risk_assessments\".'"
+    },
+    {
+      "test": "[006] timeline linked to another employee's alert rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"investigation_timelines\" violates foreign key constraint \"it_alert_same_employee\"\\nDETAIL:  Key (alert_id, employee_id)=(55555555-5555-5555-5555-555555555555, 22222222-2222-2222-2222-222222222222) is not present in table \"alerts\".'"
+    },
+    {
+      "test": "[006] detection-time timeline extending past the assessed day rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_detection_time_no_future\"\\nDETAIL:  Failing row contains (a8e1d8cb-7eaf-43f0-82ea-08e46fd30e37, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, detection_time, 2010-05-30, 2010-06-03, 2010-06-04 00:00:00, norm_v2, idx_v1, tb_x5, rules_v1, url_v1, 0000000000000000000000000000000000000000000000000000000000000007, [{\"kind\": \"usb_window\", \"refs\": [\"dev"
+    },
+    {
+      "test": "[006] window longer than 30 days rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_window_span\"\\nDETAIL:  Failing row contains (dc8336e7-f5b2-4aba-9ced-c61d32d38d33, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, retrospective, 2010-05-01, 2010-06-02, 2010-06-03 00:00:00, norm_v2, idx_v1, tb_x6, rules_v1, url_v1, 0000000000000000000000000000000000000000000000000000000000000008, [{\"kind\": \"usb_window\", \"refs\": [\"device:{A1}\"]}], "
+    },
+    {
+      "test": "[006] window not containing the assessed day rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_window_contains_day\"\\nDETAIL:  Failing row contains (d8f445cb-8014-4611-b9d7-2941580263f6, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, retrospective, 2010-06-03, 2010-06-05, 2010-06-06 00:00:00, norm_v2, idx_v1, tb_x7, rules_v1, url_v1, 0000000000000000000000000000000000000000000000000000000000000009, [{\"kind\": \"usb_window\", \"refs\": [\"device:{A"
+    },
+    {
+      "test": "[006] cutoff different from the end of the window rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_cutoff_is_window_end\"\\nDETAIL:  Failing row contains (365c4c2a-efff-4a58-a224-9aef393ea115, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, detection_time, 2010-05-30, 2010-06-02, 2010-06-04 00:00:00, norm_v2, idx_v1, tb_x8, rules_v1, url_v1, 000000000000000000000000000000000000000000000000000000000000000a, [{\"kind\": \"usb_window\", \"refs\": [\"device:"
+    },
+    {
+      "test": "[006] raw URL in stored items rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_no_urls_or_addresses\"\\nDETAIL:  Failing row contains (d18d46f2-3c30-4338-a501-84f334809d09, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, detection_time, 2010-05-30, 2010-06-02, 2010-06-03 00:00:00, norm_v2, idx_v1, tb_x9, rules_v1, url_v1, 000000000000000000000000000000000000000000000000000000000000000b, [{\"url\": \"http://example.org/x\", \"kind\": "
+    },
+    {
+      "test": "[006] email address in stored items rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_no_urls_or_addresses\"\\nDETAIL:  Failing row contains (e8f21b21-b82d-4349-936a-97ff8a391822, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, detection_time, 2010-05-30, 2010-06-02, 2010-06-03 00:00:00, norm_v2, idx_v1, tb_x10, rules_v1, url_v1, 000000000000000000000000000000000000000000000000000000000000000c, [{\"to\": \"someone@example.org\", \"kind\": \""
+    },
+    {
+      "test": "[006] n_items not matching the stored items rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"investigation_timelines\" violates check constraint \"it_items_shape\"\\nDETAIL:  Failing row contains (9ae46543-a64a-45e7-ac20-85aa206e8d34, 11111111-1111-1111-1111-111111111111, cert_r4.2, 2010-06-02, 552be2c4-21b8-472a-815b-a2a17d63b166, null, detection_time, 2010-05-30, 2010-06-02, 2010-06-03 00:00:00, norm_v2, idx_v1, tb_x11, rules_v1, url_v1, 000000000000000000000000000000000000000000000000000000000000000d, [{\"kind\": \"usb_window\", \"refs\": [\"device:{A1}\"]}]"
+    },
+    {
+      "test": "[006] retrospective timeline (+/-3 days) for the same day coexists",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] timeline for an alert of the same employee (no assessment link) accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] candidate ATT&CK mapping citing a pattern accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] duplicate mapping (timeline, technique, rule, versions) rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"am_unique\"\\nDETAIL:  Key (timeline_id, technique_id, mapping_rule_id, mapping_rule_version, mapping_table_version)=(9132a5dd-6142-4afb-8269-54ea0095f846, T1052.001, M-USB-01, 1.0, amt_v1) already exists.'"
+    },
+    {
+      "test": "[006] no_mapping carrying an evidence strength rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"am_strength_status\"\\nDETAIL:  Failing row contains (d8085990-e8ac-42cd-b7b0-7a8c22ac0f80, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1074.001, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-STAGE-01, 1.0, amt_v1, no_mapping, weak, {}, [], [], [], [], https://attack.mitre.org/techniques/T1074/001, assessed_day, f, dec"
+    },
+    {
+      "test": "[006] post-assessment mapping labelled as an assessed-day finding rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"am_post_assessment_phase\"\\nDETAIL:  Failing row contains (23a634a6-7182-4ac4-a298-70e8cfbad85a, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1052.001, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-USB-01, 1.2, amt_v1, candidate_mapping, limited, {P1}, [], [], [], [], https://attack.mitre.org/techniques/T1052/001, asse"
+    },
+    {
+      "test": "[006] post-assessment mapping with phase 'after' accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] candidate mapping without a supporting pattern rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"am_mapping_needs_pattern\"\\nDETAIL:  Failing row contains (26391c57-c202-42a7-9607-79fca6863c86, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1052.001, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-USB-01, 1.1, amt_v1, candidate_mapping, limited, {}, [], [], [], [], https://attack.mitre.org/techniques/T1052/001, assess"
+    },
+    {
+      "test": "[006] context_only mapping without a supporting pattern rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"am_mapping_needs_pattern\"\\nDETAIL:  Failing row contains (53485f12-4c10-4474-8fa4-2cbd8b365b5b, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1567.002, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-CLOUD-01, 1.0, amt_v1, context_only, weak, {}, [], [], [], [], https://attack.mitre.org/techniques/T1567/002, assessed_day"
+    },
+    {
+      "test": "[006] unknown pattern id rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"am_patterns_known\"\\nDETAIL:  Failing row contains (d44a19aa-7d1b-45ba-a2f5-57aa6c7dc8b9, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1052.001, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-USB-01, 1.2, amt_v1, candidate_mapping, limited, {P9}, [], [], [], [], https://attack.mitre.org/techniques/T1052/001, assessed_da"
+    },
+    {
+      "test": "[006] probability-like strength label rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"attack_mappings_evidence_strength_check\"\\nDETAIL:  Failing row contains (5cbc29ce-aebd-4040-9dcc-3898d0cc3311, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1052.001, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-USB-01, 1.3, amt_v1, candidate_mapping, 0.87, {P1}, [], [], [], [], https://attack.mitre.org/techniques/T10"
+    },
+    {
+      "test": "[006] non-ATT&CK reference URL rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"attack_mappings_reference_url_check\"\\nDETAIL:  Failing row contains (958330f7-d81a-4e41-9d30-fae104027000, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, T1052.001, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-USB-01, 1.4, amt_v1, candidate_mapping, limited, {P1}, [], [], [], [], https://example.org/t1052, assessed_day,"
+    },
+    {
+      "test": "[006] malformed technique id rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"attack_mappings\" violates check constraint \"attack_mappings_technique_id_check\"\\nDETAIL:  Failing row contains (e3607c86-6703-4b63-960b-4c63822bd496, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, TA0010, Exfiltration over USB, {exfiltration}, 20.1, 0000000000000000000000000000000000000000000000000000000000000000, M-USB-01, 1.5, amt_v1, candidate_mapping, limited, {P1}, [], [], [], [], https://attack.mitre.org/techniques/T1052/00"
+    },
+    {
+      "test": "[006] mapping attached to another employee's timeline rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"attack_mappings\" violates foreign key constraint \"am_timeline_same_employee\"\\nDETAIL:  Key (timeline_id, employee_id)=(9132a5dd-6142-4afb-8269-54ea0095f846, 22222222-2222-2222-2222-222222222222) is not present in table \"investigation_timelines\".'"
+    },
+    {
+      "test": "[006] no_mapping with strength none accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] NIST recommendation accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] CSF 2.0 outcome identifier accepted",
+      "group": "006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[006] duplicate recommendation rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"sr_unique\"\\nDETAIL:  Key (timeline_id, recommendation_id, framework, control_id, rule_version, kb_version)=(9132a5dd-6142-4afb-8269-54ea0095f846, REC-MEDIA-POLICY, NIST SP 800-53 Rev. 5, MP-7, rules_v1, kb_v1) already exists.'"
+    },
+    {
+      "test": "[006] recommendation proposing termination rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"sr_no_employment_actions\"\\nDETAIL:  Failing row contains (9b19bfb3-7b83-4b05-8a8b-2480818580b4, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r2, kb_v1, NIST SP 800-53 Rev. 5, Rev. 5, MP-7, Media Use, {\"type\": \"evidence\"}, Copies observed., Terminate the employee., https://doi.org/10.6028/NIST.SP.800-53r5, [], organisational review only, 2026-12-18 00:08:07.4"
+    },
+    {
+      "test": "[006] recommendation proposing access revocation rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"sr_no_employment_actions\"\\nDETAIL:  Failing row contains (a248eb0f-2c02-454f-9e76-7f4ae6e35567, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r3, kb_v1, NIST SP 800-53 Rev. 5, Rev. 5, MP-7, Media Use, {\"type\": \"evidence\"}, Copies observed., Revoke the account access automatically., https://doi.org/10.6028/NIST.SP.800-53r5, [], organisational review only, 2026"
+    },
+    {
+      "test": "[006] recommendation proposing surveillance rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"sr_no_employment_actions\"\\nDETAIL:  Failing row contains (09954920-729c-404c-a74b-cec4e39954c5, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r4, kb_v1, NIST SP 800-53 Rev. 5, Rev. 5, MP-7, Media Use, {\"type\": \"evidence\"}, Copies observed., Start covert surveillance., https://doi.org/10.6028/NIST.SP.800-53r5, [], organisational review only, 2026-12-18 00:08:0"
+    },
+    {
+      "test": "[006] malformed control id rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"security_recommendations_control_id_check\"\\nDETAIL:  Failing row contains (c3266462-9b63-429e-931f-2625c0205416, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r5, kb_v1, NIST SP 800-53 Rev. 5, Rev. 5, MP7, Media Use, {\"type\": \"evidence\"}, Copies observed., Review media-use policy., https://doi.org/10.6028/NIST.SP.800-53r5, [], organisational review only, 2026"
+    },
+    {
+      "test": "[006] non-NIST source URL rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"security_recommendations_source_url_check\"\\nDETAIL:  Failing row contains (fde7afbc-2dbc-42ea-beb1-82dae595204a, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r6, kb_v1, NIST SP 800-53 Rev. 5, Rev. 5, MP-7, Media Use, {\"type\": \"evidence\"}, Copies observed., Review media-use policy., https://example.org/nist, [], organisational review only, 2026-12-18 00:08:07"
+    },
+    {
+      "test": "[006] unknown framework rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"security_recommendations_framework_check\"\\nDETAIL:  Failing row contains (a24bfb24-bb97-408b-9584-d2ff6684413c, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r7, kb_v1, ISO 27001, Rev. 5, MP-7, Media Use, {\"type\": \"evidence\"}, Copies observed., Review media-use policy., https://doi.org/10.6028/NIST.SP.800-53r5, [], organisational review only, 2026-12-18 00:08"
+    },
+    {
+      "test": "[006] untyped trigger rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"security_recommendations\" violates check constraint \"sr_trigger_typed\"\\nDETAIL:  Failing row contains (abd4737b-fcd8-4edc-978b-9428ec69a97f, 9132a5dd-6142-4afb-8269-54ea0095f846, 11111111-1111-1111-1111-111111111111, REC-MEDIA-POLICY, r8, kb_v1, NIST SP 800-53 Rev. 5, Rev. 5, MP-7, Media Use, {\"type\": \"score\"}, Copies observed., Review media-use policy., https://doi.org/10.6028/NIST.SP.800-53r5, [], organisational review only, 2026-12-18 00:08:07.810683+05:3"
+    },
+    {
+      "test": "[006] recommendation attached to another employee's timeline rejected",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  insert or update on table \"security_recommendations\" violates foreign key constraint \"sr_timeline_same_employee\"\\nDETAIL:  Key (timeline_id, employee_id)=(9132a5dd-6142-4afb-8269-54ea0095f846, 22222222-2222-2222-2222-222222222222) is not present in table \"investigation_timelines\".'"
+    },
+    {
+      "test": "[006] service_role cannot UPDATE investigation_timelines (no privilege)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table investigation_timelines'"
+    },
+    {
+      "test": "[006] investigation_timelines immutable even for the owner (trigger)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  investigation_timelines rows are immutable; publish a new version instead\\nCONTEXT:  PL/pgSQL function aura_block_timeline_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[006] service_role cannot DELETE investigation_timelines",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table investigation_timelines'"
+    },
+    {
+      "test": "[006] investigation_timelines cannot be truncated even by the owner",
+      "group": "006",
+      "passed": true,
+      "detail": "output='NOTICE:  truncate cascades to table \"attack_mappings\"\\nNOTICE:  truncate cascades to table \"security_recommendations\"\\nERROR:  investigation_timelines rows are immutable; publish a new version instead\\nCONTEXT:  PL/pgSQL function aura_block_timeline_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[006] anon denied SELECT on investigation_timelines",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table investigation_timelines'"
+    },
+    {
+      "test": "[006] service_role cannot UPDATE attack_mappings (no privilege)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table attack_mappings'"
+    },
+    {
+      "test": "[006] attack_mappings immutable even for the owner (trigger)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  attack_mappings rows are immutable; publish a new version instead\\nCONTEXT:  PL/pgSQL function aura_block_timeline_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[006] service_role cannot DELETE attack_mappings",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table attack_mappings'"
+    },
+    {
+      "test": "[006] attack_mappings cannot be truncated even by the owner",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  attack_mappings rows are immutable; publish a new version instead\\nCONTEXT:  PL/pgSQL function aura_block_timeline_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[006] anon denied SELECT on attack_mappings",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table attack_mappings'"
+    },
+    {
+      "test": "[006] service_role cannot UPDATE security_recommendations (no privilege)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table security_recommendations'"
+    },
+    {
+      "test": "[006] security_recommendations immutable even for the owner (trigger)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  security_recommendations rows are immutable; publish a new version instead\\nCONTEXT:  PL/pgSQL function aura_block_timeline_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[006] service_role cannot DELETE security_recommendations",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table security_recommendations'"
+    },
+    {
+      "test": "[006] security_recommendations cannot be truncated even by the owner",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  security_recommendations rows are immutable; publish a new version instead\\nCONTEXT:  PL/pgSQL function aura_block_timeline_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[006] anon denied SELECT on security_recommendations",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table security_recommendations'"
+    },
+    {
+      "test": "[006] inserts into the three tables are audited",
+      "group": "006",
+      "passed": true,
+      "detail": "output='3'"
+    },
+    {
+      "test": "[006] analyst sees timelines of permitted datasets",
+      "group": "006",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[006] analyst sees mappings and recommendations of permitted datasets",
+      "group": "006",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[006] analyst of another dataset sees no timelines, mappings or recommendations",
+      "group": "006",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[006] auditor (no dataset access) sees no timelines",
+      "group": "006",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[006] analyst cannot insert timelines",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table investigation_timelines'"
+    },
+    {
+      "test": "[006] existing risk_assessments unchanged by 006 and timeline writes",
+      "group": "006",
+      "passed": true,
+      "detail": "output='7d50079aa53531616616f50a35fcdb27'"
+    },
+    {
+      "test": "[006] existing alerts unchanged by 006 and timeline writes",
+      "group": "006",
+      "passed": true,
+      "detail": "output='82c2325ca3a5331863cb15004af370c3'"
+    },
+    {
+      "test": "[006] existing agent_results unchanged by 006 and timeline writes",
+      "group": "006",
+      "passed": true,
+      "detail": "output='eea67872f9f6d0bcbb4620c97f7cb35e'"
+    },
+    {
+      "test": "[006] every SECURITY DEFINER function still has a fixed search_path",
+      "group": "006",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[006] anon/PUBLIC cannot EXECUTE any AURA function (incl. 006)",
+      "group": "006",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[006] aura_storage_usage() covers the 17 tables",
+      "group": "006",
+      "passed": true,
+      "detail": "output='17'"
+    },
+    {
+      "test": "[006] aura_timeline_schema_report() available to service_role",
+      "group": "006",
+      "passed": true,
+      "detail": "output='true'"
+    },
+    {
+      "test": "[006] authenticated denied aura_timeline_schema_report()",
+      "group": "006",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_timeline_schema_report'"
+    },
+    {
+      "test": "[006] employee erasure cascades through timelines, mappings and recommendations",
+      "group": "006",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[007] simulate the deployed 006 (constraint absent)",
+      "group": "007",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[007] constraint absent before 007",
+      "group": "007",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[007] apply 007_post_assessment_phase.sql",
+      "group": "007",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[007] constraint present after 007",
+      "group": "007",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[007] re-apply 007 (idempotency)",
+      "group": "007",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[007] still exactly one constraint",
+      "group": "007",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[007] constraint definition",
+      "group": "007",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[008] apply 008_alert_workflow.sql",
+      "group": "008",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_alerts_transition\" for relation \"public.alerts\" does not exist, skipping"
+    },
+    {
+      "test": "[008] re-apply 008 (idempotency)",
+      "group": "008",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[008] service role may set any status (pipeline/repair path)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='open'"
+    },
+    {
+      "test": "[008] analyst: open -> closed_benign refused (must review first)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status transition open -> closed_benign is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] analyst: open -> under_review allowed",
+      "group": "008",
+      "passed": true,
+      "detail": "output='under_review'"
+    },
+    {
+      "test": "[008] analyst: under_review -> closed_benign allowed",
+      "group": "008",
+      "passed": true,
+      "detail": "output='closed_benign'"
+    },
+    {
+      "test": "[008] analyst cannot reopen a closed alert",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status transition closed_benign -> under_review is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] senior analyst may reopen (closed_benign -> under_review)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='under_review'"
+    },
+    {
+      "test": "[008] analyst: under_review -> escalated allowed",
+      "group": "008",
+      "passed": true,
+      "detail": "output='escalated'"
+    },
+    {
+      "test": "[008] analyst: escalated -> open refused",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status transition escalated -> open is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] analyst: escalated -> dismissed refused",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status transition escalated -> dismissed is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] status unchanged after the refused updates",
+      "group": "008",
+      "passed": true,
+      "detail": "output='escalated'"
+    },
+    {
+      "test": "[008] analyst: escalated -> under_review allowed",
+      "group": "008",
+      "passed": true,
+      "detail": "output='under_review'"
+    },
+    {
+      "test": "[008] analyst of another dataset updates 0 rows (RLS)",
+      "group": "008",
+      "passed": true,
+      "detail": "output=''"
+    },
+    {
+      "test": "[008] auditor updates 0 rows (RLS role check)",
+      "group": "008",
+      "passed": true,
+      "detail": "output=''"
+    },
+    {
+      "test": "[008] enforced when PostgREST passes claims as JSON (request.jwt.claims)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='open\\nERROR:  alert status transition open -> closed_policy_violation is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] authenticated cannot EXECUTE the trigger function directly",
+      "group": "008",
+      "passed": true,
+      "detail": "output='f'"
+    },
+    {
+      "test": "[008] trigger function is SECURITY INVOKER (sees the caller's real database role)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='f'"
+    },
+    {
+      "test": "[008] trigger still fires although EXECUTE is revoked from client roles",
+      "group": "008",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[008] service_role WITHOUT a JWT role claim is refused (no implicit bypass)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused: service_role session without a service_role JWT claim\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 31 at RAISE'"
+    },
+    {
+      "test": "[008] service_role with a mismatched claim (authenticated) is refused",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused: service_role session without a service_role JWT claim\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 31 at RAISE'"
+    },
+    {
+      "test": "[008] authenticated with a FORGED service_role claim is still enforced",
+      "group": "008",
+      "passed": true,
+      "detail": "output='open\\nERROR:  alert status transition open -> closed_policy_violation is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] malformed request.jwt.claims JSON: enforced, no crash or bypass",
+      "group": "008",
+      "passed": true,
+      "detail": "output='open\\nERROR:  alert status transition open -> closed_benign is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] authenticated with NO claims at all is refused (no AURA role), even if RLS let it through",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused: no AURA application role for this user\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 46 at RAISE'"
+    },
+    {
+      "test": "[008] authenticated user without an access row is refused (NULL application role)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused: no AURA application role for this user\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 46 at RAISE'"
+    },
+    {
+      "test": "[008] NULL-safety: reopen by a NULL-role user is refused (the old IF NULL path let it through)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused: no AURA application role for this user\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 46 at RAISE'"
+    },
+    {
+      "test": "[008] auditor (unauthorised application role) is refused by the trigger itself",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused for application role auditor\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 50 at RAISE'"
+    },
+    {
+      "test": "[008] analyst cannot reopen even when RLS is opened (role rule is in the trigger)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status transition closed_benign -> under_review is not allowed for role analyst\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 69 at RAISE'"
+    },
+    {
+      "test": "[008] unexpected database role (custom role with grants and a policy) is refused",
+      "group": "008",
+      "passed": true,
+      "detail": "output='ERROR:  alert status change refused for database role t008_other\\nCONTEXT:  PL/pgSQL function aura_check_alert_transition() line 39 at RAISE'"
+    },
+    {
+      "test": "[008] stored function body md5(prosrc) equals the md5 computed from the file (live comparison key)",
+      "group": "008",
+      "passed": true,
+      "detail": "output='34dbd5a7abca69670b03ae1cccb51329'"
+    },
+    {
+      "test": "[008] verify_008_readonly.sql runs and reports SECURITY INVOKER, revoked EXECUTE, matching body md5",
+      "group": "008",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[008] table owner (SQL Editor maintenance) may set any status",
+      "group": "008",
+      "passed": true,
+      "detail": "output='dismissed'"
+    },
+    {
+      "test": "[008] the temporary policies and role were rolled back",
+      "group": "008",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[008] alert left in its prior state (open) by the refused and rolled-back checks",
+      "group": "008",
+      "passed": true,
+      "detail": "output='open'"
+    },
+    {
+      "test": "[009] file names no pgvector type, so it runs byte-identical without pgvector (no harness rewrite)",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] file is one transaction (begin ... commit)",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] sabotage object for the failure test",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] migration fails part-way on a conflicting object",
+      "group": "009",
+      "passed": true,
+      "detail": "output='NOTICE:  trigger \"trg_ad_before_insert\" for relation \"public.alert_decisions\" does not exist, skipping\\nNOTICE:  trigger \"trg_ad_guard\" for relation \"public.alert_decisions\" does not exist, skipping\\nNOTICE:  trigger \"trg_dd_guard\" for relation \"public.decision_disagreements\" does not exist, skipping\\nNOTICE:  relation \"security_action_templates\" already exists, skipping\\nERROR:  column \"template_id\" of relation \"security_action_templates\" does not exist\\nLINE 1: insert into public.secur"
+    },
+    {
+      "test": "[009] failed run left nothing behind (transaction rolled back: no 009 tables, grants unchanged)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='0|true|0'"
+    },
+    {
+      "test": "[009] remove the sabotage object",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] privileges/functions/constraints identical to before the failed run",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] apply 009 (exact file) on the representative 001-008 database",
+      "group": "009",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_ad_before_insert\" for relation \"public.alert_decisions\" does not exist, skipping\nNOTICE:  trigger \"trg_ad_guard\" for relation \"public.alert_decisions\" does not exist, skipping\nNOTICE:  trigger \"trg_dd_guard\" for relation \"public.decision_disagreements\" does not exist, skipping\nNOTICE:  trigger \"trg_sa_guard\" for relation \"public.security_actions\" does not exist, skipping\nNOTICE:  trigger \"trg_rcc_before_insert\" for relation \"public.risk_config_candidates\" does not exist, sk"
+    },
+    {
+      "test": "[009] re-apply 009 (safe rerun)",
+      "group": "009",
+      "passed": true,
+      "detail": "NOTICE:  relation \"alert_decisions\" already exists, skipping\nNOTICE:  relation \"ad_one_outstanding_per_alert\" already exists, skipping\nNOTICE:  relation \"ad_one_effective_per_alert\" already exists, skipping\nNOTICE:  relation \"ad_one_successor\" already exists, skipping\nNOTICE:  relation \"ad_idempotency\" already exists, skipping\nNOTICE:  relation \"idx_ad_alert\" already exists, skipping\nNOTICE:  relation \"idx_ad_state\" already exists, skipping\nNOTICE:  relation \"idx_ad_proposer\" already exists, ski"
+    },
+    {
+      "test": "[009] existing alerts, feedback, assessments, configurations and alert statuses unchanged by 009",
+      "group": "009",
+      "passed": true,
+      "detail": "output='1/3/3/2/55555555-5555-5555-5555-555555555555:open'"
+    },
+    {
+      "test": "[009] 12 new tables, all with RLS",
+      "group": "009",
+      "passed": true,
+      "detail": "output='12'"
+    },
+    {
+      "test": "[009] no CHECK constraint contains a subquery (PostgreSQL would reject it; definitions inspected)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[009] every SECURITY DEFINER function has a fixed search_path",
+      "group": "009",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[009] authenticated holds NO update privilege on any alerts column (table or column level)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='falsefalse'"
+    },
+    {
+      "test": "[009] direct PostgREST-style alert status UPDATE by an analyst is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table alerts'"
+    },
+    {
+      "test": "[009] no INSERT privilege on any analyst_feedback column for authenticated or service_role",
+      "group": "009",
+      "passed": true,
+      "detail": "output='falsefalse'"
+    },
+    {
+      "test": "[009] direct legacy analyst_feedback INSERT by an analyst is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table analyst_feedback'"
+    },
+    {
+      "test": "[009] direct legacy analyst_feedback INSERT by the service role is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table analyst_feedback'"
+    },
+    {
+      "test": "[009] a feedback row without a decision is refused even for the owner (af_decision_required)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"analyst_feedback\" violates check constraint \"af_decision_required\"\\nDETAIL:  Failing row contains (caa7b9ff-8af6-4e7c-802b-0423ba047564, 55555555-5555-5555-5555-555555555555, owner, false_positive, null, 2026-12-18 00:08:15.259115+05:30, null).'"
+    },
+    {
+      "test": "[009] a table-level UPDATE grant would override column revokes: none exists via PUBLIC or role inheritance",
+      "group": "009",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[009] proof that has_any_column_privilege sees table-level grants (inside a rolled-back transaction)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[009] authenticated admin cannot INSERT a scoring configuration (privilege)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_scoring_config'"
+    },
+    {
+      "test": "[009] service role cannot INSERT a scoring configuration (privilege)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_scoring_config'"
+    },
+    {
+      "test": "[009] even the table owner cannot publish a configuration (frozen in Phase 9b)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  scoring configuration publication is frozen in Phase 9b (risk_v1.0 preserved); a separately approved migration is required\\nCONTEXT:  PL/pgSQL function aura_block_config_publication() line 3 at RAISE'"
+    },
+    {
+      "test": "[009] of the functions 009 creates, only the eleven RPCs are executable by authenticated; anon none; service_role only the schema report and the CHECK-constraint validator",
+      "group": "009",
+      "passed": true,
+      "detail": "output='aura_change_alert_status,aura_decide_action,aura_propose_action,aura_request_urgent_review,aura_resolve_disagreement,aura_review_candidate,aura_review_decision,aura_submit_decision,aura_void_stale_decision,aura_withdraw_decision,match_reviewed_incidents|0|aura_config_valid,aura_feedback_schema_report'"
+    },
+    {
+      "test": "[009] authenticated cannot execute helper aura_employee_day_label_at",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_employee_day_label_at'"
+    },
+    {
+      "test": "[009] authenticated cannot execute helper aura_rpc_caller",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_rpc_caller'"
+    },
+    {
+      "test": "[009] authenticated cannot execute helper aura_evidence_snapshot",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_evidence_snapshot'"
+    },
+    {
+      "test": "[009] authenticated cannot execute helper aura_apply_status",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_apply_status'"
+    },
+    {
+      "test": "[009] service role cannot execute the decision RPC (no service bypass of the workflow)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_submit_decision'"
+    },
+    {
+      "test": "[009] anon cannot execute the decision RPC",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for function aura_submit_decision'"
+    },
+    {
+      "test": "[009] auditor write attempt (decision) refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused for application role auditor\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 17 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'analyst\\', \\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 20 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] user without an access row (NULL application role) refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused: no AURA application role for this user\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 14 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'analyst\\', \\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 20 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] missing identity claims refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused: an authenticated user session is required\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 7 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'analyst\\', \\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 20 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] forged service_role claim on an authenticated connection refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused: an authenticated user session is required\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 7 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'analyst\\', \\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 20 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] malformed request.jwt.claims (no per-claim role) refused, no crash",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused: an authenticated user session is required\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 7 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'analyst\\', \\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 20 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] direct INSERT into alert_decisions by an authenticated admin refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table alert_decisions'"
+    },
+    {
+      "test": "[009] direct INSERT into decision_reviews by an authenticated admin refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table decision_reviews'"
+    },
+    {
+      "test": "[009] direct INSERT into security_actions by an authenticated admin refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table security_actions'"
+    },
+    {
+      "test": "[009] direct INSERT into risk_config_candidates by an authenticated admin refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table risk_config_candidates'"
+    },
+    {
+      "test": "[009] service role cannot write decisions directly",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  permission denied for table alert_decisions'"
+    },
+    {
+      "test": "[009] auditor cannot read employee-linked decision tables (SELECT is RLS-scoped; 0 rows)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  division by zero'"
+    },
+    {
+      "test": "[009] fixtures: users (second senior, second admin) and alerts on several employee-days",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] fixture references resolved (assessment, timeline, recommendation, agent result)",
+      "group": "009",
+      "passed": true,
+      "detail": "2|1|3|552be2c4-21b8-472a-815b-a2a17d63b166|9132a5dd-6142-4afb-8269-54ea0095f846|9c311627-25b4-46b3-82cd-14ed99bd87af|31e803cc-752f-49ec-a615-b65443eaa2b3"
+    },
+    {
+      "test": "[009] missing ETag -> AU428",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU428: expected alert updated_at (ETag) is required\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 50 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] stale ETag -> AU412",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: alert changed since it was read\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 70 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] rationale too short refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: a written rationale of 20-4000 characters is required\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 56 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] reason code that does not fit the outcome refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: reason code policy_violation_confirmed is not valid for outcome false_positive\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 53 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] outcome/status combination not allowed (false positive -> closed_policy_violation)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: outcome false_positive cannot lead to status closed_policy_violation\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 60 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] evidence: another employee's detection is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output=\"ERROR:  23514: evidence reference detection:66666666-6666-6666-6666-666666666666 does not exist or does not belong to this alert's context\\nCONTEXT:  PL/pgSQL function aura_evidence_snapshot(alerts,uuid,jsonb) line 80 at RAISE\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 113 at assignment\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\""
+    },
+    {
+      "test": "[009] evidence: an id that does not exist is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output=\"ERROR:  23514: evidence reference agent_result:99999999-9999-9999-9999-999999999999 does not exist or does not belong to this alert's context\\nCONTEXT:  PL/pgSQL function aura_evidence_snapshot(alerts,uuid,jsonb) line 80 at RAISE\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 113 at assignment\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\""
+    },
+    {
+      "test": "[009] evidence: arbitrary strings are refused (typed references only)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: evidence_refs must be an array of up to 50 {type, id} objects of known types\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 22 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] evidence: a timeline of another alert's investigation is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output=\"ERROR:  23514: evidence reference timeline:9132a5dd-6142-4afb-8269-54ea0095f846 does not exist or does not belong to this alert's context\\nCONTEXT:  PL/pgSQL function aura_evidence_snapshot(alerts,uuid,jsonb) line 80 at RAISE\\nPL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 113 at assignment\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\""
+    },
+    {
+      "test": "[009] analyst of another dataset cannot decide (42501)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: alert not found or not authorised\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 67 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] routine false-positive closure by one analyst takes effect (atomic decision + status + feedback)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"effective\", \"replayed\": false, \"decision_id\": \"4be4afc4-72c9-44cf-8654-02f485bf55db\", \"alert_status\": \"closed_benign\", \"content_hash\": \"f0184c578f27944221a5767f14d1ac1b83490ccb1ae6ea2f03bff1dca5a97723\", \"decision_kind\": \"routine\", \"evidence_sha256\": \"3fcd1a9736047a2cf56d16a2ad7ff14df841e60e1fd27864cbfd18262843aaeb\", \"alert_updated_at\": \"2026-12-18T00:08:19.467567+05:30\"}"
+    },
+    {
+      "test": "[009] ... alert closed_benign, decision effective, feedback row linked, two status events logged",
+      "group": "009",
+      "passed": true,
+      "detail": "output='closed_benign|effective|1|open>under_review,under_review>closed_benign'"
+    },
+    {
+      "test": "[009] snapshot binds detection and assessment versions + digests; every reference carries a digest",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"alert\": {\"id\": \"55555555-5555-5555-5555-555555555555\", \"risk_score\": 72.50, \"detection_id\": \"44444444-4444-4444-4444-444444444444\", \"risk_assessment_id\": \"552be2c4-21b8-472a-815b-a2a17d63b166\", \"risk_scoring_version\": \"risk_v1\"}, \"detection\": {\"id\": \"44444444-4444-4444-4444-444444444444\", \"digest\""
+    },
+    {
+      "test": "[009] detection-time and retrospective evidence are kept in separate lists",
+      "group": "009",
+      "passed": true,
+      "detail": "retrospective timeline present=True"
+    },
+    {
+      "test": "[009] content hash = SHA-256 of the canonical jsonb document (recomputed independently)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[009] idempotent replay (same key, same content) returns the same decision",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"effective\", \"replayed\": true, \"decision_id\": \"4be4afc4-72c9-44cf-8654-02f485bf55db\", \"alert_status\": \"closed_benign\", \"content_hash\": \"f0184c578f27944221a5767f14d1ac1b83490ccb1ae6ea2f03bff1dca5a97723\", \"decision_kind\": \"routine\", \"alert_updated_at\": \"2026-12-18T00:08:19.467567+05:30\"}"
+    },
+    {
+      "test": "[009] ... replayed=true, same id",
+      "group": "009",
+      "passed": true,
+      "detail": "{'state': 'effective', 'replayed': True, 'decision_id': '4be4afc4-72c9-44cf-8654-02f485bf55db', 'alert_status': 'closed_benign', 'content_hash': 'f0184c578f27944221a5767f14d1ac1b83490ccb1ae6ea2f03bff1dca5a97723', 'decision_kind': 'routine', 'alert_updated_at': '2026-12-18T00:08:19.467567+05:30'}"
+    },
+    {
+      "test": "[009] same key with different evidence references -> AU409",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: idempotency key reused with different content\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 40 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] revoke the analyst's dataset access",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] revoked user cannot retrieve the decision through an idempotent replay (fresh check)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: not authorised\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 37 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] restore the analyst's access",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] a closed alert takes no new decision until reopened",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: alert is closed_benign; a senior analyst must reopen it before a new decision\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 73 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] analyst cannot reopen",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: reopening or de-escalating requires a senior analyst\\nCONTEXT:  PL/pgSQL function aura_change_alert_status(uuid,timestamp with time zone,text,text) line 24 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] reopening requires a rationale",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: a written rationale of 20-4000 characters is required\\nCONTEXT:  PL/pgSQL function aura_change_alert_status(uuid,timestamp with time zone,text,text) line 27 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] a consequential status cannot be set through the plain status RPC",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: status closed_policy_violation requires a structured decision\\nCONTEXT:  PL/pgSQL function aura_change_alert_status(uuid,timestamp with time zone,text,text) line 9 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] senior reopens with a rationale",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"alert_id\": \"55555555-5555-5555-5555-555555555555\", \"alert_status\": \"under_review\", \"alert_updated_at\": \"2026-12-18T00:08:21.447342+05:30\", \"suspended_decision_id\": \"4be4afc4-72c9-44cf-8654-02f485bf55db\"}"
+    },
+    {
+      "test": "[009] reopening SUSPENDS the previous decision (no longer a learning label; history kept)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='suspended|true|1'"
+    },
+    {
+      "test": "[009] label as of before the reopen is unaffected (historical period preserved)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='0'"
+    },
+    {
+      "test": "[009] consequential decision with insufficient evidence (one reference) refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: a consequential decision needs at least two evidence references, including detection-time risk-assessment, detection or daily-feature evidence\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 115 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] consequential (escalation) decision enters pending_confirmation; status unchanged",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"pending_confirmation\", \"replayed\": false, \"decision_id\": \"9c1cc998-5e67-4b96-ae68-79b2c567abd0\", \"alert_status\": \"under_review\", \"content_hash\": \"cca743637ff8f608fbb553369b4ca0565aff48a2f5b364a5218f92598b4b71ef\", \"decision_kind\": \"two_person\", \"evidence_sha256\": \"b0abced6d2005ac0315f619506e04f0443b977796af18d5012970904df284a8c\", \"alert_updated_at\": \"2026-12-18T00:08:21.447342+05:30\"}"
+    },
+    {
+      "test": "[009] ... pending, alert still under_review",
+      "group": "009",
+      "passed": true,
+      "detail": "{'state': 'pending_confirmation', 'replayed': False, 'decision_id': '9c1cc998-5e67-4b96-ae68-79b2c567abd0', 'alert_status': 'under_review', 'content_hash': 'cca743637ff8f608fbb553369b4ca0565aff48a2f5b364a5218f92598b4b71ef', 'decision_kind': 'two_person', 'evidence_sha256': 'b0abced6d2005ac0315f619506e04f0443b977796af18d5012970904df284a8c', 'alert_updated_at': '2026-12-18T00:08:21.447342+05:30'}"
+    },
+    {
+      "test": "[009] pending decision is not a completed decision and not a label",
+      "group": "009",
+      "passed": true,
+      "detail": "output='outstanding_review|-|-'"
+    },
+    {
+      "test": "[009] analyst may request urgent senior review while confirmation is pending",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"alert_id\": \"55555555-5555-5555-5555-555555555555\", \"request_id\": \"2ec3093f-93df-4c56-8a54-02f9070c2f0b\", \"decision_id\": \"9c1cc998-5e67-4b96-ae68-79b2c567abd0\"}"
+    },
+    {
+      "test": "[009] analyst cannot confirm (senior/admin only)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused for application role analyst\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 17 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 12 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] confirmation bound to the exact content hash (wrong hash -> AU412)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: decision content changed; review the current version\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 39 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] evidence record changes after the proposal (re-ingested daily features)",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] confirmation re-checks evidence: changed record -> stale (AU412), fresh review required",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: evidence or alert status changed since the decision was proposed; a fresh review is required\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 44 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] recovery: a stale pending decision is voided by a senior analyst",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"stale\", \"decision_id\": \"9c1cc998-5e67-4b96-ae68-79b2c567abd0\", \"voided_disagreement_id\": null}"
+    },
+    {
+      "test": "[009] voiding again is refused (no longer pending)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: decision is stale (only pending or disputed decisions can be voided as stale)\\nCONTEXT:  PL/pgSQL function aura_void_stale_decision(uuid,text) line 25 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] fresh proposal on the current evidence",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"pending_confirmation\", \"replayed\": false, \"decision_id\": \"ccf0654a-1c5a-48f4-9074-76457d005c46\", \"alert_status\": \"under_review\", \"content_hash\": \"a91b8ac181880e6ed92562bea37f1fe872f525305100793ded3bbe5664fd5982\", \"decision_kind\": \"two_person\", \"evidence_sha256\": \"d900db243ef64703da39211c453d79516ca67ce74af6eeeb44c897365555e3e9\", \"alert_updated_at\": \"2026-12-18T00:08:21.447342+05:30\"}"
+    },
+    {
+      "test": "[009] a decision that is not stale cannot be voided",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: decision is not stale; review or withdraw it instead\\nCONTEXT:  PL/pgSQL function aura_void_stale_decision(uuid,text) line 39 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] independent reviewer disagrees (records an alternative position)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"verdict\": \"disagree\", \"review_id\": \"0c9dd46a-4144-4240-81d6-c51bd514ce51\", \"decision_id\": \"ccf0654a-1c5a-48f4-9074-76457d005c46\", \"alert_status\": \"under_review\", \"decision_state\": \"disputed\", \"disagreement_id\": \"66559ff1-d760-4847-8449-ab8d8d3f382c\", \"alert_updated_at\": \"2026-12-18T00:08:21.447342+05:30\"}"
+    },
+    {
+      "test": "[009] no new decision while a disagreement is unresolved",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: an unresolved disagreement exists for this alert\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 83 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] reviewer cannot resolve their own disagreement (third person required)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: the resolver must be independent of the proposer and the reviewer\\nCONTEXT:  PL/pgSQL function aura_resolve_disagreement(uuid,text,text,text,text) line 28 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] analyst cannot resolve",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused for application role analyst\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 17 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'senior_analyst\\', \\'admin\\'])\"\\nPL/pgSQL function aura_resolve_disagreement(uuid,text,text,text,text) line 13 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] consequential resolution must match the proposer's or reviewer's position",
+      "group": "009",
+      "passed": true,
+      "detail": "output=\"ERROR:  23514: a consequential resolution must match the proposer's or the reviewer's position\\nCONTEXT:  PL/pgSQL function aura_resolve_disagreement(uuid,text,text,text,text) line 48 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\""
+    },
+    {
+      "test": "[009] third independent senior resolves in favour of the proposer (two people support escalation)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"decision_id\": \"ccf0654a-1c5a-48f4-9074-76457d005c46\", \"alert_status\": \"escalated\", \"resolution_id\": \"5290e222-b0d6-4175-be41-786f49df04f1\", \"disagreement_id\": \"66559ff1-d760-4847-8449-ab8d8d3f382c\", \"alert_updated_at\": \"2026-12-18T00:08:24.164324+05:30\"}"
+    },
+    {
+      "test": "[009] ... alert escalated, decision resolved, label uses the resolution",
+      "group": "009",
+      "passed": true,
+      "detail": "output='escalated|resolved|resolution'"
+    },
+    {
+      "test": "[009] employee-day with a second, unreviewed alert (other detection version) is partially_reviewed",
+      "group": "009",
+      "passed": true,
+      "detail": "output='partially_reviewed|-|-'"
+    },
+    {
+      "test": "[009] second alert of the same employee-day closed as false positive",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"effective\", \"replayed\": false, \"decision_id\": \"3ffb3796-019d-4b96-a178-cd4c5708d3ea\", \"alert_status\": \"closed_benign\", \"content_hash\": \"ae84d00d3598c1e99d15162697774ba6f1db93567917b2eef2f4fd0639561e03\", \"decision_kind\": \"routine\", \"evidence_sha256\": \"9f11dc106ce9b8e947ffc5b799c07d698cb20136def34cbc471f52b3cb79aba5\", \"alert_updated_at\": \"2026-12-18T00:08:24.518601+05:30\"}"
+    },
+    {
+      "test": "[009] conflicting effective outcomes on one employee-day -> conflict (no label, no duplicate sample)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='conflict|-|-'"
+    },
+    {
+      "test": "[009] proposal: confirmed policy violation (two-person)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"pending_confirmation\", \"replayed\": false, \"decision_id\": \"fb264844-449f-4aa4-9be7-b733ed549591\", \"alert_status\": \"under_review\", \"content_hash\": \"ffac57f6e6e63d121695d770f87b56e6d3d9e26a57c95a88469ebc2970145237\", \"decision_kind\": \"two_person\", \"evidence_sha256\": \"c2940fa4d470bda6199d23ab3abcb2d23e3ee23284e5c9983ea502b7d7261677\", \"alert_updated_at\": \"2026-12-18T00:08:24.774112+05:30\"}"
+    },
+    {
+      "test": "[009] concurrent confirmations: exactly one succeeds, the other is refused after waiting (AU409)",
+      "group": "009",
+      "passed": true,
+      "detail": "['{\"verdict\": \"confirm\", \"review_id\": \"2e833f0f-3f1d-4b66-8bb3-889359493899\", \"decision_id\": \"fb264844-449f-4aa4-9be7-b733', 'ERROR:  AU409: decision is confirmed (not pending confirmation)\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,te']"
+    },
+    {
+      "test": "[009] ... one review row, alert closed_policy_violation, feedback attributed to the proposer",
+      "group": "009",
+      "passed": true,
+      "detail": "output='1|closed_policy_violation|aaaaaaaa-0000-0000-0000-000000000001'"
+    },
+    {
+      "test": "[009] duplicate confirmation refused (AU409)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: decision is confirmed (not pending confirmation)\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 36 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] eligible employee-day: label 1 from a confirmation",
+      "group": "009",
+      "passed": true,
+      "detail": "output='eligible|1|confirmation'"
+    },
+    {
+      "test": "[009] senior analyst proposes an escalation",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"pending_confirmation\", \"replayed\": false, \"decision_id\": \"82a4e717-680a-4b03-b896-14804f967f37\", \"alert_status\": \"under_review\", \"content_hash\": \"df2a7c975c77817498f2f5d976ff8400f152260b588ebfc87cbab923b3af889a\", \"decision_kind\": \"two_person\", \"evidence_sha256\": \"a74ea1b55f36b9b9b5fb93fb8278de1b785a6dc9f925074976f5fa4f9bb8f217\", \"alert_updated_at\": \"2026-12-18T00:08:28.228914+05:30\"}"
+    },
+    {
+      "test": "[009] self-confirmation refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: a reviewer cannot review their own decision\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 33 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] only the proposer may withdraw",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: only the proposer may withdraw a decision\\nCONTEXT:  PL/pgSQL function aura_withdraw_decision(uuid,text) line 18 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] proposer withdraws with a rationale",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"withdrawn\", \"decision_id\": \"82a4e717-680a-4b03-b896-14804f967f37\"}"
+    },
+    {
+      "test": "[009] withdrawal rationale preserved; withdrawn decision never effective",
+      "group": "009",
+      "passed": true,
+      "detail": "output='withdrawn|true|Withdrawn: proposal made on the wrong alert context.'"
+    },
+    {
+      "test": "[009] analyst proposes again",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"pending_confirmation\", \"replayed\": false, \"decision_id\": \"bc6b90be-67e0-4002-9f11-e2e897869876\", \"alert_status\": \"under_review\", \"content_hash\": \"fc4777169b11a251bdfa76b83cca6d01aa0e5f29bf76dbafbe71dbae09bffbc1\", \"decision_kind\": \"two_person\", \"evidence_sha256\": \"a74ea1b55f36b9b9b5fb93fb8278de1b785a6dc9f925074976f5fa4f9bb8f217\", \"alert_updated_at\": \"2026-12-18T00:08:28.228914+05:30\"}"
+    },
+    {
+      "test": "[009] proposer edits the pending decision (new record supersedes it)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"pending_confirmation\", \"replayed\": false, \"decision_id\": \"175cb0c8-c44b-4f72-96ea-17825cd598cd\", \"alert_status\": \"under_review\", \"content_hash\": \"a07790656795558d7af4700e148e6c8981b16a47b351b15204ccf809c85d1663\", \"decision_kind\": \"two_person\", \"evidence_sha256\": \"a74ea1b55f36b9b9b5fb93fb8278de1b785a6dc9f925074976f5fa4f9bb8f217\", \"alert_updated_at\": \"2026-12-18T00:08:28.228914+05:30\"}"
+    },
+    {
+      "test": "[009] approval of the superseded version is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: decision is superseded (not pending confirmation)\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 36 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] an earlier approval hash does not carry over to the edited decision",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: decision content changed; review the current version\\nCONTEXT:  PL/pgSQL function aura_review_decision(uuid,text,text,text,text,text,text) line 39 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] another analyst cannot edit someone else's pending decision",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: only the proposer may edit a pending decision\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 90 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] reviewer disagrees with the edited decision",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"verdict\": \"disagree\", \"review_id\": \"69ef6fcd-9a35-4495-9965-2c5970ffc4c5\", \"decision_id\": \"175cb0c8-c44b-4f72-96ea-17825cd598cd\", \"alert_status\": \"under_review\", \"decision_state\": \"disputed\", \"disagreement_id\": \"1f845b46-2c94-4220-873a-65cb1a042d42\", \"alert_updated_at\": \"2026-12-18T00:08:28.228914+05:30\"}"
+    },
+    {
+      "test": "[009] evidence of the disputed decision changes",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] resolution re-checks evidence: stale -> AU412",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: evidence or alert status changed since the decision was proposed; a fresh review is required\\nCONTEXT:  PL/pgSQL function aura_resolve_disagreement(uuid,text,text,text,text) line 55 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] recovery: the stale disputed decision is voided (disagreement voided, opinions preserved)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"stale\", \"decision_id\": \"175cb0c8-c44b-4f72-96ea-17825cd598cd\", \"voided_disagreement_id\": \"1f845b46-2c94-4220-873a-65cb1a042d42\"}"
+    },
+    {
+      "test": "[009] ... decision stale, disagreement voided, both opinions still stored",
+      "group": "009",
+      "passed": true,
+      "detail": "output='stale|voided|1'"
+    },
+    {
+      "test": "[009] a fresh routine needs-more-information record is now possible",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"effective\", \"replayed\": false, \"decision_id\": \"c7db0165-ed67-41ee-a001-c72da9ba4fd6\", \"alert_status\": \"under_review\", \"content_hash\": \"143e5c8d630f488f8e177dcd6aa3a75864c63c93e7783e04443dc27eeac84927\", \"decision_kind\": \"routine\", \"evidence_sha256\": \"4d61681219a8b27cb34ef05958209b0ea33035933b094b03cff4c806ba28d8dc\", \"alert_updated_at\": \"2026-12-18T00:08:28.228914+05:30\"}"
+    },
+    {
+      "test": "[009] needs_more_information is never a positive or negative label",
+      "group": "009",
+      "passed": true,
+      "detail": "output='needs_more_information|-|-'"
+    },
+    {
+      "test": "[009] concurrent submissions on one alert: one wins, the other gets AU412 (no conflicting effective decisions)",
+      "group": "009",
+      "passed": true,
+      "detail": "['{\"state\": \"effective\", \"replayed\": false, \"decision_id\": \"754da971-53a9-40ec-ac5c-166c3a8684d9\", \"alert_status\": \"closed', 'ERROR:  AU412: alert changed since it was read\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time']"
+    },
+    {
+      "test": "[009] concurrent requests with one idempotency key: both succeed, one decision (second is a replay)",
+      "group": "009",
+      "passed": true,
+      "detail": "['{\"state\": \"effective\", \"replayed\": false, \"decision_id\": \"1330fff6-bcf2-4b73-835d-edf3aaa3d7a8\", \"alert_status\": \"closed', '{\"state\": \"effective\", \"replayed\": true, \"decision_id\": \"1330fff6-bcf2-4b73-835d-edf3aaa3d7a8\", \"alert_status\": \"closed_']"
+    },
+    {
+      "test": "[009] senior reopens alert 5",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"alert_id\": \"55555555-5555-5555-5555-555555555505\", \"alert_status\": \"under_review\", \"alert_updated_at\": \"2026-12-18T00:08:34.341494+05:30\", \"suspended_decision_id\": \"754da971-53a9-40ec-ac5c-166c3a8684d9\"}"
+    },
+    {
+      "test": "[009] ambiguous supersession: naming a suspended (not current) decision is refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: supersedes must name the current decision of this alert (none)\\nCONTEXT:  PL/pgSQL function aura_submit_decision(uuid,timestamp with time zone,text,text,text,text,jsonb,uuid,text) line 99 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] senior reopens alert 3 (confirmed violation) for a correction",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"alert_id\": \"55555555-5555-5555-5555-555555555503\", \"alert_status\": \"under_review\", \"alert_updated_at\": \"2026-12-18T00:08:34.628751+05:30\", \"suspended_decision_id\": \"fb264844-449f-4aa4-9be7-b733ed549591\"}"
+    },
+    {
+      "test": "[009] corrected decision: benign_explained",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"state\": \"effective\", \"replayed\": false, \"decision_id\": \"92b49249-3f6f-4761-a1b7-285324d5daf8\", \"alert_status\": \"closed_benign\", \"content_hash\": \"4cd9bfaef5ae276859154c27dc5b8cae013771ad5641dc3fbda9b6df1c9a6f0f\", \"decision_kind\": \"routine\", \"evidence_sha256\": \"c2940fa4d470bda6199d23ab3abcb2d23e3ee23284e5c9983ea502b7d7261677\", \"alert_updated_at\": \"2026-12-18T00:08:34.940839+05:30\"}"
+    },
+    {
+      "test": "[009] label as of the earlier cutoff is still 1 (later correction does not leak backwards)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='eligible|1|confirmation'"
+    },
+    {
+      "test": "[009] label now reflects the correction (0)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='eligible|0|routine'"
+    },
+    {
+      "test": "[009] cutoff boundary: a decision is not visible AT its effective_from, only after",
+      "group": "009",
+      "passed": true,
+      "detail": "output='none|0'"
+    },
+    {
+      "test": "[009] decision content immutable even for the owner",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  alert_decisions content is immutable; submit a correcting decision instead\\nCONTEXT:  PL/pgSQL function aura_decision_guard() line 6 at RAISE'"
+    },
+    {
+      "test": "[009] decision events append-only",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  decision_events rows are immutable (UPDATE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_governance_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[009] alert_decisions cannot be truncated",
+      "group": "009",
+      "passed": true,
+      "detail": "output='NOTICE:  truncate cascades to table \"analyst_feedback\"\\nNOTICE:  truncate cascades to table \"decision_reviews\"\\nNOTICE:  truncate cascades to table \"decision_disagreements\"\\nNOTICE:  truncate cascades to table \"decision_events\"\\nNOTICE:  truncate cascades to table \"urgent_review_requests\"\\nNOTICE:  truncate cascades to table \"decision_resolutions\"\\nERROR:  alert_decisions rows are immutable (TRUNCATE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_governance_mutation() line 3 at R"
+    },
+    {
+      "test": "[009] review rows immutable",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  decision_reviews rows are immutable (UPDATE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_governance_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[009] template that needs a NIST recommendation refused without one",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: template TPL-MEDIA-POLICY-REVIEW must be linked to a NIST recommendation\\nCONTEXT:  PL/pgSQL function aura_propose_action(uuid,text,uuid,text,text) line 40 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] template not applicable to the recommendation refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: template TPL-DLP-REVIEW does not apply to recommendation REC-MEDIA-POLICY\\nCONTEXT:  PL/pgSQL function aura_propose_action(uuid,text,uuid,text,text) line 51 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] recommendation from another alert's investigation refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: recommendation is not part of an investigation of this alert\\nCONTEXT:  PL/pgSQL function aura_propose_action(uuid,text,uuid,text,text) line 48 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] unknown template refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: unknown action template TPL-SUSPEND-ACCOUNT\\nCONTEXT:  PL/pgSQL function aura_propose_action(uuid,text,uuid,text,text) line 37 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] enforcement wording in notes refused (defence in depth behind the template allow-list)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: new row for relation \"security_actions\" violates check constraint \"sa_notes_no_enforcement\"\\nDETAIL:  Failing row contains (742b21f5-cdc1-4c1d-b99c-ea835a0f0d5f, 55555555-5555-5555-5555-555555555555, 11111111-1111-1111-1111-111111111111, TPL-MEDIA-POLICY-REVIEW, action_templates_v1, 9c311627-25b4-46b3-82cd-14ed99bd87af, REC-MEDIA-POLICY, NIST SP 800-53 Rev. 5, MP-7, 9132a5dd-6142-4afb-8269-54ea0095f846, detection_time, Then terminate the employee and disable the account., "
+    },
+    {
+      "test": "[009] analyst proposes an allow-listed advisory action linked to a NIST recommendation",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"status\": \"proposed\", \"replayed\": false, \"action_id\": \"e6607092-2d58-48b8-bf00-48cc9f496b6a\"}"
+    },
+    {
+      "test": "[009] action idempotent replay",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"status\": \"proposed\", \"replayed\": true, \"action_id\": \"e6607092-2d58-48b8-bf00-48cc9f496b6a\"}"
+    },
+    {
+      "test": "[009] ... same action returned",
+      "group": "009",
+      "passed": true,
+      "detail": "{'status': 'proposed', 'replayed': True, 'action_id': 'e6607092-2d58-48b8-bf00-48cc9f496b6a'}"
+    },
+    {
+      "test": "[009] action key reused with different content -> AU409",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: idempotency key reused with different content\\nCONTEXT:  PL/pgSQL function aura_propose_action(uuid,text,uuid,text,text) line 26 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] analyst cannot approve actions",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: only a senior analyst or admin may approve or reject actions\\nCONTEXT:  PL/pgSQL function aura_decide_action(uuid,text,text,text) line 15 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] independent senior approves",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"status\": \"approved\", \"action_id\": \"e6607092-2d58-48b8-bf00-48cc9f496b6a\", \"verification_status\": \"reported_not_verified\"}"
+    },
+    {
+      "test": "[009] stale expected status refused (AU412)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: action is approved (expected proposed)\\nCONTEXT:  PL/pgSQL function aura_decide_action(uuid,text,text,text) line 10 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] proposer reports completion (recorded as reported, not verified)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"status\": \"completed\", \"action_id\": \"e6607092-2d58-48b8-bf00-48cc9f496b6a\", \"verification_status\": \"reported_not_verified\"}"
+    },
+    {
+      "test": "[009] ... verification_status reported_not_verified",
+      "group": "009",
+      "passed": true,
+      "detail": "{'status': 'completed', 'action_id': 'e6607092-2d58-48b8-bf00-48cc9f496b6a', 'verification_status': 'reported_not_verified'}"
+    },
+    {
+      "test": "[009] invalid action transition completed -> approved refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: action status completed -> approved is not allowed\\nCONTEXT:  PL/pgSQL function aura_action_guard() line 13 at RAISE\\nSQL statement \"update public.security_actions set status = p_new_status, decided_by = me.uid,\\n           decision_rationale = btrim(p_rationale), decided_at = now() where id = v.id\"\\nPL/pgSQL function aura_decide_action(uuid,text,text,text) line 23 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] senior proposes an awareness action (no recommendation needed)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"status\": \"proposed\", \"replayed\": false, \"action_id\": \"a7263b24-0da1-463a-9f3b-98ec32b2794d\"}"
+    },
+    {
+      "test": "[009] proposer cannot approve their own action",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: the approver must be independent of the proposer\\nCONTEXT:  PL/pgSQL function aura_decide_action(uuid,text,text,text) line 18 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] real risk_v1.0 content passes aura_config_valid()",
+      "group": "009",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[009] candidate accepted; database hash equals the independently computed Python hash",
+      "group": "009",
+      "passed": true,
+      "detail": "output='56a80d169874303c31cd63c18c845fbb50ec8fe287d59be7dfb84f0151520d14'"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (missing key)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_0, risk_v1, {\"temporal\": {\"gain\": 0.5, \"max_gap_days\": 30, \"evidence_floor\":..., 513b3ad6e1903753e13305240d1fbdfe2a39b250759ef3d93f99cc4a35d37bf9, 513b3ad6e1903753e13305240d1fbdfe2a39b250759ef3d93f99cc4a35d37bf9, [], {}, operational, 120, 2026-12-18 00:08:37.107537+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53b"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (bands out of order)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_1, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., 170207c2a5c8eaf4011983e04262418810d30415b8859117ecf5da71cc0ad743, 170207c2a5c8eaf4011983e04262418810d30415b8859117ecf5da71cc0ad743, [], {}, operational, 120, 2026-12-18 00:08:37.163221+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53b"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (weight > 1)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_2, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., 17f0dea7d59bbf0c6c5ca88748bc694aaa57b15414d10b9e4d19e3b76712cd65, 17f0dea7d59bbf0c6c5ca88748bc694aaa57b15414d10b9e4d19e3b76712cd65, [], {}, operational, 120, 2026-12-18 00:08:37.224113+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53b"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (half-life mismatch)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_3, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., 074f914d403f823ba1386c833d02b43fceb3c555ec3e0174b1a60d69a6d225cb, 074f914d403f823ba1386c833d02b43fceb3c555ec3e0174b1a60d69a6d225cb, [], {}, operational, 120, 2026-12-18 00:08:37.283803+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53b"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (required/optional mismatch)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_4, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., 0c1ee09c18b1a88d2f141a6efb98ef8a8a59ff65eac5d5d3ef6b76be9186c4c5, 0c1ee09c18b1a88d2f141a6efb98ef8a8a59ff65eac5d5d3ef6b76be9186c4c5, [], {}, operational, 120, 2026-12-18 00:08:37.34218+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53be"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (unknown method)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_5, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., 3d8adbb0df8975c8735f72b5eeee2ec8d34d074895913db098c3c9d9b2950f93, 3d8adbb0df8975c8735f72b5eeee2ec8d34d074895913db098c3c9d9b2950f93, [], {}, operational, 120, 2026-12-18 00:08:37.4082+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53bef"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (string where number)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_6, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., d40bf1b4cfb668445e9c49ac4aaaca7cac4c7e480e4fbc1e6ffa3e9d8e6640d5, d40bf1b4cfb668445e9c49ac4aaaca7cac4c7e480e4fbc1e6ffa3e9d8e6640d5, [], {}, operational, 120, 2026-12-18 00:08:37.472373+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53b"
+    },
+    {
+      "test": "[009] invalid candidate configuration refused (coverage 0)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_config_valid\"\\nDETAIL:  Failing row contains (cand_bad_7, risk_v1, {\"coverage\": {\"min_required_coverage\": 0}, \"temporal\": {\"gain\": ..., 684140eb70d2eb361ee08f811fcdfaf4fae5f423d4d6c2f440ae5c040323bcdd, 684140eb70d2eb361ee08f811fcdfaf4fae5f423d4d6c2f440ae5c040323bcdd, [], {}, operational, 120, 2026-12-18 00:08:37.529468+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f1\": 0.4..., 78e53b"
+    },
+    {
+      "test": "[009] supplied hash that does not match the content refused (tamper)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  configuration hash mismatch: the pipeline hash does not match the database hash\\nCONTEXT:  PL/pgSQL function aura_candidate_before_insert() line 11 at RAISE'"
+    },
+    {
+      "test": "[009] same content under a new version (rename) refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  duplicate key value violates unique constraint \"rcc_config_hash_unique\"\\nDETAIL:  Key (config_sha256)=(56a80d169874303c31cd63c18c845fbb50ec8fe287d59be7dfb84f0151520d14) already exists.'"
+    },
+    {
+      "test": "[009] simulated-feedback candidate can never be eligible for review",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  new row for relation \"risk_config_candidates\" violates check constraint \"rcc_simulated_never_eligible\"\\nDETAIL:  Failing row contains (cand_sim_1, risk_v1, {\"coverage\": {\"min_required_coverage\": 0.5}, \"temporal\": {\"gain\"..., 1f842eb342a5264eeb0d5ad10ea5513689a2ff63d6d1f66e1f6fef859cc3eac4, 1f842eb342a5264eeb0d5ad10ea5513689a2ff63d6d1f66e1f6fef859cc3eac4, [], {}, simulated_offline, 120, 2026-12-18 00:08:37.703004+05:30, p1, {\"seeds\": [42], \"baseline\": {\"f1\": 0.4}, \"candidate\": {\"f"
+    },
+    {
+      "test": "[009] simulated candidate stored as research_only",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009] candidates are immutable",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  risk_config_candidates rows are immutable (UPDATE not permitted)\\nCONTEXT:  PL/pgSQL function aura_block_governance_mutation() line 3 at RAISE'"
+    },
+    {
+      "test": "[009] only admins review candidates",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: refused for application role senior_analyst\\nCONTEXT:  PL/pgSQL function aura_rpc_caller(text[]) line 17 at RAISE\\nSQL statement \"select *         from public.aura_rpc_caller(array[\\'admin\\'])\"\\nPL/pgSQL function aura_review_candidate(text,text,text,text) line 4 at SQL statement\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] review bound to the exact configuration hash",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU412: candidate content differs from the reviewed hash\\nCONTEXT:  PL/pgSQL function aura_review_candidate(text,text,text,text) line 10 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] simulated candidate cannot be approved",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  23514: candidate cand_sim_2 is not eligible for approval (research_only, simulated_offline)\\nCONTEXT:  PL/pgSQL function aura_review_candidate(text,text,text,text) line 21 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] admin approves an operational candidate for release consideration (does not activate)",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"decision\": \"approve_for_release_consideration\", \"activated\": false, \"review_id\": \"6d970142-1fa7-4403-8e27-2606cbf218a6\", \"review_status\": \"approved_for_release_consideration\", \"candidate_version\": \"cand_test_1\"}"
+    },
+    {
+      "test": "[009] ... activated=false",
+      "group": "009",
+      "passed": true,
+      "detail": "{'decision': 'approve_for_release_consideration', 'activated': False, 'review_id': '6d970142-1fa7-4403-8e27-2606cbf218a6', 'review_status': 'approved_for_release_consideration', 'candidate_version': 'cand_test_1'}"
+    },
+    {
+      "test": "[009] duplicate review by the same admin refused",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  AU409: you have already reviewed this candidate\\nCONTEXT:  PL/pgSQL function aura_review_candidate(text,text,text,text) line 26 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] conflicting review: second admin rejects -> veto",
+      "group": "009",
+      "passed": true,
+      "detail": "{\"decision\": \"reject\", \"activated\": false, \"review_id\": \"6719c486-9e98-4d50-b9a6-c78643f919fb\", \"review_status\": \"rejected\", \"candidate_version\": \"cand_test_1\"}"
+    },
+    {
+      "test": "[009] ... rejection is a veto (status rejected)",
+      "group": "009",
+      "passed": true,
+      "detail": "{'decision': 'reject', 'activated': False, 'review_id': '6719c486-9e98-4d50-b9a6-c78643f919fb', 'review_status': 'rejected', 'candidate_version': 'cand_test_1'}"
+    },
+    {
+      "test": "[009] no activation path: publishing the candidate content as a configuration is refused (owner)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  scoring configuration publication is frozen in Phase 9b (risk_v1.0 preserved); a separately approved migration is required\\nCONTEXT:  PL/pgSQL function aura_block_config_publication() line 3 at RAISE'"
+    },
+    {
+      "test": "[009] risk_scoring_config unchanged (frozen)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='2'"
+    },
+    {
+      "test": "[009] eligibility: SQL aura_employee_day_label_at == Python mirror on 511 (employee-day, cutoff) evaluations",
+      "group": "009",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "test": "[009] equivalence evaluations cover every status except no_alert-only edge cases",
+      "group": "009",
+      "passed": true,
+      "detail": "{'no_alert': 105, 'no_effective_decision': 284, 'outstanding_review': 12, 'eligible': 47, 'partially_reviewed': 5, 'conflict': 41, 'needs_more_information': 17}"
+    },
+    {
+      "test": "[009] similar incidents at detection time (default cutoff = start of the query day): later reviews invisible (no future feedback leakage)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='none'"
+    },
+    {
+      "test": "[009] with later context requested: only ELIGIBLE employee-days, flagged as later context (06-02 conflict excluded, 06-01 corrected label 0)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='day one:0:true'"
+    },
+    {
+      "test": "[009] analyst cannot run cross-employee retrieval",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: cross-employee retrieval not permitted\\nCONTEXT:  PL/pgSQL function match_reviewed_incidents(bigint,text,integer,timestamp with time zone,boolean) line 23 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] authorised senior may run cross-employee retrieval",
+      "group": "009",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[009] analyst of another dataset cannot query the memory",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: query memory not found or not authorised\\nCONTEXT:  PL/pgSQL function match_reviewed_incidents(bigint,text,integer,timestamp with time zone,boolean) line 18 at RAISE\\nLOCATION:  exec_stmt_raise, pl_exec.c:3925'"
+    },
+    {
+      "test": "[009] legacy 003 retrieval no longer sees pre-009 analyst_feedback rows (bypass closed)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='none'"
+    },
+    {
+      "test": "[009] legacy 003 retrieval now returns only employee-days eligible under the single policy",
+      "group": "009",
+      "passed": true,
+      "detail": "output='day one:benign_explained'"
+    },
+    {
+      "test": "[009] legacy function keeps its signature and grants (body replaced only)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='1|true|false'"
+    },
+    {
+      "test": "[009] service-only schema report shows effective privileges closed and publication frozen",
+      "group": "009",
+      "passed": true,
+      "detail": "output='{\"service_config_insert_any_column\": false, \"service_feedback_insert_any_column\": false, \"authenticated_alerts_update_any_column\": false, \"authenticated_config_insert_any_column\": false, \"authenticated_feedback_insert_any_column\": false}|true'"
+    },
+    {
+      "test": "[009] 008 trigger still enforces transitions for authenticated direct writes (privilege also gone)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='1'"
+    },
+    {
+      "test": "[009] every 009 status change was audited",
+      "group": "009",
+      "passed": true,
+      "detail": "output='t'"
+    },
+    {
+      "test": "[009r4] service_role cannot change the status of an alert whose decision is in force",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  this alert has a decision in force or outstanding; change its status through the review RPCs\\nCONTEXT:  PL/pgSQL function aura_guard_status_maintenance() line 10 at RAISE'"
+    },
+    {
+      "test": "[009r4] ... and the alert and its decision are unchanged (label not silently left in force)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='escalated|suspended,stale,resolved'"
+    },
+    {
+      "test": "[009r4] fixture: alert without any decision",
+      "group": "009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009r4] service_role cannot set closed_benign without a structured decision",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  status closed_benign is set only by a structured human decision (review RPCs)\\nCONTEXT:  PL/pgSQL function aura_guard_status_maintenance() line 5 at RAISE'"
+    },
+    {
+      "test": "[009r4] service_role cannot set closed_policy_violation without a structured decision",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  status closed_policy_violation is set only by a structured human decision (review RPCs)\\nCONTEXT:  PL/pgSQL function aura_guard_status_maintenance() line 5 at RAISE'"
+    },
+    {
+      "test": "[009r4] service_role cannot set dismissed without a structured decision",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  status dismissed is set only by a structured human decision (review RPCs)\\nCONTEXT:  PL/pgSQL function aura_guard_status_maintenance() line 5 at RAISE'"
+    },
+    {
+      "test": "[009r4] service_role cannot escalate without a structured decision",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  status escalated is set only by a structured human decision (review RPCs)\\nCONTEXT:  PL/pgSQL function aura_guard_status_maintenance() line 5 at RAISE'"
+    },
+    {
+      "test": "[009r4] service_role maintenance open -> under_review -> open on an alert without decisions still works and is audited",
+      "group": "009",
+      "passed": true,
+      "detail": "output='open|2'"
+    },
+    {
+      "test": "[009r4] the review RPCs are not affected by the guard (a routine decision closes the alert)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='closed_benign'"
+    },
+    {
+      "test": "[009r4] guard trigger function is not executable by API roles (trigger-only)",
+      "group": "009",
+      "passed": true,
+      "detail": "output='ERROR:  42501: permission denied for function aura_guard_status_maintenance\\nLOCATION:  aclcheck_error, aclchk.c:2845'"
+    },
+    {
+      "test": "[009r4] schema report exposes the guard",
+      "group": "009",
+      "passed": true,
+      "detail": "output='true'"
+    },
+    {
+      "test": "[009] rollback script runs",
+      "group": "009",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_rsc_candidate_release\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  drop cascades to 3 other objects\nDETAIL:  drop cascades to function aura_decision_content(alert_decisions)\ndrop cascades to function aura_decision_outstanding_at(alert_decisions,timestamp with time zone)\ndrop cascades to function aura_decision_event(alert_decisions,text,uuid,text,text,jsonb)"
+    },
+    {
+      "test": "[009] after rollback: no 009 tables, frozen trigger gone, analyst_feedback.decision_id gone",
+      "group": "009",
+      "passed": true,
+      "detail": "output='0|0|0'"
+    },
+    {
+      "test": "[009] after rollback: 003 match_behavioral_memory body restored exactly",
+      "group": "009",
+      "passed": true,
+      "detail": "output='1f052a8c05ea01bbd7bbe2f5515ad3c7'"
+    },
+    {
+      "test": "[009] after rollback: grants, column grants, function privileges, policies, triggers, constraints and columns identical to the pre-009 snapshot",
+      "group": "009",
+      "passed": true,
+      "detail": "pre=0383bdc4858d38fc1beea61ee148186e post=0383bdc4858d38fc1beea61ee148186e"
+    },
+    {
+      "test": "[009] re-apply 009 after rollback",
+      "group": "009",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_ad_before_insert\" for relation \"public.alert_decisions\" does not exist, skipping\nNOTICE:  trigger \"trg_ad_guard\" for relation \"public.alert_decisions\" does not exist, skipping\nNOTICE:  trigger \"trg_dd_guard\" for relation \"public.decision_disagreements\" does not exist, skipping\nNOTICE:  trigger \"trg_sa_guard\" for relation \"public.security_actions\" does not exist, skipping\nNOTICE:  trigger \"trg_rcc_before_insert\" for relation \"public.risk_config_candidates\" does not exist, sk"
+    },
+    {
+      "test": "[009] re-applied: templates seeded, publication frozen, privileges closed",
+      "group": "009",
+      "passed": true,
+      "detail": "output='10|1|false'"
+    },
+    {
+      "test": "[009-clean] create empty database",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "NOTICE:  database \"aura_clean\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] shim objects",
+      "group": "009-clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009-clean] apply 001_initial_schema.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "ping\nNOTICE:  trigger \"trg_audit_detection\" for relation \"public.detection_results\" does not exist, skipping\nNOTICE:  trigger \"trg_audit_alerts\" for relation \"public.alerts\" does not exist, skipping\nNOTICE:  trigger \"trg_audit_feedback\" for relation \"public.analyst_feedback\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 002_vector_memory.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "NOTICE:  schema \"extensions\" already exists, skipping\nNOTICE:  trigger \"trg_audit_bm_ins\" for relation \"public.behavioral_memory\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 003_security_policies.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "ng\nNOTICE:  policy \"feedback_select\" for relation \"public.analyst_feedback\" does not exist, skipping\nNOTICE:  policy \"feedback_insert_own\" for relation \"public.analyst_feedback\" does not exist, skipping\nNOTICE:  policy \"audit_select_auditors\" for relation \"public.audit_logs\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 004_risk_scoring.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": ", skipping\nNOTICE:  policy \"rsc_select\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  policy \"rsc_insert_admin\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  policy \"ra_select\" for relation \"public.risk_assessments\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 005_agent_intelligence.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "oes not exist, skipping\nNOTICE:  policy \"ar_select\" for relation \"public.agent_results\" does not exist, skipping\nNOTICE:  policy \"an_select\" for relation \"public.agent_narratives\" does not exist, skipping\nNOTICE:  policy \"llm_inv_select\" for relation \"public.llm_invocations\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 006_timeline_frameworks.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": ", skipping\nNOTICE:  policy \"it_select\" for relation \"public.investigation_timelines\" does not exist, skipping\nNOTICE:  policy \"am_select\" for relation \"public.attack_mappings\" does not exist, skipping\nNOTICE:  policy \"sr_select\" for relation \"public.security_recommendations\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 007_post_assessment_phase.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "[009-clean] apply 008_alert_workflow.sql",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "NOTICE:  trigger \"trg_alerts_transition\" for relation \"public.alerts\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] apply 009 (exact file) on a clean 001-008 database",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "\" for relation \"public.security_action_templates\" does not exist, skipping\nNOTICE:  policy \"risk_config_candidates_select\" for relation \"public.risk_config_candidates\" does not exist, skipping\nNOTICE:  policy \"candidate_reviews_select\" for relation \"public.candidate_reviews\" does not exist, skipping"
+    },
+    {
+      "test": "[009-clean] re-apply 009 on the clean database",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "ndidate_reviews\" already exists, skipping\nNOTICE:  trigger \"trg_rsc_candidate_release\" for relation \"public.risk_scoring_config\" does not exist, skipping\nNOTICE:  column \"decision_id\" of relation \"analyst_feedback\" already exists, skipping\nNOTICE:  relation \"idx_af_decision\" already exists, skipping"
+    },
+    {
+      "test": "[009-clean] 29 tables (17 + 12), 10 templates, publication frozen",
+      "group": "009-clean",
+      "passed": true,
+      "detail": "29|10|1"
+    },
+    {
+      "test": "[009-clean] drop the clean database",
+      "group": "009-clean",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "suite": "behavioral_memory",
+    "n_tests": 18,
+    "n_pass": 18,
+    "n_fail": 0,
+    "n_blocked": 0,
+    "by_category": {
+      "synthetic_unit": {
+        "pass": 10,
+        "fail": 0,
+        "blocked": 0
+      },
+      "cert_r4.2_records": {
+        "pass": 8,
+        "fail": 0,
+        "blocked": 0
+      }
+    },
+    "elapsed_sec": 32.56,
+    "rss_mb": 380.1
+  },
+  "category_definitions": {
+    "synthetic_unit": "Synthetic unit test (hand-built inputs, no CERT records)",
+    "cert_r4.2_records": "Test on real CERT r4.2 records (bounded subset, LocalRepository backend)",
+    "supabase_live": "Live call to the configured Supabase project",
+    "local_postgres": "Real PostgreSQL 17 (throwaway cluster) running the SQL migrations"
+  },
+  "tests": [
+    {
+      "test": "current-day and future rows never enter the baseline",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "dropped=3"
+    },
+    {
+      "test": "7-day window covers exactly D-7..D-1",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "7"
+    },
+    {
+      "test": "cold start: insufficient history yields no statistics (no fabrication)",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "insufficient_history"
+    },
+    {
+      "test": "missing stream days excluded; observed zero-activity days counted as zeros",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "n=16 missing=4 zf=0.5"
+    },
+    {
+      "test": "zero-variance features flagged explicitly",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "zero_variance"
+    },
+    {
+      "test": "mean/std/median/MAD match numpy reference",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "median=2.0 mad=1.4826"
+    },
+    {
+      "test": "activity trend (least-squares slope) detects an increase",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "2.9999999999999996"
+    },
+    {
+      "test": "minimum-history requirement is configurable",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "default=ok strict=insufficient_history"
+    },
+    {
+      "test": "baseline row whose history reaches the evaluated day is rejected",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "bb_no_future_history: history_end must be < baseline_date"
+    },
+    {
+      "test": "weekend/weekday stratified baselines use only matching days",
+      "category": "synthetic_unit",
+      "status": "pass",
+      "detail": "8"
+    },
+    {
+      "test": "repository-backed baselines equal full-history computation (strictly prior)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "1008 baselines checked, 0 mismatches"
+    },
+    {
+      "test": "mutating the evaluated day and all future days does not change its baseline",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "evaluated 2010-10-07; mutated 15 current/future rows; baselines unchanged=True"
+    },
+    {
+      "test": "repeated ingestion of the same days is idempotent (no duplicate rows)",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "before={'employees': 16, 'daily_activity_features': 960, 'behavioral_baselines': 6720, 'behavioral_memory': 960, 'detection_results': 671, 'alerts': 21, 'analyst_feedback': 0, 'risk_scoring_config': 0, 'risk_assessments': 0, 'agent_results': 0, 'agent_narratives': 0, 'llm_invocations': 0} after={'employees': 16, 'daily_activity_features': 960, 'behavioral_baselines': 6720, 'behavioral_memory': 960, 'detection_results': 671, 'alerts': 21, 'analyst_feedback': 0, 'risk_scoring_config': 0, 'risk_assessments': 0, 'agent_results': 0, 'agent_narratives': 0, 'llm_invocations': 0}"
+    },
+    {
+      "test": "first ingested day of each employee is a cold start with no statistics",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "16 employees' first day checked; failures=[]"
+    },
+    {
+      "test": "30-day baselines become available once enough history exists",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "16/16 employees have an ok 30-day baseline after 20 days"
+    },
+    {
+      "test": "real zero-variance metrics occur and are labelled",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "65771/110880 metric-baselines are zero-variance (handled explicitly)"
+    },
+    {
+      "test": "non-ingested stream on real days is stored as NULL and excluded from baselines",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "http n=3 logon n=13 missing=10"
+    },
+    {
+      "test": "baseline computation latency",
+      "category": "cert_r4.2_records",
+      "status": "pass",
+      "detail": "24.3 ms per employee-day (7 baselines x 21 metrics)"
+    }
+  ],
+  "baseline_build_ms_per_day": 24.29,
+  "baseline_counts": {
+    "rows": 6720,
+    "ok": 5280,
+    "insufficient_history": 1440
+  }
+}

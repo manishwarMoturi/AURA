@@ -1,0 +1,245 @@
+{
+  "grouped_cv_diagnostic": {
+    "random_forest": {
+      "original_cv_method": "StratifiedKFold (NOT user-grouped)",
+      "original_cv_average_precision": 0.1926035861626607,
+      "diagnostic_grouped_cv_method": "StratifiedGroupKFold (user-grouped), same hyperparameters, re-estimated for verification only",
+      "diagnostic_grouped_cv_average_precision": 0.10434046315534146,
+      "diagnostic_grouped_cv_fold_scores": [
+        0.16372346910095473,
+        0.07513939315025034,
+        0.0741585272148193
+      ],
+      "optimism_gap": 0.08826312300731926,
+      "diagnostic_time_sec": 76.5334963798523
+    },
+    "xgboost": {
+      "original_cv_method": "StratifiedKFold (NOT user-grouped)",
+      "original_cv_average_precision": 0.4776981548088897,
+      "diagnostic_grouped_cv_method": "StratifiedGroupKFold (user-grouped), same hyperparameters, re-estimated for verification only",
+      "diagnostic_grouped_cv_average_precision": 0.34013755206649804,
+      "diagnostic_grouped_cv_fold_scores": [
+        0.37996472668721126,
+        0.3674872332294046,
+        0.27296069628287845
+      ],
+      "optimism_gap": 0.13756060274239168,
+      "diagnostic_time_sec": 25.241047620773315
+    },
+    "conclusion": "The original hyperparameter-search CV (train_random_forest.py, train_xgboost.py) used plain StratifiedKFold, which does not group by user. Since the training split contains many rows per user, this CV protocol could let a user's other-day rows leak into the validation fold within a CV iteration, inflating the CV score used only for hyperparameter selection. The final train/validation/test split used for all reported results is separately confirmed user-disjoint (0 overlap) and is unaffected by this — only the internal 3-fold CV estimate used to pick hyperparameters is implicated. The diagnostic re-run above re-estimates CV score under grouping, using the same already-chosen hyperparameters; it does not change which hyperparameters were selected or retrain the deployed models."
+  },
+  "additional_thresholds": {
+    "random_forest": {
+      "fpr_0.1pct": {
+        "threshold_value": 0.9681692686968194,
+        "validation_f1": 0.08284023668639054,
+        "test_precision": 0.42727272727272725,
+        "test_recall": 0.21171171171171171,
+        "test_f1": 0.28313253012048195
+      },
+      "fpr_0.5pct": {
+        "threshold_value": 0.9555004888763434,
+        "validation_f1": 0.08056394763343404,
+        "test_precision": 0.14951456310679612,
+        "test_recall": 0.34684684684684686,
+        "test_f1": 0.208955223880597
+      },
+      "max_val_f1": {
+        "threshold_value": 0.971947316555455,
+        "validation_f1": 0.10572687224669604,
+        "test_precision": 0.7037037037037037,
+        "test_recall": 0.17117117117117117,
+        "test_f1": 0.2753623188405797
+      }
+    },
+    "xgboost": {
+      "fpr_0.1pct": {
+        "threshold_value": 0.978933572769165,
+        "validation_f1": 0.3341645885286783,
+        "test_precision": 0.504950495049505,
+        "test_recall": 0.4594594594594595,
+        "test_f1": 0.4811320754716981
+      },
+      "fpr_0.5pct": {
+        "threshold_value": 0.9572125673294067,
+        "validation_f1": 0.1575875486381323,
+        "test_precision": 0.23030303030303031,
+        "test_recall": 0.5135135135135135,
+        "test_f1": 0.3179916317991632
+      },
+      "max_val_f1": {
+        "threshold_value": 0.9894184723921331,
+        "validation_f1": 0.42402826855123676,
+        "test_precision": 0.7155172413793104,
+        "test_recall": 0.3738738738738739,
+        "test_f1": 0.4911242603550296
+      }
+    }
+  },
+  "unseen_feature_vector_robustness": {
+    "extreme_high_all_features": {
+      "input": [
+        55,
+        50,
+        50,
+        50,
+        45,
+        80,
+        80,
+        60,
+        2385,
+        1620,
+        1445,
+        15,
+        610,
+        40,
+        15
+      ],
+      "random_forest": {
+        "score": 0.36625046678777373,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "xgboost": {
+        "score": 0.6977225542068481,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "isolation_forest": {
+        "score": 0.8578261617623282,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      }
+    },
+    "all_zero": {
+      "input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "random_forest": {
+        "score": 0.15498395702549875,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "xgboost": {
+        "score": 0.12059449404478073,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "isolation_forest": {
+        "score": 0.36181680762897145,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      }
+    },
+    "novel_in_range_combination": {
+      "input": [
+        0.0,
+        7.0,
+        5.0,
+        3.0,
+        4.0,
+        12.0,
+        1.0,
+        7.0,
+        95.0,
+        30.0,
+        151.0,
+        1.0,
+        89.0,
+        5.0,
+        1.0
+      ],
+      "random_forest": {
+        "score": 0.31221660749753793,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "xgboost": {
+        "score": 8.04482915555127e-05,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "isolation_forest": {
+        "score": 0.8161635226705337,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      }
+    },
+    "negative_values": {
+      "input": [
+        -55,
+        -50,
+        -50,
+        -50,
+        -45,
+        -80,
+        -80,
+        -60,
+        -2385,
+        -1620,
+        -1445,
+        -15,
+        -610,
+        -40,
+        -15
+      ],
+      "random_forest": {
+        "score": 0.15498395702549872,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "xgboost": {
+        "score": 0.12059449404478073,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      },
+      "isolation_forest": {
+        "score": 0.36181680762897145,
+        "finite": true,
+        "in_expected_range": true,
+        "crashed": false
+      }
+    }
+  },
+  "isolation_forest_complementary_analysis": {
+    "xgboost_threshold": 0.927122175693512,
+    "isolation_forest_threshold": 0.649807344967769,
+    "xgboost_alone": {
+      "recall": 0.6306306306306306,
+      "fpr": 0.007593408661677949
+    },
+    "xgboost_false_negatives_on_test": 82,
+    "of_those_false_negatives_isolation_forest_also_flags": 26,
+    "isolation_forest_complementary_catch_rate": 0.3170731707317073,
+    "logical_or_union_recall": 0.7477477477477478,
+    "logical_or_union_fpr": 0.0183410024597452,
+    "union_recall_gain_over_xgboost_alone": 0.11711711711711714,
+    "union_fpr_cost_over_xgboost_alone": 0.010747593798067251,
+    "note": "This is a diagnostic analysis of whether Isolation Forest catches anything XGBoost misses; it does not change the deployed models, thresholds, or create a combined score. Per prior findings, Isolation Forest's own PR-AUC is weak (0.007), so any recall gain here should be weighed against the FPR cost shown."
+  }
+}

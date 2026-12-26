@@ -1,0 +1,280 @@
+{
+ "pre": {
+  "taken_at": "2026-12-17T18:00:06.264244+00:00",
+  "tables": {
+   "employees": {
+    "rows": 16,
+    "sha256": "09fcfb981ae74d86658fa231338a2e0265d321b5420b6dfb1459fe5512972e57"
+   },
+   "daily_activity_features": {
+    "rows": 960,
+    "sha256": "77a8532f95a1d0b2d83946c368c1ddb24b2b0abeee777ffb79002aea031d37f8"
+   },
+   "behavioral_memory": {
+    "rows": 960,
+    "sha256": "9e315d3f2dff3639b6d7d1818ba4c588529ffea6700cde156cbda8cde8c5afe2"
+   },
+   "behavioral_baselines": {
+    "rows": 6720,
+    "sha256": "d81dd27acaada052b8711da77860c54f446c075af88f7a656dc544a45f03318b"
+   },
+   "detection_results": {
+    "rows": 671,
+    "sha256": "94015c9790d45c1374f5e3ca1dd5ffbe4496bca800fe0de86bafb65154799e4f"
+   },
+   "risk_assessments": {
+    "rows": 671,
+    "sha256": "d5e2dfb52566320fa54302d9ea4980d26b8cb6c4df11a0bda5a70bc1abb7c629"
+   },
+   "agent_results": {
+    "rows": 3355,
+    "sha256": "d821a439e4ac2e6716ee7b0eef0a70cb9232af7a92b8ac3f658fe0082287a73e"
+   },
+   "alerts": {
+    "rows": 24,
+    "sha256": "a2ad619dfe1e7f9139cf7bfb824cc2645858faad823868d86ce875ac6de61401"
+   },
+   "analyst_feedback": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "investigation_timelines": {
+    "rows": 12,
+    "sha256": "bffc01714e7832330e60580a97d04cb5469fdd66834de0eeac7151a0f39f62dc"
+   },
+   "attack_mappings": {
+    "rows": 33,
+    "sha256": "eac7b4b1d9a389e6e5c55de0ebd3828333e21907d51e94136b0b148959e18133"
+   },
+   "security_recommendations": {
+    "rows": 187,
+    "sha256": "48fc23ecfa124b89e1a3da5e4dce614e469709ccb20f71077becb3a85431e129"
+   },
+   "risk_scoring_config": {
+    "rows": 1,
+    "sha256": "59c80d633c51660f2ab488fa704a00ea5b525b613124737946784becb5d3bed3"
+   },
+   "risk_config_candidates": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "candidate_reviews": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "alert_decisions": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "security_actions": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "aura_user_access": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "count_only": {
+   "audit_logs": 1603
+  },
+  "files": {
+   "models/tabular/feature_schema.json": "80b5e8f28a1568b7486e502dddd62b9503d21fb92b3d81a607d0c6a2c26c28ee",
+   "models/tabular/isolation_forest.joblib": "4e54101b0e4a692dd61d7b5f7862514a041123a7461939638c40f7f77a26fc43",
+   "models/tabular/isolation_forest_train_info.json": "527ad216abac599e5bc292b85240e0ad0d365cd6bb1a1134cbf4ea42e9bedc3c",
+   "models/tabular/model_metadata.json": "c5aa24628b04b5c15225a4926f7e2d3d6c2a00fc0f4bd050867d53ae4d085916",
+   "models/tabular/random_forest.joblib": "ca1fced61bfc074e5cf40da5f3b9752f4128f3565ce46347168e3b8ca9a57431",
+   "models/tabular/random_forest_train_info.json": "8bf5f20f1ce8e41b2d2d05ce54c23a3d2ce15ca5457118f00112ddb7e207b01f",
+   "models/tabular/xgboost.json": "bb9e7169efee834a357e429e00840719ca4b216b9105ed8eb21e321ad22f3464",
+   "models/tabular/xgboost_train_info.json": "9651adb111ab8f65ae4fbd322d9d2cb033c403eb84705e9017575fcd34fc526a",
+   "models/risk_scoring/normalization_tables.json": "63175d8651c6abc8525796794b9aa1ed28a0a3e2b7d067b287a10cb07bd3762f",
+   "models/risk_scoring/scoring_config_v1.json": "b171ba1929f968b2a010902103c5f5f9a9c01c66e2d8d048069b9192a9069ab7",
+   "backend/database/migrations/001_initial_schema.sql": "c1ae1048febd5c1d3efd3de6e245698ed22979a36222e0c4c583183aaa2932fc",
+   "backend/database/migrations/002_vector_memory.sql": "518ab94f1697202301f8441e278557d0f728b5c80faa3fe39a6edc12c188f757",
+   "backend/database/migrations/003_security_policies.sql": "69a1b455c81026ae0026945f4e703541168e487bfba0bbd5692844c3a897313e",
+   "backend/database/migrations/004_risk_scoring.sql": "c7eebfd48434688406bb06e1101cbedfe65843318c26322a6ff0ff968a00d95c",
+   "backend/database/migrations/005_agent_intelligence.sql": "5111f5db3651c8871d7acdcd44049fd0b7a3437f19954641fe5d07d3166f9a97",
+   "backend/database/migrations/006_timeline_frameworks.sql": "2a9192cf0cd2a9e53e74405c1185d4d3bbe5413952d59004f07de08c4f8e8d10",
+   "backend/database/migrations/007_post_assessment_phase.sql": "9a996a627aeae82318aaca993184818adf1aac4c05b4ca82cd89dbe5734e0500",
+   "backend/database/migrations/008_alert_workflow.sql": "63f6d373c063893da0406ef992b7ec25b5ea0c59053e33e9efcf2d4aa77cd6da",
+   "backend/database/migrations/proposed/009_human_centered_feedback.sql": "995b0f44d09a2764378a1a1adfd6f2e8e02726e7ef236dd257df389416e22161"
+  },
+  "elapsed_sec": 22.3
+ },
+ "reference_counts": {
+  "employees": 16,
+  "daily_activity_features": 960,
+  "behavioral_memory": 960,
+  "detection_results": 671,
+  "risk_assessments": 671,
+  "agent_results": 3355,
+  "alerts": 24,
+  "investigation_timelines": 12,
+  "attack_mappings": 33,
+  "security_recommendations": 187
+ },
+ "reference_check": {
+  "employees": {
+   "expected": 16,
+   "actual": 16,
+   "match": true
+  },
+  "daily_activity_features": {
+   "expected": 960,
+   "actual": 960,
+   "match": true
+  },
+  "behavioral_memory": {
+   "expected": 960,
+   "actual": 960,
+   "match": true
+  },
+  "detection_results": {
+   "expected": 671,
+   "actual": 671,
+   "match": true
+  },
+  "risk_assessments": {
+   "expected": 671,
+   "actual": 671,
+   "match": true
+  },
+  "agent_results": {
+   "expected": 3355,
+   "actual": 3355,
+   "match": true
+  },
+  "alerts": {
+   "expected": 24,
+   "actual": 24,
+   "match": true
+  },
+  "investigation_timelines": {
+   "expected": 12,
+   "actual": 12,
+   "match": true
+  },
+  "attack_mappings": {
+   "expected": 33,
+   "actual": 33,
+   "match": true
+  },
+  "security_recommendations": {
+   "expected": 187,
+   "actual": 187,
+   "match": true
+  }
+ },
+ "post": {
+  "taken_at": "2026-12-17T18:20:54.251730+00:00",
+  "tables": {
+   "employees": {
+    "rows": 16,
+    "sha256": "09fcfb981ae74d86658fa231338a2e0265d321b5420b6dfb1459fe5512972e57"
+   },
+   "daily_activity_features": {
+    "rows": 960,
+    "sha256": "77a8532f95a1d0b2d83946c368c1ddb24b2b0abeee777ffb79002aea031d37f8"
+   },
+   "behavioral_memory": {
+    "rows": 960,
+    "sha256": "9e315d3f2dff3639b6d7d1818ba4c588529ffea6700cde156cbda8cde8c5afe2"
+   },
+   "behavioral_baselines": {
+    "rows": 6720,
+    "sha256": "d81dd27acaada052b8711da77860c54f446c075af88f7a656dc544a45f03318b"
+   },
+   "detection_results": {
+    "rows": 671,
+    "sha256": "94015c9790d45c1374f5e3ca1dd5ffbe4496bca800fe0de86bafb65154799e4f"
+   },
+   "risk_assessments": {
+    "rows": 671,
+    "sha256": "d5e2dfb52566320fa54302d9ea4980d26b8cb6c4df11a0bda5a70bc1abb7c629"
+   },
+   "agent_results": {
+    "rows": 3355,
+    "sha256": "d821a439e4ac2e6716ee7b0eef0a70cb9232af7a92b8ac3f658fe0082287a73e"
+   },
+   "alerts": {
+    "rows": 24,
+    "sha256": "a2ad619dfe1e7f9139cf7bfb824cc2645858faad823868d86ce875ac6de61401"
+   },
+   "analyst_feedback": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "investigation_timelines": {
+    "rows": 12,
+    "sha256": "bffc01714e7832330e60580a97d04cb5469fdd66834de0eeac7151a0f39f62dc"
+   },
+   "attack_mappings": {
+    "rows": 33,
+    "sha256": "eac7b4b1d9a389e6e5c55de0ebd3828333e21907d51e94136b0b148959e18133"
+   },
+   "security_recommendations": {
+    "rows": 187,
+    "sha256": "48fc23ecfa124b89e1a3da5e4dce614e469709ccb20f71077becb3a85431e129"
+   },
+   "risk_scoring_config": {
+    "rows": 1,
+    "sha256": "59c80d633c51660f2ab488fa704a00ea5b525b613124737946784becb5d3bed3"
+   },
+   "risk_config_candidates": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "candidate_reviews": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "alert_decisions": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "security_actions": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "aura_user_access": {
+    "rows": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "count_only": {
+   "audit_logs": 1603
+  },
+  "files": {
+   "models/tabular/feature_schema.json": "80b5e8f28a1568b7486e502dddd62b9503d21fb92b3d81a607d0c6a2c26c28ee",
+   "models/tabular/isolation_forest.joblib": "4e54101b0e4a692dd61d7b5f7862514a041123a7461939638c40f7f77a26fc43",
+   "models/tabular/isolation_forest_train_info.json": "527ad216abac599e5bc292b85240e0ad0d365cd6bb1a1134cbf4ea42e9bedc3c",
+   "models/tabular/model_metadata.json": "c5aa24628b04b5c15225a4926f7e2d3d6c2a00fc0f4bd050867d53ae4d085916",
+   "models/tabular/random_forest.joblib": "ca1fced61bfc074e5cf40da5f3b9752f4128f3565ce46347168e3b8ca9a57431",
+   "models/tabular/random_forest_train_info.json": "8bf5f20f1ce8e41b2d2d05ce54c23a3d2ce15ca5457118f00112ddb7e207b01f",
+   "models/tabular/xgboost.json": "bb9e7169efee834a357e429e00840719ca4b216b9105ed8eb21e321ad22f3464",
+   "models/tabular/xgboost_train_info.json": "9651adb111ab8f65ae4fbd322d9d2cb033c403eb84705e9017575fcd34fc526a",
+   "models/risk_scoring/normalization_tables.json": "63175d8651c6abc8525796794b9aa1ed28a0a3e2b7d067b287a10cb07bd3762f",
+   "models/risk_scoring/scoring_config_v1.json": "b171ba1929f968b2a010902103c5f5f9a9c01c66e2d8d048069b9192a9069ab7",
+   "backend/database/migrations/001_initial_schema.sql": "c1ae1048febd5c1d3efd3de6e245698ed22979a36222e0c4c583183aaa2932fc",
+   "backend/database/migrations/002_vector_memory.sql": "518ab94f1697202301f8441e278557d0f728b5c80faa3fe39a6edc12c188f757",
+   "backend/database/migrations/003_security_policies.sql": "69a1b455c81026ae0026945f4e703541168e487bfba0bbd5692844c3a897313e",
+   "backend/database/migrations/004_risk_scoring.sql": "c7eebfd48434688406bb06e1101cbedfe65843318c26322a6ff0ff968a00d95c",
+   "backend/database/migrations/005_agent_intelligence.sql": "5111f5db3651c8871d7acdcd44049fd0b7a3437f19954641fe5d07d3166f9a97",
+   "backend/database/migrations/006_timeline_frameworks.sql": "2a9192cf0cd2a9e53e74405c1185d4d3bbe5413952d59004f07de08c4f8e8d10",
+   "backend/database/migrations/007_post_assessment_phase.sql": "9a996a627aeae82318aaca993184818adf1aac4c05b4ca82cd89dbe5734e0500",
+   "backend/database/migrations/008_alert_workflow.sql": "63f6d373c063893da0406ef992b7ec25b5ea0c59053e33e9efcf2d4aa77cd6da",
+   "backend/database/migrations/proposed/009_human_centered_feedback.sql": "995b0f44d09a2764378a1a1adfd6f2e8e02726e7ef236dd257df389416e22161"
+  },
+  "elapsed_sec": 22.8
+ },
+ "comparison": {
+  "tables_identical": true,
+  "files_identical": true,
+  "table_differences": {},
+  "file_differences": {},
+  "audit_logs_pre": 1603,
+  "audit_logs_post": 1603,
+  "n_tables": 18,
+  "n_files": 19
+ }
+}

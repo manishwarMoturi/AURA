@@ -1,0 +1,1090 @@
+{
+ "suites": {
+  "event_store": {
+   "counts": {
+    "PASS": 17,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 17.94,
+   "tests": [
+    {
+     "test": "invalid timestamps are excluded, counted and sampled with their source row",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "[{'source_row': 3, 'reason': 'invalid_timestamp', 'raw_date': '13/45/2010 08:00:00'}, {'source_row': 4, 'reason': 'missing_user', 'raw_date': '01/04/2010 09:00:00'}]",
+     "ms": 0.0
+    },
+    {
+     "test": "rows without an employee are excluded and counted",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "duplicate event ids: exact and conflicting duplicates dropped (first by source row kept) and counted",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 14.8
+    },
+    {
+     "test": "provenance: source dataset, stream, original event id, 1-based source row, normalization version",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "missing computer id stays None with a data-quality warning (never invented)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "unknown device actions are kept but counted; device identifier is always None",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "file events: documented removable-media copy, extension + class only (no file name or content)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 13.7
+    },
+    {
+     "test": "email events: typed recipient counts, external count, local-only domains, no addresses or body",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 6.2
+    },
+    {
+     "test": "http events: domain + fx_v1.1 keyword categories; no URL path or page content stored",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 2.4
+    },
+    {
+     "test": "stable order for equal timestamps: (time, stream logon<device<file<email<http, source row)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "employee + time-range query returns only that employee's events in [start, end)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 27.9
+    },
+    {
+     "test": "resumable/idempotent: current stream detected by fingerprint; changed input invalidates it",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 39.8
+    },
+    {
+     "test": "the indexer and event store never read the CERT answer files (ground truth)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "full index manifest: every raw row read and indexed, no invalid/duplicate rows",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'logon': 854859, 'device': 405380, 'file': 445581, 'email': 2629979, 'http': 28434423}",
+     "ms": 0.0
+    },
+    {
+     "test": "row counts agree with the raw files (line counts; http with the Phase 6 full scan)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 2009.1
+    },
+    {
+     "test": "index reproduces the independently extracted UEBA subset features for all 960 user-days",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "960 user-days x 14 measures identical",
+     "ms": 14272.1
+    },
+    {
+     "test": "timeline query performance: +/-3 days cold < 2 s, warm < 2 s, query RSS < 1.5 GB",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'cold_ms': 245.6, 'warm_ms': [237.9, 222.8, 225.1, 256.5], 'events': 1102, 'rss_mb': 602}",
+     "ms": 1191.2
+    }
+   ],
+   "synthetic_index_dir_removed": true
+  },
+  "timeline_builder": {
+   "counts": {
+    "PASS": 26,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 1.52,
+   "tests": [
+    {
+     "test": "after-hours boundaries: 06:59:59 and 20:00:00 are after hours; 07:00:00 and 19:59:59 are not",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "logon/logoff pairing on the same computer; extra logon inside a session counted as unlock",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "missing logoff: session left open-ended (end None) with a warning; nothing fabricated",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "logoff without an observed logon becomes an orphan_logoff item (start unobserved)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "overlapping sessions on different computers are both flagged",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "session crossing midnight is flagged and phased by its start",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "USB connect/disconnect paired per computer; device identifier always None",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "overlapping connects on one computer: windows flagged, pairing ambiguous (no device assumed)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "missing disconnect and orphan disconnect are explicit",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "file copy inside a USB window is associated; outside -> warning; in two windows -> ambiguous",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "copies on another computer are not associated with a USB window",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "email bursts: >=3 messages with gaps <=15 min; isolated messages stay single items",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "web blocks summarise per hour: counts and categories only, no domain names in items",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "weekend flag and the 07:00-20:00 working-hour definition are applied per item",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "detection-time view: nothing after the assessed day; cutoff = start of D+1; warnings recorded",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "detection-time cutoff is enforced even if the store returns later events",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "retrospective view: later evidence labelled 'after' and post_assessment_context",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "window rules: span <= 30 days, non-negative integer days, known modes only",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 8.0
+    },
+    {
+     "test": "lookback pairs a session that started before the window; lookback-only items are dropped",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "out-of-order store output gives the same timeline (stable deterministic ordering)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "duplicate events from a store are counted in stats, not hidden",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "timeline key is deterministic and changes with mode, window and versions",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "incomplete observation windows are reported (dataset range, employee stream coverage)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "no ground-truth inputs: the builder takes no label/score/agent arguments and Timeline has none",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 9.8
+    },
+    {
+     "test": "CERT BDV0168 2010-07-30: detection-time timeline built from the full index",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'latency_ms': 480.4, 'items': {'email': 56, 'email_burst': 6, 'file_copy': 15, 'logon_session': 6, 'usb_window': 6, 'web_block': 40}, 'patterns': {'P1': 4, 'P2': 2, 'P3': 0, 'P4': 0, 'P5': 1}}",
+     "ms": 481.2
+    },
+    {
+     "test": "CERT: retrospective view adds only post-assessment items; assessed-day items identical",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1020.6
+    }
+   ]
+  },
+  "sequence_patterns": {
+   "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 0.02,
+   "tests": [
+    {
+     "test": "rule configuration is frozen (hash of versioned parameters unchanged)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "sequence_rules_v1.1",
+     "ms": 0.0
+    },
+    {
+     "test": "P1: removable-media copy inside an observed USB window matches with typed conditions",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P1: isolated USB use (no copy) or a copy outside any window does not match",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P2: after-hours session with device activity matches; a daytime session with USB does not",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P2: working late without device activity does not match (ordinary activity)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P3 boundary: cloud visit exactly 60 min from a copy matches; 61 min does not",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P3: cloud visits without removable-media activity do not match",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P4 boundary: external attachment email 120 min after device activity matches; 121 min does not",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P4: internal-only email, or external email without attachments, does not match",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "P4: email BEFORE the device activity does not match (direction matters)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 4.2
+    },
+    {
+     "test": "P5: two after-hours sessions with device activity match; one does not",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "detection-time patterns never use events after the cutoff",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.8
+    },
+    {
+     "test": "retrospective patterns that rely only on later days are post-assessment context",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "every match lists matched and missing conditions, limitations, parameters and capped refs",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    }
+   ],
+   "frozen_rules_sha256": "bc4d4e9f4c15dcde74685afc12e6bfc935d0efc4359a29714c0bbbbc99857389"
+  },
+  "attack_mapping": {
+   "counts": {
+    "PASS": 18,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 2.57,
+   "tests": [
+    {
+     "test": "pinned bundle: SHA-256, ATT&CK version 20.1, counts, revoked/deprecated handling",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'attack_patterns_total': 867, 'active': 706, 'active_techniques': 227, 'active_subtechniques': 479, 'revoked': 149, 'deprecated': 12, 'revoked_with_replacement': 149}",
+     "ms": 0.0
+    },
+    {
+     "test": "a modified bundle is refused (hash mismatch), never silently used",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 199.4
+    },
+    {
+     "test": "revoked techniques resolve to their replacement; revoked/deprecated are never usable targets",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'revoked': 'T1066->T1027.005', 'deprecated': 'T1153'}",
+     "ms": 0.0
+    },
+    {
+     "test": "mapping table techniques exist, are active and carry their official names in v20.1",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'T1052.001': 'Exfiltration over USB', 'T1074.001': 'Local Data Staging', 'T1567.002': 'Exfiltration to Cloud Storage', 'T1048': 'Exfiltration Over Alternative Protocol', 'T1078': 'Valid Accounts'}",
+     "ms": 0.0
+    },
+    {
+     "test": "T1052.001: copies inside a USB window -> candidate_mapping, limited; never 'unauthorised' asserted",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "T1052.001: the same copies inside an after-hours session -> moderate (still a candidate only)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "isolated USB use (no copies) -> T1052.001 no_mapping (ordinary activity)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "T1074.001 requires staging evidence: ordinary copying always yields no_mapping",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "T1567.002: cloud-site visits alone -> no_mapping; near a copy -> context_only, never candidate",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "T1048: external email with attachments alone -> no_mapping; after device activity -> context_only",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "T1078: after-hours logons or several computers -> no_mapping, never a candidate",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "ordinary activity (working late, job-site browsing, email) produces no candidate or context mapping",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 4.5
+    },
+    {
+     "test": "mapper inputs are only the timeline: no risk score, agent strength, alert or label parameters",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 7.6
+    },
+    {
+     "test": "every mapping: id, name, version, rule, status, qualitative strength, refs, observed, unobserved, limitations, official URL, disclaimer",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.0
+    },
+    {
+     "test": "retrospective-only evidence yields post-assessment-context mappings",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "CERT CCL0068 2010-11-29: email-volume change does not produce an exfiltration mapping",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'detection_time': {'T1052.001': ('no_mapping', 'none')}, 'retrospective': {'T1052.001': ('candidate_mapping', 'limited'), 'T1074.001': ('no_mapping', 'none'), 'T1048': ('context_only', 'weak')}}",
+     "ms": 1751.2
+    },
+    {
+     "test": "CERT BDV0168 2010-07-30: removable-media copies give a T1052.001 candidate (strength qualitative)",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'T1052.001': ('candidate_mapping', 'moderate'), 'T1074.001': ('no_mapping', 'none'), 'T1048': ('no_mapping', 'none'), 'T1078': ('no_mapping', 'none')}",
+     "ms": 582.7
+    },
+    {
+     "test": "mapping phase: assessed_day if any supporting pattern is on the assessed day; post-assessment only if all are",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    }
+   ]
+  },
+  "nist_recommendations": {
+   "counts": {
+    "PASS": 11,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 2.42,
+   "tests": [
+    {
+     "test": "KB entries are copied verbatim from the pinned official sources (34 entries, hashes verified)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'sp800_53_catalog': '5.2.0', 'entries': 34}",
+     "ms": 130.6
+    },
+    {
+     "test": "SP 800-61r3 entries cite CSF 2.0 outcomes that appear in the publication text",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 202.5
+    },
+    {
+     "test": "withdrawn, unknown or uncited identifiers are refused at build time",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1524.7
+    },
+    {
+     "test": "a modified official source file is refused (hash mismatch)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 141.4
+    },
+    {
+     "test": "recommendation rules use no employment, disciplinary, surveillance or revocation language",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "removable-media copies trigger media-policy and device-logging reviews with verified controls",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "triage/preservation only with a candidate mapping or an open alert",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "data gaps trigger logging/coverage reviews (unpaired records, missing time zone, URL categories)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "cloud-site or attachment patterns trigger DLP coverage + correlation reviews, not findings",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "every recommendation: id, trigger, framework+version, control id, official text, explanation, action, DOI source URL, limitations, disclaimer",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "27",
+     "ms": 0.0
+    },
+    {
+     "test": "the recommender returns data only: no side effects on files, network or the database",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 3.7
+    }
+   ]
+  },
+  "framework_narrative": {
+   "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 1.08,
+   "tests": [
+    {
+     "test": "payload: only typed values, relative hours, handles; no ids, dates, names, URLs",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'patterns': 4, 'mappings': 4, 'recs': 27, 'chars': 3483}",
+     "ms": 3.9
+    },
+    {
+     "test": "deterministic template is grounded and states candidates/context correctly",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "The retrospective timeline covers 3 day(s) before the assessed day and 3 day(s) after it. It contains 4 timing pattern(s) of type(s) P1, P2, P3; these are timing relationships between recorded events,",
+     "ms": 0.0
+    },
+    {
+     "test": "external policy disabled: template, zero network attempts, zero provider calls",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 10.7
+    },
+    {
+     "test": "routing for investigation summaries is gemini -> groq -> template",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'fallback': 'groq', 'both_down': 'fallback_template'}",
+     "ms": 20.7
+    },
+    {
+     "test": "LLM output is rejected and replaced by the template when it ...",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'unsupported_technique': 'fallback_template', 'unsupported_control': 'fallback_template', 'status_overstated': 'fallback_template', 'unsupported_number': 'fallback_template', 'unknown_handle': 'fallback_template', 'intent_or_guilt': 'fallback_template', 'forbidden_action': 'fallback_template', 'leak': 'fallback_template', 'unsupported_data_gap': 'fallback_template'}",
+     "ms": 218.6
+    },
+    {
+     "test": "sequence-order claims are checked against the pattern start times",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 30.9
+    },
+    {
+     "test": "a valid rephrasing from the provider is accepted (and the LLM cannot add mappings/recommendations)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 13.2
+    },
+    {
+     "test": "prompt injection in evidence cannot enter the payload; a tampered payload is blocked before any call",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "sanitizer_blocked",
+     "ms": 6.0
+    },
+    {
+     "test": "detection-time payload carries no post-assessment patterns",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "bulk offline: 50 FakeProvider runs, zero network, every output grounded",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'ok': 1, 'cache_hit': 49}",
+     "ms": 350.0
+    }
+   ]
+  },
+  "timeline_persistence": {
+   "counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED": 4,
+    "DEFERRED": 1
+   },
+   "elapsed_sec": 75.94,
+   "tests": [
+    {
+     "test": "rows: deterministic ids, versions, mode/window/cutoff in identity, no raw URLs or addresses",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'timeline_id': 'a3ae7202-d1a9-57ac-905a-5bdecf25d1bb', 'mappings': 3, 'recommendations': 20}",
+     "ms": 20.1
+    },
+    {
+     "test": "idempotent persistence: a second insert creates nothing; versions are not overwritten",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'investigation_timelines': 1, 'attack_mappings': 3, 'security_recommendations': 20}",
+     "ms": 13.2
+    },
+    {
+     "test": "rejected: detection-time window with future days, span > 30 days, cutoff != window end",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.3
+    },
+    {
+     "test": "rejected: wrong employee/dataset, another employee's assessment or alert, cross-employee children",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 14.4
+    },
+    {
+     "test": "rejected: URL/address in items, status/strength mismatch, mapping without pattern, bad URLs, employment actions",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.0
+    },
+    {
+     "test": "migration 006 validated on local PostgreSQL 17 (fresh validator run)",
+     "category": "sql_local",
+     "status": "PASS",
+     "detail": "{'total': 545, 'failed': 0, 'by_group': {'existing': [55, 0], 'new': [56, 0], '004': [48, 0], '005': [56, 0], '006': [73, 0], '007': [7, 0], '008': [34, 0], '009': [202, 0], '009-clean': [14, 0]}, 'pgvector_validated': False}",
+     "ms": 75348.7
+    },
+    {
+     "test": "Phase 8 code never reads ground truth, risk writers or agent writers (static check)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 73.5
+    },
+    {
+     "test": "existing risk scores, agent results and model metadata are byte-identical after the Phase 8 runs",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'data\\\\processed\\\\agent_results\\\\per_day_summary.json': 'c733159896f9', 'data\\\\processed\\\\agent_results\\\\agent_results_cert.jsonl': '4169f7472f59', 'data\\\\processed\\\\local_db\\\\aura_local_db.json': 'ba11867aca75', 'data\\\\processed\\\\risk_eval\\\\signals.parquet': 'bfe82f6b3987', 'models\\\\risk_scoring\\\\scoring_config_v1.json': 'b171ba1929f9', 'models\\\\risk_scoring\\\\normalization_tables.json': '63175d8651c6', 'models\\\\tabular\\\\model_metadata.json': 'c5aa24628b04'}",
+     "ms": 73.9
+    },
+    {
+     "test": "live migration 006 schema / RLS / grants",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "live check not executed in this offline run (use --live)",
+     "ms": 0
+    },
+    {
+     "test": "live timeline persistence and idempotency",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "live check not executed in this offline run (use --live)",
+     "ms": 0
+    },
+    {
+     "test": "live immutability (UPDATE/DELETE refused for service_role)",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "live check not executed in this offline run (use --live)",
+     "ms": 0
+    },
+    {
+     "test": "live 006 audit triggers",
+     "category": "supabase_live",
+     "status": "BLOCKED",
+     "detail": "live check not executed in this offline run (use --live)",
+     "ms": 0
+    },
+    {
+     "test": "11 identity-based authorization tests (analyst / senior analyst / auditor / outsider sessions)",
+     "category": "supabase_live",
+     "status": "DEFERRED",
+     "detail": "deferred by the user: no Supabase Auth test accounts",
+     "ms": 0
+    }
+   ]
+  },
+  "phase8_review": {
+   "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "elapsed_sec": 38.82,
+   "tests": [
+    {
+     "test": "1. full-file SHA-256 of every raw index input and LDAP snapshot verifies against the record",
+     "category": "cert_integration",
+     "status": "PASS",
+     "detail": "{'files': 23, 'index_inputs': 5}",
+     "ms": 37861.4
+    },
+    {
+     "test": "2a. a pattern that starts on the assessed day but needs a later event is post-assessment context only",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.1
+    },
+    {
+     "test": "2b. later evidence never strengthens a mapping supported by assessed-day evidence",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 1.7
+    },
+    {
+     "test": "2c. P5 repetition is established from pre-assessment sessions; later sessions do not extend it",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "3a. equal timestamps: flagged, counted, and no 'after' relation is invented (P4 needs strictly earlier)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    },
+    {
+     "test": "3b. a copy at exactly the connect time is contained but ambiguous; it cannot strengthen a mapping",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 3.1
+    },
+    {
+     "test": "3c. grounding refuses any order claim between patterns with equal start times",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 10.3
+    },
+    {
+     "test": "4. ambiguous USB pairing (overlapping connects / missing disconnect) caps T1052.001 at 'limited'",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 2.6
+    },
+    {
+     "test": "5. stream coverage distinguishes recorded activity, recorded zero, unknown coverage and unavailable",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": "{'logon': {'status': 'recorded_activity', 'reason': None, 'events': 2}, 'device': {'status': 'no_recorded_activity', 'reason': None, 'events': 0}, 'file': {'status': 'unknown_coverage', 'reason': 'stream_never_observed_for_employee', 'events': 0}, 'email': {'status': 'unknown_coverage', 'reason': 'window_beyond_employee_observed_span', 'events': 0}, 'http': {'status': 'unavailable', 'reason': 'stream_not_indexed', 'events': 0}}",
+     "ms": 0.0
+    },
+    {
+     "test": "6a. investigations: analyst allowed; auditor, other-dataset, missing context and bad ids refused",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 76.7
+    },
+    {
+     "test": "6b. the timeline cache never bypasses authorization (denied callers get nothing on a cache hit)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 79.3
+    },
+    {
+     "test": "6c. raw evidence resolution: senior analyst only, own timeline's refs only, never another employee's",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 151.3
+    },
+    {
+     "test": "6d. every allowed and denied call is audited in a hash chain; an edited entry is detected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 60.5
+    },
+    {
+     "test": "6e. the investigation service is offline: it imports no Supabase, HTTP or LLM client",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 0.0
+    }
+   ]
+  }
+ },
+ "totals": {
+  "PASS": 118,
+  "FAIL": 0,
+  "BLOCKED": 4,
+  "DEFERRED": 1
+ },
+ "by_category": {
+  "synthetic_unit": {
+   "PASS": 108,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "cert_integration": {
+   "PASS": 9,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "sql_local": {
+   "PASS": 1,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "supabase_live": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 4,
+   "DEFERRED": 1
+  }
+ },
+ "summary": {
+  "generated": "2026-12-16T23:19:15",
+  "phase8_totals": {
+   "PASS": 122,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 1
+  },
+  "phase8_by_suite": {
+   "event_store": {
+    "PASS": 17,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "timeline_builder": {
+    "PASS": 26,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "sequence_patterns": {
+    "PASS": 14,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "attack_mapping": {
+    "PASS": 18,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "nist_recommendations": {
+    "PASS": 11,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "framework_narrative": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   },
+   "timeline_persistence": {
+    "PASS": 12,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 1
+   },
+   "phase8_review": {
+    "PASS": 14,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 0
+   }
+  },
+  "blocked_reason": "migration 006 not deployed (awaiting approval)",
+  "deferred_reason": "11 identity-based authorization tests: no Supabase Auth test accounts (deferred by the user)",
+  "migration_validation_local": {
+   "checks": 288,
+   "passed": 288,
+   "failed": 0,
+   "group_006": 73
+  },
+  "regression_after_phase8": {
+   "llm_router": "27 pass / 0 fail / 3 blocked (external-API checks)",
+   "llm_security": "33 pass / 0 fail",
+   "agents": "21 pass / 0 fail",
+   "agent_consensus": "19 pass / 0 fail",
+   "agent_orchestration": "14 pass / 0 fail",
+   "agent_persistence": "10 pass / 0 fail / 5 blocked (4 live 005 checks need --live; 11 identity tests deferred) -- stale total-count assertion (215) updated to the 005 group",
+   "risk_scoring_unit": "27 pass / 0 fail",
+   "risk_temporal_unit": "10 pass / 0 fail",
+   "ueba": "19 pass / 0 fail",
+   "behavioral_memory": "18 pass / 0 fail",
+   "semantic_memory": "17 pass / 0 fail",
+   "input_validation": "17/17",
+   "tabular_models": "smoke script ran clean; 3/3 invalid-input rejections",
+   "detection_pipeline": "8/8 -- the hand-computed test had encoded the superseded 08:00-17:00 rule (pre-existing failure since the 2026-12-15 correction); expectations updated to 07:00-20:00"
+  },
+  "live_invariance_read_only": "reports/live_invariance_phase8.json: assessments, alerts, review statuses and 3,355 agent/consensus rows unchanged since end of Phase 7a; only difference is the documented Phase 7a selftest llm_invocations row",
+  "external_llm_calls": 0,
+  "offline_totals_before_live": {
+   "PASS": 118,
+   "FAIL": 0,
+   "BLOCKED": 4,
+   "DEFERRED": 1
+  },
+  "live_integration": {
+   "updated": "2026-12-16T23:43:09",
+   "source": "reports/phase8_live_test_results.json",
+   "live_checks": {
+    "PASS": 27,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 1
+   },
+   "migration_validator": "295/295 (001-007)",
+   "note": "the 4 formerly blocked live 006 groups were executed with test_timeline_persistence.py --live"
+  }
+ }
+}

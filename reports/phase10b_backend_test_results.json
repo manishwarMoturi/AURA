@@ -1,0 +1,605 @@
+{
+ "suites": {
+  "phase10a_plus_api": {
+   "counts": {
+    "PASS": 42,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED": 1
+   },
+   "elapsed_sec": 19.42,
+   "tests": [
+    {
+     "test": "G1 authentication and role gate: no token 401, auditor 403, no datasets 403",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 105.6
+    },
+    {
+     "test": "G1 status semantics: hand-computed scope totals for every domain and consensus",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "scope_totals": {
+       "behavior": {
+        "finding": 3,
+        "no_finding": 11,
+        "invalid_evidence": 1,
+        "insufficient_history": 0,
+        "not_available": 0,
+        "failed": 0,
+        "total": 15
+       },
+       "device": {
+        "finding": 1,
+        "no_finding": 13,
+        "invalid_evidence": 0,
+        "insufficient_history": 1,
+        "not_available": 0,
+        "failed": 0,
+        "total": 15
+       },
+       "communication": {
+        "finding": 2,
+        "no_finding": 13,
+        "invalid_evidence": 0,
+        "insufficient_history": 0,
+        "not_available": 0,
+        "failed": 0,
+        "total": 15
+       },
+       "file_access": {
+        "finding": 0,
+        "no_finding": 13,
+        "invalid_evidence": 0,
+        "insufficient_history": 0,
+        "not_available": 1,
+        "failed": 1,
+        "total": 15
+       }
+      }
+     },
+     "ms": 30.9
+    },
+    {
+     "test": "G1 unavailable and failed evidence is never a zero finding and never a bubble",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 30.1
+    },
+    {
+     "test": "G1 de-duplication: newer agent version replaces the older one; other scoring versions excluded",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 28.6
+    },
+    {
+     "test": "G1 dataset isolation: each analyst sees only its datasets; admin sees both",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 45.6
+    },
+    {
+     "test": "G1 filters: domains, bands (incl. none), employee, min_strength; matching vs scope totals",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 80.1
+    },
+    {
+     "test": "G1 invalid filters and date ranges are rejected with 422",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 86.5
+    },
+    {
+     "test": "G1 pagination: stable order, complete, no duplicates, cursor tamper rejected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 101.5
+    },
+    {
+     "test": "G1 field allow-list: no finding text, evidence or raw data in items",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 42.7
+    },
+    {
+     "test": "G1 empty scope: zero totals and no items (not an error)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 31.8
+    },
+    {
+     "test": "G1 cache: second identical request is served from cache; cache is keyed by dataset scope",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 50.0
+    },
+    {
+     "test": "2.1 ok + null strength on a domain agent is invalid_evidence: never 0, never a finding or no-finding",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 49.8
+    },
+    {
+     "test": "2.2 cache isolation: two users with identical dataset scope never share an entry",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 157.7
+    },
+    {
+     "test": "2.2 cache isolation: dataset revocation is enforced once the principal is re-resolved; never served stale",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 43.8
+    },
+    {
+     "test": "2.2 cache isolation: a role change produces a new authorisation context (no reuse)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 55.9
+    },
+    {
+     "test": "2.2 cache isolation: permission context and expiry",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 45.9
+    },
+    {
+     "test": "2.4 dataset filter on G1/G2 matches G3/G5: narrows within grants, outside scope is empty",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 72.2
+    },
+    {
+     "test": "G2 week buckets: ISO weeks, denominators and per-domain findings (hand-computed)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 30.3
+    },
+    {
+     "test": "G2 day buckets and gaps: a day without assessments is listed as a gap, not a zero point",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 38.7
+    },
+    {
+     "test": "G2 filters compatible with G1 and validation (bucket, range, window cap)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 72.9
+    },
+    {
+     "test": "G3 list: scope, counts, post-assessment indicator, metadata only",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 55.4
+    },
+    {
+     "test": "G3 filters, sort, pagination and validation",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 122.1
+    },
+    {
+     "test": "G3 route coexistence: GET /investigations/{id} and POST /investigations are unaffected",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 82.3
+    },
+    {
+     "test": "G4 visible queues only, counts respect datasets and independence rules",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "analyst_a": {
+       "open_alerts": 3,
+       "my_decisions": 1,
+       "decided": 1,
+       "actions_proposed": 1
+      },
+      "senior_a": {
+       "open_alerts": 3,
+       "my_decisions": 1,
+       "pending_confirmation": 1,
+       "disagreements": 1,
+       "decided": 1,
+       "actions_proposed": 1,
+       "actions_pending_approval": 1
+      },
+      "admin": {
+       "open_alerts": 5,
+       "my_decisions": 0,
+       "pending_confirmation": 3,
+       "disagreements": 1,
+       "decided": 1,
+       "actions_proposed": 1,
+       "actions_pending_approval": 1
+      }
+     },
+     "ms": 60.4
+    },
+    {
+     "test": "G4 counts equal the lengths of the corresponding queue lists (same filters)",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 310.9
+    },
+    {
+     "test": "G4 schema not ready: 009 queues report unavailable (null), alert queue still counted; no route shadowing",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 62.3
+    },
+    {
+     "test": "G4 a failing count is reported unavailable, never 0",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 28.2
+    },
+    {
+     "test": "G5 counting policy: detection-time precedence, retrospective-only units, no double counting",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 27.0
+    },
+    {
+     "test": "G5 dataset isolation, date filter and validation",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 53.3
+    },
+    {
+     "test": "G6 /me permissions mirror the backend rules exactly",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "analyst_a": [
+       "persist_investigations",
+       "read_candidates",
+       "read_data",
+       "review_alerts",
+       "run_investigations",
+       "submit_feedback"
+      ],
+      "senior_a": [
+       "approve_actions",
+       "confirm_decisions",
+       "persist_investigations",
+       "read_candidates",
+       "read_data",
+       "reopen_alerts",
+       "resolve_disagreements",
+       "resolve_evidence",
+       "review_alerts",
+       "run_investigations",
+       "submit_feedback"
+      ],
+      "auditor": [
+       "read_audit_logs",
+       "read_candidates"
+      ],
+      "admin": [
+       "approve_actions",
+       "confirm_decisions",
+       "manage_user_access",
+       "persist_investigations",
+       "read_audit_logs",
+       "read_candidates",
+       "read_data",
+       "reopen_alerts",
+       "resolve_disagreements",
+       "resolve_evidence",
+       "review_alerts",
+       "review_candidates",
+       "run_investigations",
+       "submit_feedback"
+      ]
+     },
+     "ms": 41.2
+    },
+    {
+     "test": "G6 no new privileges: the actions the new permissions describe are still refused to other roles",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 74.8
+    },
+    {
+     "test": "G7 access matches candidate detail: analyst, senior, auditor and admin read; outsider refused",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 107.9
+    },
+    {
+     "test": "G7 typed allow-list: only approved fields, re-typed; paths, secrets, records and nesting never served",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 74.2
+    },
+    {
+     "test": "G7 unknown or malformed version is 404; schema not ready is 503",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": null,
+     "ms": 79.4
+    },
+    {
+     "test": "OpenAPI: new routes typed; static summary route registered before the parametrised queue route",
+     "category": "synthetic_unit",
+     "status": "PASS",
+     "detail": {
+      "paths": 55
+     },
+     "ms": 353.7
+    },
+    {
+     "test": "Performance (synthetic, in-memory): 6,000 agent rows, G1 cold/warm latency and page bound",
+     "category": "performance",
+     "status": "PASS",
+     "detail": {
+      "agent_rows": 6127,
+      "cold_ms": 169.4,
+      "warm_median_ms": 10.9,
+      "matching_findings": 4326,
+      "displayed_default_page": 50
+     },
+     "ms": 262.0
+    },
+    {
+     "test": "LIVE G1 base: de-duplicated agent rows equal independent COUNTs (findings 21/4/17/3; invalid 0; 79 insufficient)",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "totals": {
+       "behavior": {
+        "finding": 21,
+        "no_finding": 571,
+        "invalid_evidence": 0,
+        "insufficient_history": 79,
+        "not_available": 0,
+        "failed": 0,
+        "total": 671
+       },
+       "device": {
+        "finding": 4,
+        "no_finding": 588,
+        "invalid_evidence": 0,
+        "insufficient_history": 79,
+        "not_available": 0,
+        "failed": 0,
+        "total": 671
+       },
+       "communication": {
+        "finding": 17,
+        "no_finding": 575,
+        "invalid_evidence": 0,
+        "insufficient_history": 79,
+        "not_available": 0,
+        "failed": 0,
+        "total": 671
+       },
+       "file_access": {
+        "finding": 3,
+        "no_finding": 589,
+        "invalid_evidence": 0,
+        "insufficient_history": 79,
+        "not_available": 0,
+        "failed": 0,
+        "total": 671
+       }
+      },
+      "consensus_totals": {
+       "assessed": 592,
+       "insufficient_history": 79,
+       "not_available": 0,
+       "failed": 0,
+       "total": 671
+      },
+      "fetch_ms": 1499.1,
+      "round_trips": 6
+     },
+     "ms": 4981.1
+    },
+    {
+     "test": "LIVE G2 weekly trend: assessments per period sum to 671; no fabricated periods",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "points": 28,
+      "periods_without_data": [
+       "2010-10-25",
+       "2010-11-01",
+       "2010-11-08"
+      ]
+     },
+     "ms": 8.1
+    },
+    {
+     "test": "LIVE G5 framework counts over the 12 stored timelines (33 mappings, 187 recommendations)",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "attack": {
+       "detection_time_units": {
+        "candidate_mapping": 2,
+        "context_only": 0,
+        "no_mapping": 13
+       },
+       "retrospective_only_units": {
+        "candidate_mapping": 0,
+        "context_only": 1,
+        "no_mapping": 2
+       },
+       "stored_rows_by_status": {
+        "candidate_mapping": 5,
+        "context_only": 1,
+        "no_mapping": 27
+       }
+      },
+      "techniques": [
+       {
+        "technique_id": "T1052.001",
+        "technique_name": "Exfiltration over USB",
+        "detection_time_candidate_units": 2,
+        "detection_time_context_units": 0,
+        "retrospective_only_candidate_units": 0,
+        "retrospective_only_context_units": 0
+       },
+       {
+        "technique_id": "T1048",
+        "technique_name": "Exfiltration Over Alternative Protocol",
+        "detection_time_candidate_units": 0,
+        "detection_time_context_units": 0,
+        "retrospective_only_candidate_units": 0,
+        "retrospective_only_context_units": 1
+       }
+      ],
+      "nist_units": [
+       {
+        "framework": "NIST CSF 2.0",
+        "view": "detection_time",
+        "units": 6
+       },
+       {
+        "framework": "NIST CSF 2.0",
+        "view": "retrospective_only",
+        "units": 3
+       },
+       {
+        "framework": "NIST SP 800-53 Rev. 5",
+        "view": "detection_time",
+        "units": 16
+       },
+       {
+        "framework": "NIST SP 800-53 Rev. 5",
+        "view": "retrospective_only",
+        "units": 2
+       },
+       {
+        "framework": "NIST SP 800-61 Rev. 3",
+        "view": "detection_time",
+        "units": 2
+       }
+      ],
+      "investigations": {
+       "timelines": 12,
+       "by_mode": {
+        "retrospective": 6,
+        "detection_time": 6
+       },
+       "employee_days": 6
+      },
+      "ms": 720.4,
+      "round_trips": 4
+     },
+     "ms": 721.1
+    },
+    {
+     "test": "LIVE G4 queue tables: scoped counts reachable (service key) and all zero/consistent",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "open_alerts": 24,
+      "alert_decisions": 0
+     },
+     "ms": 520.1
+    },
+    {
+     "test": "LIVE G7: no candidate rows are stored live (offline results stay in reports)",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "risk_config_candidates": 0
+     },
+     "ms": 167.5
+    },
+    {
+     "test": "LIVE latency (service key, read-only): G1/G2 base and G5 fetch, 5 warm repetitions",
+     "category": "supabase_live_service",
+     "status": "PASS",
+     "detail": {
+      "agent_base": {
+       "median_ms": 1168.3,
+       "max_ms": 1173.6
+      },
+      "framework": {
+       "median_ms": 695.3,
+       "max_ms": 716.8
+      }
+     },
+     "ms": 9311.0
+    },
+    {
+     "test": "real-user RLS for G1-G5/G7 (analyst, senior, auditor, admin, unauthorised)",
+     "category": "supabase_live_user",
+     "status": "DEFERRED",
+     "detail": "Deferred to Phase 11: requires the Supabase Auth test accounts.",
+     "ms": 0
+    }
+   ],
+   "note": "synthetic_unit = in-memory RLS simulation; supabase_live_service = read-only service key, NOT real-user validation; real-user tests deferred to Phase 11."
+  }
+ },
+ "totals": {
+  "PASS": 42,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "DEFERRED": 1
+ },
+ "by_category": {
+  "synthetic_unit": {
+   "PASS": 35,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "performance": {
+   "PASS": 1,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "supabase_live_service": {
+   "PASS": 6,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 0
+  },
+  "supabase_live_user": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 0,
+   "DEFERRED": 1
+  }
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "generated": "2026-12-16T23:31:06",
+ "suite": "phase8_live",
+ "totals": {
+  "PASS": 24,
+  "FAIL": 3,
+  "BLOCKED": 0,
+  "DEFERRED": 1
+ },
+ "tests": [
+  {
+   "test": "[schema] all 17 AURA tables reachable through PostgREST",
+   "status": "PASS",
+   "detail": {
+    "tables": 17
+   }
+  },
+  {
+   "test": "[schema] RLS enabled on the three 006 tables",
+   "status": "PASS",
+   "detail": {
+    "attack_mappings": true,
+    "investigation_timelines": true,
+    "security_recommendations": true
+   }
+  },
+  {
+   "test": "[schema] 006 composite FKs / consistency constraints present",
+   "status": "PASS",
+   "detail": {
+    "missing": [],
+    "n_constraints": 60
+   }
+  },
+  {
+   "test": "[schema] corrective migration 007 constraint am_post_assessment_phase present",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "test": "[schema] anon has no grants on the 006 tables",
+   "status": "PASS",
+   "detail": {
+    "anon_grants": 0
+   }
+  },
+  {
+   "test": "[schema] service_role limited to SELECT/INSERT on the 006 tables",
+   "status": "PASS",
+   "detail": [
+    "attack_mappings:INSERT",
+    "attack_mappings:SELECT",
+    "investigation_timelines:INSERT",
+    "investigation_timelines:SELECT",
+    "security_recommendations:INSERT",
+    "security_recommendations:SELECT"
+   ]
+  },
+  {
+   "test": "[schema] immutability, no-truncate and audit triggers present",
+   "status": "PASS",
+   "detail": [
+    "trg_am_immutable",
+    "trg_am_no_truncate",
+    "trg_audit_am_ins",
+    "trg_audit_it_ins",
+    "trg_audit_sr_ins",
+    "trg_it_immutable",
+    "trg_it_no_truncate",
+    "trg_sr_immutable",
+    "trg_sr_no_truncate"
+   ]
+  },
+  {
+   "test": "[security] anon (publishable key) gets no rows from 006 or earlier AURA tables",
+   "status": "PASS",
+   "detail": {
+    "investigation_timelines": "denied:APIError",
+    "attack_mappings": "denied:APIError",
+    "security_recommendations": "denied:APIError",
+    "risk_assessments": "denied:APIError",
+    "agent_results": "denied:APIError",
+    "alerts": "denied:APIError"
+   }
+  },
+  {
+   "test": "[persistence] run 1 stored the 12 timelines with all their mappings and recommendations",
+   "status": "PASS",
+   "detail": {
+    "timelines": 12,
+    "mappings": 33,
+    "recommendations": 187
+   }
+  },
+  {
+   "test": "[idempotency] run 2 created 0 rows and left every 006 row byte-identical (incl. created_at)",
+   "status": "PASS",
+   "detail": {
+    "created": 0
+   }
+  },
+  {
+   "test": "[idempotency] zero duplicate timelines, mappings and recommendations",
+   "status": "FAIL",
+   "detail": {
+    "investigation_timelines": 0,
+    "attack_mappings": 0,
+    "security_recommendations": 24
+   }
+  },
+  {
+   "test": "[identity] detection_time and retrospective timelines have distinct ids and keys for every case",
+   "status": "PASS",
+   "detail": {
+    "JCR0921 2010-08-12": 2,
+    "RJB0088 2010-08-02": 2,
+    "BDV0168 2010-07-30": 2,
+    "BTL0226 2010-10-08": 2,
+    "CCL0068 2010-11-29": 2,
+    "BDV0168 2010-08-10": 2
+   }
+  },
+  {
+   "test": "[temporal] no post-assessment item, pattern or mapping is stored in any detection_time timeline",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "test": "[temporal] every post-assessment mapping stored with phase='after'",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "test": "[ambiguity] mappings resting on ambiguous USB pairing are never above 'limited' strength",
+   "status": "PASS",
+   "detail": {
+    "ambiguous_supported_mappings": 0,
+    "violations": []
+   }
+  },
+  {
+   "test": "[grounding] CCL0068 detection-time view: no exfiltration candidate from email volume alone",
+   "status": "PASS",
+   "detail": [
+    [
+     "T1052.001",
+     "no_mapping"
+    ]
+   ]
+  },
+  {
+   "test": "[immutability] UPDATE of a persisted timeline refused for service_role",
+   "status": "PASS",
+   "detail": "APIError: {'message': 'permission denied for table investigation_timelines', 'code': '42501', 'hint': 'Grant the required privileges to the current role with: GRANT UPDATE ON public.investigation_timelines TO s"
+  },
+  {
+   "test": "[immutability] DELETE of a persisted timeline refused for service_role",
+   "status": "PASS",
+   "detail": "APIError: {'message': 'permission denied for table investigation_timelines', 'code': '42501', 'hint': 'Grant the required privileges to the current role with: GRANT DELETE ON public.investigation_timelines TO s"
+  },
+  {
+   "test": "[immutability] UPDATE of an ATT&CK mapping refused",
+   "status": "PASS",
+   "detail": "APIError: {'message': 'permission denied for table attack_mappings', 'code': '42501', 'hint': 'Grant the required privileges to the current role with: GRANT UPDATE ON public.attack_mappings TO service_role;', '"
+  },
+  {
+   "test": "[immutability] DELETE of a NIST recommendation refused",
+   "status": "PASS",
+   "detail": "APIError: {'message': 'permission denied for table security_recommendations', 'code': '42501', 'hint': 'Grant the required privileges to the current role with: GRANT DELETE ON public.security_recommendations TO"
+  },
+  {
+   "test": "[immutability] the timeline row is still present and unchanged after the refused writes",
+   "status": "PASS",
+   "detail": [
+    {
+     "id": "4620b6f9-1447-5072-b750-0f0ad5902930",
+     "n_items": 93
+    }
+   ]
+  },
+  {
+   "test": "[constraint] timeline linked to ANOTHER employee's risk assessment rejected by the database",
+   "status": "FAIL",
+   "detail": "APIError: {'message': 'new row for relation \"investigation_timelines\" violates check constraint \"investigation_timelines_timeline_key_check\"', 'code': '23514', 'hint': None, 'details': 'Failing row contains (00"
+  },
+  {
+   "test": "[constraint] post-assessment mapping labelled as assessed_day rejected by the database (007)",
+   "status": "FAIL",
+   "detail": "APIError: {'message': 'new row for relation \"attack_mappings\" violates check constraint \"am_mapping_needs_pattern\"', 'code': '23514', 'hint': None, 'details': 'Failing row contains (b3800df6-e085-4188-88d8-a990"
+  },
+  {
+   "test": "[audit] run 1 wrote audit entries for all three 006 tables",
+   "status": "PASS",
+   "detail": {
+    "investigation_timelines": 12,
+    "attack_mappings": 11,
+    "security_recommendations": 12
+   }
+  },
+  {
+   "test": "[audit] refused writes left 006 rows unchanged",
+   "status": "PASS",
+   "detail": null
+  },
+  {
+   "test": "[invariance] risk assessments, alerts, review statuses and agent/consensus rows unchanged",
+   "status": "PASS",
+   "detail": {
+    "assessments_fp": true,
+    "alerts_fp": true,
+    "alert_statuses": true,
+    "agent_rows": true
+   }
+  },
+  {
+   "test": "[invariance] only investigation tables and audit_logs changed in row count",
+   "status": "PASS",
+   "detail": {
+    "audit_logs": [
+     1494,
+     1529
+    ],
+    "investigation_timelines": [
+     0,
+     12
+    ],
+    "attack_mappings": [
+     0,
+     33
+    ],
+    "security_recommendations": [
+     0,
+     187
+    ]
+   }
+  },
+  {
+   "test": "[deferred] 11 identity-based authorization tests (analyst / senior analyst / auditor / outsider)",
+   "status": "DEFERRED",
+   "detail": "deferred by the user: no Supabase Auth test accounts"
+  }
+ ],
+ "versions": {
+  "builder": "timeline_builder_v1.1",
+  "sequence_rules": "sequence_rules_v1.1",
+  "attack_mapping_table": "attack_mapping_table_v1.1",
+  "nist_kb": "nist_kb_v1.0",
+  "framework_grounding": "framework_grounding_v1.2"
+ },
+ "inserted_run1": {
+  "investigation_timelines": 12,
+  "attack_mappings": 33,
+  "security_recommendations": 187
+ },
+ "audit_entries_added_run1": {
+  "investigation_timelines": 12,
+  "attack_mappings": 11,
+  "security_recommendations": 12
+ },
+ "audit_logs_total": [
+  1494,
+  1529
+ ],
+ "duplicates": {
+  "investigation_timelines": 0,
+  "attack_mappings": 0,
+  "security_recommendations": 24
+ },
+ "counts_before": {
+  "employees": 16,
+  "daily_activity_features": 960,
+  "behavioral_baselines": 6720,
+  "behavioral_memory": 960,
+  "detection_results": 671,
+  "alerts": 24,
+  "analyst_feedback": 0,
+  "audit_logs": 1494,
+  "aura_user_access": 0,
+  "risk_scoring_config": 1,
+  "risk_assessments": 671,
+  "agent_results": 3355,
+  "agent_narratives": 0,
+  "llm_invocations": 1,
+  "investigation_timelines": 0,
+  "attack_mappings": 0,
+  "security_recommendations": 0
+ },
+ "counts_after": {
+  "employees": 16,
+  "daily_activity_features": 960,
+  "behavioral_baselines": 6720,
+  "behavioral_memory": 960,
+  "detection_results": 671,
+  "alerts": 24,
+  "analyst_feedback": 0,
+  "audit_logs": 1529,
+  "aura_user_access": 0,
+  "risk_scoring_config": 1,
+  "risk_assessments": 671,
+  "agent_results": 3355,
+  "agent_narratives": 0,
+  "llm_invocations": 1,
+  "investigation_timelines": 12,
+  "attack_mappings": 33,
+  "security_recommendations": 187
+ },
+ "count_changes": {
+  "audit_logs": [
+   1494,
+   1529
+  ],
+  "investigation_timelines": [
+   0,
+   12
+  ],
+  "attack_mappings": [
+   0,
+   33
+  ],
+  "security_recommendations": [
+   0,
+   187
+  ]
+ },
+ "storage": {
+  "method": "pg_total_relation_size via aura_storage_usage()",
+  "tables": {
+   "behavioral_baselines": 32292864,
+   "agent_results": 8626176,
+   "behavioral_memory": 6750208,
+   "daily_activity_features": 3350528,
+   "risk_assessments": 3129344,
+   "detection_results": 2252800,
+   "audit_logs": 671744,
+   "investigation_timelines": 475136,
+   "security_recommendations": 360448,
+   "attack_mappings": 139264,
+   "alerts": 139264,
+   "employees": 65536,
+   "risk_scoring_config": 49152,
+   "analyst_feedback": 49152,
+   "llm_invocations": 49152,
+   "agent_narratives": 24576,
+   "aura_user_access": 16384
+  },
+  "total_bytes": 58441728
+ },
+ "latency": {
+  "build_ms_run1": {
+   "n": 12,
+   "median_ms": 399.6,
+   "p95_ms": 438.8,
+   "max_ms": 747.3
+  },
+  "persist_ms_run1": {
+   "n": 12,
+   "median_ms": 897.8,
+   "p95_ms": 1080.1,
+   "max_ms": 1096.4
+  },
+  "persist_ms_run2": {
+   "n": 12,
+   "median_ms": 981.5,
+   "p95_ms": 1161.5,
+   "max_ms": 1240.9
+  },
+  "readback_ms": {
+   "n": 12,
+   "median_ms": 615.2,
+   "p95_ms": 717.4,
+   "max_ms": 717.6
+  }
+ },
+ "peak_rss_mb": 840.1,
+ "elapsed_sec": 120.8,
+ "schema_report": {
+  "tables": {
+   "attack_mappings": true,
+   "investigation_timelines": true,
+   "security_recommendations": true
+  },
+  "policies": [
+   "attack_mappings.am_select",
+   "investigation_timelines.it_select",
+   "security_recommendations.sr_select"
+  ],
+  "triggers": [
+   "trg_am_immutable",
+   "trg_am_no_truncate",
+   "trg_audit_am_ins",
+   "trg_audit_it_ins",
+   "trg_audit_sr_ins",
+   "trg_it_immutable",
+   "trg_it_no_truncate",
+   "trg_sr_immutable",
+   "trg_sr_no_truncate"
+  ],
+  "anon_grants": 0,
+  "constraints": [
+   "am_mapping_needs_pattern",
+   "am_no_urls_or_addresses",
+   "am_patterns_known",
+   "am_post_assessment_phase",
+   "am_strength_status",
+   "am_timeline_same_employee",
+   "am_unique",
+   "attack_mappings_attack_version_check",
+   "attack_mappings_disclaimer_check",
+   "attack_mappings_evidence_strength_check",
+   "attack_mappings_framework_source_sha256_check",
+   "attack_mappings_mapping_rule_id_check",
+   "attack_mappings_mapping_rule_version_check",
+   "attack_mappings_mapping_table_version_check",
+   "attack_mappings_phase_check",
+   "attack_mappings_pkey",
+   "attack_mappings_reference_url_check",
+   "attack_mappings_status_check",
+   "attack_mappings_technique_id_check",
+   "attack_mappings_technique_name_check",
+   "investigation_timelines_builder_version_check",
+   "investigation_timelines_disclaimer_check",
+   "investigation_timelines_index_version_check",
+   "investigation_timelines_latency_ms_check",
+   "investigation_timelines_mode_check",
+   "investigation_timelines_n_items_check",
+   "investigation_timelines_normalization_version_check",
+   "investigation_timelines_pkey",
+   "investigation_timelines_sequence_rules_version_check",
+   "investigation_timelines_timeline_key_check",
+   "investigation_timelines_url_category_version_check",
+   "it_alert_same_employee",
+   "it_assessment_consistent",
+   "it_cutoff_is_window_end",
+   "it_detection_time_no_future",
+   "it_employee_dataset",
+   "it_id_employee_uq",
+   "it_items_shape",
+   "it_items_size",
+   "it_key_unique",
+   "it_no_urls_or_addresses",
+   "it_unique",
+   "it_window_contains_day",
+   "it_window_span",
+   "security_recommendations_control_id_check",
+   "security_recommendations_disclaimer_check",
+   "security_recommendations_explanation_check",
+   "security_recommendations_framework_check",
+   "security_recommendations_framework_version_check",
+   "security_recommendations_kb_version_check",
+   "security_recommendations_official_text_check",
+   "security_recommendations_organizational_action_check",
+   "security_recommendations_pkey",
+   "security_recommendations_recommendation_id_check",
+   "security_recommendations_rule_version_check",
+   "security_recommendations_source_url_check",
+   "sr_no_employment_actions",
+   "sr_timeline_same_employee",
+   "sr_trigger_typed",
+   "sr_unique"
+  ],
+  "service_role_privileges": [
+   "attack_mappings:INSERT",
+   "attack_mappings:SELECT",
+   "investigation_timelines:INSERT",
+   "investigation_timelines:SELECT",
+   "security_recommendations:INSERT",
+   "security_recommendations:SELECT"
+  ]
+ },
+ "external_llm_requests": 0
+}

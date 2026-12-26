@@ -1,0 +1,56 @@
+{
+ "trigger": {
+  "enabled": "O",
+  "definition": "CREATE TRIGGER trg_alerts_transition BEFORE UPDATE OF status ON public.alerts FOR EACH ROW EXECUTE FUNCTION aura_check_alert_transition()"
+ },
+ "function": {
+  "owner": "postgres",
+  "config": [
+   "search_path=public, pg_catalog, pg_temp"
+  ],
+  "body_md5": "34dbd5a7abca69670b03ae1cccb51329",
+  "execute_anon": false,
+  "security_invoker": true,
+  "execute_public_acl": "{postgres=X/postgres}",
+  "execute_service_role": false,
+  "execute_authenticated": false
+ },
+ "alerts_table": {
+  "owner": "postgres",
+  "rls_forced": false,
+  "rls_enabled": true
+ },
+ "alerts_policies": [
+  {
+   "cmd": "SELECT",
+   "name": "alerts_select",
+   "roles": [
+    "authenticated"
+   ],
+   "using": "aura_can_access_employee(employee_id)",
+   "with_check": null
+  },
+  {
+   "cmd": "UPDATE",
+   "name": "alerts_update_status",
+   "roles": [
+    "authenticated"
+   ],
+   "using": "(aura_can_access_employee(employee_id) AND (aura_current_role() = ANY (ARRAY['analyst'::text, 'senior_analyst'::text, 'admin'::text])))",
+   "with_check": "aura_can_access_employee(employee_id)"
+  }
+ ],
+ "alerts_privileges": [
+  "authenticated:SELECT",
+  "service_role:INSERT",
+  "service_role:SELECT",
+  "service_role:UPDATE"
+ ],
+ "migration_007_constraint": {
+  "validated": true,
+  "definition": "CHECK (((NOT post_assessment_context) OR (phase = 'after'::text)))"
+ },
+ "alerts_column_update_authenticated": [
+  "status"
+ ]
+}

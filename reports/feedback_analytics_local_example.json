@@ -1,0 +1,357 @@
+{
+ "source": "GET /api/v1/feedback/analytics as senior_a (dataset A) and analyst_b (dataset B) on the local 009 SQL fixture after the scripted decision scenario; synthetic data, not CERT, not Supabase",
+ "dataset_a_senior": {
+  "policy_version": "feedback_eligibility_v1",
+  "as_of": "2026-12-17T18:30:56.890173Z",
+  "scope": {
+   "alerts": 20,
+   "datasets": [
+    "cert_r4.2"
+   ],
+   "role": "senior_analyst"
+  },
+  "caveats": [
+   "Analyst feedback is reviewed human judgement, not ground truth; confirmation and agreement rates are not detection accuracy.",
+   "Coverage describes which alerts were reviewed; unreviewed alerts are never counted as negatives.",
+   "Rates with a zero denominator are null (no_data), not zero.",
+   "Reviewer statistics are workload shares without identities; they are not performance scores.",
+   "No statistic here is evidence about any employee's intent."
+  ],
+  "complete": true,
+  "alerts": {
+   "total": 20,
+   "reviewed_in_force": 6,
+   "with_any_decision": 9,
+   "never_reviewed": 11,
+   "review_coverage": {
+    "value": 0.3,
+    "numerator": 6,
+    "denominator": 20
+   },
+   "status": {
+    "open": 11,
+    "under_review": 7,
+    "escalated": 1,
+    "closed_benign": 1
+   }
+  },
+  "decisions": {
+   "total": 12,
+   "by_state": {
+    "effective": 4,
+    "pending_confirmation": 2,
+    "confirmed": 1,
+    "rejected": 0,
+    "disputed": 0,
+    "resolved": 1,
+    "superseded": 2,
+    "withdrawn": 0,
+    "suspended": 1,
+    "stale": 1
+   },
+   "by_kind": {
+    "two_person": 6,
+    "routine": 6
+   },
+   "pending_confirmation": 2,
+   "unresolved_disagreements": 0
+  },
+  "outcomes_in_force": {
+   "true_positive": 1,
+   "false_positive": 4,
+   "benign_explained": 0,
+   "needs_more_information": 1
+  },
+  "reason_codes_in_force": {
+   "false_positive": {
+    "data_quality_issue": 1,
+    "expected_job_duty": 2,
+    "duplicate_alert": 1
+   },
+   "needs_more_information": {
+    "awaiting_context": 1
+   },
+   "true_positive": {
+    "policy_violation_confirmed": 1
+   }
+  },
+  "false_positive_reasons": {
+   "data_quality_issue": 1,
+   "expected_job_duty": 2,
+   "duplicate_alert": 1
+  },
+  "learning_eligibility": {
+   "unit": "employee-day",
+   "status_counts": {
+    "eligible": 5,
+    "no_alert": 0,
+    "outstanding_review": 2,
+    "no_effective_decision": 12,
+    "partially_reviewed": 0,
+    "needs_more_information": 1,
+    "conflict": 0
+   },
+   "eligible_positive": 1,
+   "eligible_negative": 4,
+   "needs_more_information": 1,
+   "conflicting": 0,
+   "partially_reviewed": 0
+  },
+  "two_person_review": {
+   "verdicts": {
+    "confirm": 1,
+    "reject": 0,
+    "disagree": 1
+   },
+   "confirmation_rate": {
+    "value": 0.5,
+    "numerator": 1,
+    "denominator": 2
+   },
+   "disagreement_rate": {
+    "value": 0.5,
+    "numerator": 1,
+    "denominator": 2
+   },
+   "disagreements": {
+    "open": 0,
+    "resolved": 1,
+    "voided": 0
+   },
+   "resolutions_sided_with": {
+    "reviewer_position": 1
+   },
+   "note": "Agreement between reviewers, not accuracy."
+  },
+  "turnaround": {
+   "alert_created_to_first_decision_in_force": {
+    "n": 7,
+    "median_hours": 144945.51,
+    "p90_hours": 144993.51
+   },
+   "two_person_proposal_to_confirmation": {
+    "n": 2,
+    "median_hours": 0.0,
+    "p90_hours": 0.0
+   }
+  },
+  "coverage": {
+   "by_dataset": {
+    "cert_r4.2": {
+     "alerts": 20,
+     "reviewed": 6,
+     "coverage": 0.3
+    }
+   },
+   "by_activity_month": {
+    "2010-06": {
+     "alerts": 20,
+     "reviewed": 6,
+     "coverage": 0.3
+    }
+   },
+   "by_risk_band": {
+    "no_linked_assessment": {
+     "alerts": 20,
+     "reviewed": 6,
+     "coverage": 0.3
+    }
+   }
+  },
+  "reviewer_workload": {
+   "distinct_proposers_in_force": 3,
+   "largest_share": 0.6667,
+   "shares_sorted": [
+    0.6667,
+    0.1667,
+    0.1667
+   ],
+   "note": "Workload distribution only; no identities and no performance ranking."
+  },
+  "advisory_actions": {
+   "total": 2,
+   "by_status": {
+    "proposed": 1,
+    "approved": 0,
+    "rejected": 0,
+    "completed": 1,
+    "cancelled": 0
+   },
+   "by_category": {
+    "awareness_training": 1,
+    "incident_triage": 1
+   },
+   "proposal_to_decision": {
+    "n": 1,
+    "median_hours": 0.0,
+    "p90_hours": 0.0
+   },
+   "verification": "completion is reported by people and not independently verified"
+  },
+  "urgent_review_requests": 1
+ },
+ "dataset_b_analyst": {
+  "policy_version": "feedback_eligibility_v1",
+  "as_of": "2026-12-17T18:30:57.800247Z",
+  "scope": {
+   "alerts": 3,
+   "datasets": [
+    "cert_r5.2"
+   ],
+   "role": "analyst"
+  },
+  "caveats": [
+   "Analyst feedback is reviewed human judgement, not ground truth; confirmation and agreement rates are not detection accuracy.",
+   "Coverage describes which alerts were reviewed; unreviewed alerts are never counted as negatives.",
+   "Rates with a zero denominator are null (no_data), not zero.",
+   "Reviewer statistics are workload shares without identities; they are not performance scores.",
+   "No statistic here is evidence about any employee's intent."
+  ],
+  "complete": true,
+  "alerts": {
+   "total": 3,
+   "reviewed_in_force": 0,
+   "with_any_decision": 0,
+   "never_reviewed": 3,
+   "review_coverage": {
+    "value": 0.0,
+    "numerator": 0,
+    "denominator": 3
+   },
+   "status": {
+    "open": 3
+   }
+  },
+  "decisions": {
+   "total": 0,
+   "by_state": {
+    "effective": 0,
+    "pending_confirmation": 0,
+    "confirmed": 0,
+    "rejected": 0,
+    "disputed": 0,
+    "resolved": 0,
+    "superseded": 0,
+    "withdrawn": 0,
+    "suspended": 0,
+    "stale": 0
+   },
+   "by_kind": {},
+   "pending_confirmation": 0,
+   "unresolved_disagreements": 0
+  },
+  "outcomes_in_force": {
+   "true_positive": 0,
+   "false_positive": 0,
+   "benign_explained": 0,
+   "needs_more_information": 0
+  },
+  "reason_codes_in_force": {},
+  "false_positive_reasons": {},
+  "learning_eligibility": {
+   "unit": "employee-day",
+   "status_counts": {
+    "eligible": 0,
+    "no_alert": 0,
+    "outstanding_review": 0,
+    "no_effective_decision": 3,
+    "partially_reviewed": 0,
+    "needs_more_information": 0,
+    "conflict": 0
+   },
+   "eligible_positive": 0,
+   "eligible_negative": 0,
+   "needs_more_information": 0,
+   "conflicting": 0,
+   "partially_reviewed": 0
+  },
+  "two_person_review": {
+   "verdicts": {
+    "confirm": 0,
+    "reject": 0,
+    "disagree": 0
+   },
+   "confirmation_rate": {
+    "value": null,
+    "numerator": 0,
+    "denominator": 0,
+    "no_data": true
+   },
+   "disagreement_rate": {
+    "value": null,
+    "numerator": 0,
+    "denominator": 0,
+    "no_data": true
+   },
+   "disagreements": {
+    "open": 0,
+    "resolved": 0,
+    "voided": 0
+   },
+   "resolutions_sided_with": {},
+   "note": "Agreement between reviewers, not accuracy."
+  },
+  "turnaround": {
+   "alert_created_to_first_decision_in_force": {
+    "n": 0,
+    "median_hours": null,
+    "p90_hours": null,
+    "no_data": true
+   },
+   "two_person_proposal_to_confirmation": {
+    "n": 0,
+    "median_hours": null,
+    "p90_hours": null,
+    "no_data": true
+   }
+  },
+  "coverage": {
+   "by_dataset": {
+    "cert_r5.2": {
+     "alerts": 3,
+     "reviewed": 0,
+     "coverage": 0.0
+    }
+   },
+   "by_activity_month": {
+    "2010-06": {
+     "alerts": 3,
+     "reviewed": 0,
+     "coverage": 0.0
+    }
+   },
+   "by_risk_band": {
+    "no_linked_assessment": {
+     "alerts": 3,
+     "reviewed": 0,
+     "coverage": 0.0
+    }
+   }
+  },
+  "reviewer_workload": {
+   "distinct_proposers_in_force": 0,
+   "largest_share": null,
+   "shares_sorted": [],
+   "note": "Workload distribution only; no identities and no performance ranking."
+  },
+  "advisory_actions": {
+   "total": 0,
+   "by_status": {
+    "proposed": 0,
+    "approved": 0,
+    "rejected": 0,
+    "completed": 0,
+    "cancelled": 0
+   },
+   "by_category": {},
+   "proposal_to_decision": {
+    "n": 0,
+    "median_hours": null,
+    "p90_hours": null,
+    "no_data": true
+   },
+   "verification": "completion is reported by people and not independently verified"
+  },
+  "urgent_review_requests": 0
+ }
+}

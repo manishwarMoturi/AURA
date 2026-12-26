@@ -1,0 +1,4269 @@
+{
+ "generated_by": "scripts/evaluate_risk_scoring.py",
+ "scoring_version": "risk_v1.0",
+ "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+ "normalization_sha256": "8f48ffca1193c38fb6b6c3d92999e7ff358982bbb07ee6a10197595458d61b4d",
+ "population": {
+  "tuning": {
+   "users": 141,
+   "insider_users": 10,
+   "normal_users": 131,
+   "active_user_days": 9491,
+   "suspicious_days": 180,
+   "normal_user_days": 8842
+  },
+  "heldout": {
+   "users": 145,
+   "insider_users": 11,
+   "normal_users": 134,
+   "active_user_days": 10289,
+   "suspicious_days": 218,
+   "normal_user_days": 9581
+  },
+  "in_sample": {
+   "users": 73,
+   "insider_users": 49,
+   "normal_users": 24,
+   "active_user_days": 4916,
+   "suspicious_days": 966,
+   "normal_user_days": 1641
+  }
+ },
+ "ground_truth_days_missing_from_signals": 0,
+ "selection": {
+  "grid_size": 81,
+  "best_per_method_tuning": [
+   {
+    "method": "max_corroboration_bonus",
+    "w_ueba": 1.0,
+    "k": 4.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "bands": {
+     "medium": 66.46926,
+     "high": 66.47026,
+     "critical": 82.64163
+    },
+    "recall": 0.3888888888888889,
+    "precision": 0.5691056910569106,
+    "f1": 0.4620462046204621,
+    "pr_auc": 0.5069865965629898,
+    "normal_alerts_per_1000": 4.86315313277539,
+    "user_detection_rate": 0.8,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "recall": 0.40555555555555556,
+    "precision": 0.584,
+    "f1": 0.4786885245901639,
+    "pr_auc": 0.4627291249085848,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "within_budget": true
+   },
+   {
+    "method": "weighted_mean_corroboration",
+    "w_ueba": 0.5,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "bands": {
+     "medium": 37.834013,
+     "high": 37.835013,
+     "critical": 78.582004
+    },
+    "recall": 0.39444444444444443,
+    "precision": 0.5772357723577236,
+    "f1": 0.4686468646864686,
+    "pr_auc": 0.3058280918032335,
+    "normal_alerts_per_1000": 4.636959963809093,
+    "user_detection_rate": 0.8,
+    "within_budget": true
+   }
+  ],
+  "selected_daily": {
+   "method": "noisy_or",
+   "w_ueba": 1.0,
+   "k": 2.0,
+   "tail": 0.9,
+   "cut": 0.5
+  },
+  "temporal_grid_tuning": [
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "accumulated",
+    "half_life": 3.0,
+    "gain": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 26.325923,
+     "high": 58.645834
+    },
+    "recall": 0.4888888888888889,
+    "precision": 0.5534591194968553,
+    "f1": 0.5191740412979351,
+    "pr_auc": 0.5735786524831531,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 1.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "accumulated",
+    "half_life": 3.0,
+    "gain": 1.0,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 48.843326,
+     "high": 95.522474
+    },
+    "recall": 0.4222222222222222,
+    "precision": 0.5846153846153846,
+    "f1": 0.4903225806451613,
+    "pr_auc": 0.5273326679094426,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "accumulated",
+    "half_life": 7.0,
+    "gain": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 38.387018,
+     "high": 69.685955
+    },
+    "recall": 0.5333333333333333,
+    "precision": 0.5517241379310345,
+    "f1": 0.5423728813559322,
+    "pr_auc": 0.6143596532767707,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.7,
+    "latency_days_median": 0.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "accumulated",
+    "half_life": 7.0,
+    "gain": 1.0,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 65.347202,
+     "high": 96.97667
+    },
+    "recall": 0.43333333333333335,
+    "precision": 0.5652173913043478,
+    "f1": 0.49056603773584906,
+    "pr_auc": 0.5532971001948546,
+    "normal_alerts_per_1000": 5.089346301741687,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": false
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "accumulated",
+    "half_life": 14.0,
+    "gain": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 49.424357,
+     "high": 80.082449
+    },
+    "recall": 0.5222222222222223,
+    "precision": 0.5340909090909091,
+    "f1": 0.5280898876404494,
+    "pr_auc": 0.6260041417217272,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.7,
+    "latency_days_median": 2.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "accumulated",
+    "half_life": 14.0,
+    "gain": 1.0,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 77.295422,
+     "high": 98.019234
+    },
+    "recall": 0.46111111111111114,
+    "precision": 0.5724137931034483,
+    "f1": 0.5107692307692308,
+    "pr_auc": 0.5707798776217458,
+    "normal_alerts_per_1000": 5.089346301741687,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": false
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "max",
+    "half_life": 3.0,
+    "gain": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 26.325923,
+     "high": 76.116709
+    },
+    "recall": 0.4166666666666667,
+    "precision": 0.5859375,
+    "f1": 0.48701298701298695,
+    "pr_auc": 0.46819862795193357,
+    "normal_alerts_per_1000": 5.089346301741687,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": false
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "max",
+    "half_life": 3.0,
+    "gain": 1.0,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 48.843326,
+     "high": 98.618017
+    },
+    "recall": 0.4111111111111111,
+    "precision": 0.5873015873015873,
+    "f1": 0.48366013071895425,
+    "pr_auc": 0.4715120190183528,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "max",
+    "half_life": 7.0,
+    "gain": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 38.387018,
+     "high": 85.059457
+    },
+    "recall": 0.42777777777777776,
+    "precision": 0.5877862595419847,
+    "f1": 0.495176848874598,
+    "pr_auc": 0.47301962421810745,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "max",
+    "half_life": 7.0,
+    "gain": 1.0,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 65.347202,
+     "high": 99.336868
+    },
+    "recall": 0.4111111111111111,
+    "precision": 0.5873015873015873,
+    "f1": 0.48366013071895425,
+    "pr_auc": 0.4985982096643498,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": true
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "max",
+    "half_life": 14.0,
+    "gain": 0.5,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 49.424357,
+     "high": 90.644452
+    },
+    "recall": 0.45,
+    "precision": 0.5869565217391305,
+    "f1": 0.5094339622641509,
+    "pr_auc": 0.48046879298575734,
+    "normal_alerts_per_1000": 5.089346301741687,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": false
+   },
+   {
+    "method": "noisy_or",
+    "w_ueba": 1.0,
+    "k": 2.0,
+    "tail": 0.9,
+    "cut": 0.5,
+    "basis": "max",
+    "half_life": 14.0,
+    "gain": 1.0,
+    "bands": {
+     "medium": 81.474092,
+     "high": 94.993442,
+     "critical": 96.933339
+    },
+    "bands_acc": {
+     "medium": 77.295422,
+     "high": 99.651387
+    },
+    "recall": 0.4111111111111111,
+    "precision": 0.5873015873015873,
+    "f1": 0.48366013071895425,
+    "pr_auc": 0.5283599838535225,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "within_budget": true
+   }
+  ],
+  "daily_reference_tuning": {
+   "recall": 0.40555555555555556,
+   "user_detection_rate": 0.9,
+   "pr_auc": 0.4627291249085848,
+   "normal_alerts_per_1000": 4.976249717258538
+  },
+  "temporal_selected": true,
+  "final_params": {
+   "method": "noisy_or",
+   "w_ueba": 1.0,
+   "k": 2.0,
+   "tail": 0.9,
+   "cut": 0.5,
+   "basis": "accumulated",
+   "half_life": 3.0,
+   "gain": 0.5
+  },
+  "bands": {
+   "medium": 81.474092,
+   "high": 94.993442,
+   "critical": 96.933339
+  },
+  "bands_accumulated": {
+   "medium": 26.325923,
+   "high": 58.645834
+  }
+ },
+ "results": {
+  "tuning": {
+   "xgboost_deployed_threshold_0.9271": {
+    "suspicious_days": 180,
+    "tp": 95,
+    "fp": 156,
+    "fn": 85,
+    "precision": 0.3784860557768924,
+    "recall": 0.5277777777777778,
+    "f1": 0.4408352668213457,
+    "pr_auc": 0.5420725947795335,
+    "fpr_normal_users": 0.01300610721556209,
+    "normal_alerts_per_1000": 13.006107215562091,
+    "insider_nonincident_alerts_per_1000": 87.42004264392324,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 2.0,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 9
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 86
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2688,
+      0.7267
+     ],
+     "normal_alerts_per_1000": [
+      4.0163,
+      23.475
+     ],
+     "user_detection_rate": [
+      0.7,
+      1.0
+     ],
+     "pr_auc": [
+      0.2754,
+      0.7037
+     ],
+     "precision": [
+      0.1697,
+      0.6132
+     ]
+    }
+   },
+   "xgboost_alone@1/1000": {
+    "suspicious_days": 180,
+    "tp": 66,
+    "fp": 8,
+    "fn": 114,
+    "precision": 0.8918918918918919,
+    "recall": 0.36666666666666664,
+    "f1": 0.5196850393700787,
+    "pr_auc": 0.5420725947795335,
+    "fpr_normal_users": 0.0009047726758651889,
+    "normal_alerts_per_1000": 0.9047726758651888,
+    "insider_nonincident_alerts_per_1000": 0.0,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.5,
+    "latency_days_mean": 2.375,
+    "insiders_with_alert_before_incident": 0,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 7
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 59
+     }
+    }
+   },
+   "xgboost_alone@5/1000": {
+    "suspicious_days": 180,
+    "tp": 78,
+    "fp": 65,
+    "fn": 102,
+    "precision": 0.5454545454545454,
+    "recall": 0.43333333333333335,
+    "f1": 0.48297213622291024,
+    "pr_auc": 0.5420725947795335,
+    "fpr_normal_users": 0.0049762497172585385,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "insider_nonincident_alerts_per_1000": 44.776119402985074,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.5,
+    "latency_days_mean": 2.375,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 7
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 71
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.1806,
+      0.579
+     ],
+     "normal_alerts_per_1000": [
+      0.9308,
+      10.2616
+     ],
+     "user_detection_rate": [
+      0.5,
+      1.0
+     ],
+     "pr_auc": [
+      0.2754,
+      0.7037
+     ],
+     "precision": [
+      0.28,
+      0.833
+     ]
+    }
+   },
+   "xgboost_alone@10/1000": {
+    "suspicious_days": 180,
+    "tp": 90,
+    "fp": 125,
+    "fn": 90,
+    "precision": 0.4186046511627907,
+    "recall": 0.5,
+    "f1": 0.45569620253164556,
+    "pr_auc": 0.5420725947795335,
+    "fpr_normal_users": 0.009952499434517077,
+    "normal_alerts_per_1000": 9.952499434517076,
+    "insider_nonincident_alerts_per_1000": 78.89125799573561,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 2.25,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 7
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 83
+     }
+    }
+   },
+   "isolation_forest_alone@1/1000": {
+    "suspicious_days": 180,
+    "tp": 0,
+    "fp": 8,
+    "fn": 180,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "pr_auc": 0.04162704795686652,
+    "fpr_normal_users": 0.0009047726758651889,
+    "normal_alerts_per_1000": 0.9047726758651888,
+    "insider_nonincident_alerts_per_1000": 0.0,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 0,
+    "user_detection_rate": 0.0,
+    "latency_days_median": null,
+    "latency_days_mean": null,
+    "insiders_with_alert_before_incident": 0,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 0,
+      "days": 32,
+      "days_alerted": 0
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 0,
+      "days": 146,
+      "days_alerted": 0
+     }
+    }
+   },
+   "isolation_forest_alone@5/1000": {
+    "suspicious_days": 180,
+    "tp": 1,
+    "fp": 44,
+    "fn": 179,
+    "precision": 0.022222222222222223,
+    "recall": 0.005555555555555556,
+    "f1": 0.008888888888888889,
+    "pr_auc": 0.04162704795686652,
+    "fpr_normal_users": 0.0049762497172585385,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "insider_nonincident_alerts_per_1000": 0.0,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 1,
+    "user_detection_rate": 0.1,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 0,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 1,
+      "days": 32,
+      "days_alerted": 1
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 0,
+      "days": 146,
+      "days_alerted": 0
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.0,
+      0.0304
+     ],
+     "normal_alerts_per_1000": [
+      0.0,
+      13.3068
+     ],
+     "user_detection_rate": [
+      0.0,
+      0.3525
+     ],
+     "pr_auc": [
+      0.0255,
+      0.0729
+     ],
+     "precision": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "isolation_forest_alone@10/1000": {
+    "suspicious_days": 180,
+    "tp": 4,
+    "fp": 88,
+    "fn": 176,
+    "precision": 0.043478260869565216,
+    "recall": 0.022222222222222223,
+    "f1": 0.029411764705882353,
+    "pr_auc": 0.04162704795686652,
+    "fpr_normal_users": 0.009952499434517077,
+    "normal_alerts_per_1000": 9.952499434517076,
+    "insider_nonincident_alerts_per_1000": 0.0,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 3,
+    "user_detection_rate": 0.3,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3333333333333333,
+    "insiders_with_alert_before_incident": 0,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 2,
+      "days": 32,
+      "days_alerted": 3
+     },
+     "3": {
+      "users": 1,
+      "detected": 1,
+      "days": 2,
+      "days_alerted": 1
+     },
+     "2": {
+      "users": 4,
+      "detected": 0,
+      "days": 146,
+      "days_alerted": 0
+     }
+    }
+   },
+   "ueba_alone@1/1000": {
+    "suspicious_days": 180,
+    "tp": 3,
+    "fp": 12,
+    "fn": 177,
+    "precision": 0.2,
+    "recall": 0.016666666666666666,
+    "f1": 0.03076923076923077,
+    "pr_auc": 0.03656796836061645,
+    "fpr_normal_users": 0.0009047726758651889,
+    "normal_alerts_per_1000": 0.9047726758651888,
+    "insider_nonincident_alerts_per_1000": 8.528784648187633,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 2,
+    "user_detection_rate": 0.2,
+    "latency_days_median": 16.0,
+    "latency_days_mean": 16.0,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 1,
+      "days": 32,
+      "days_alerted": 2
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 1,
+      "days": 146,
+      "days_alerted": 1
+     }
+    }
+   },
+   "ueba_alone@5/1000": {
+    "suspicious_days": 180,
+    "tp": 9,
+    "fp": 50,
+    "fn": 171,
+    "precision": 0.15254237288135594,
+    "recall": 0.05,
+    "f1": 0.07531380753138076,
+    "pr_auc": 0.03656796836061645,
+    "fpr_normal_users": 0.0049762497172585385,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "insider_nonincident_alerts_per_1000": 12.793176972281449,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 5.5,
+    "latency_days_mean": 12.75,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 6
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 3,
+      "days": 146,
+      "days_alerted": 3
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.0238,
+      0.1092
+     ],
+     "normal_alerts_per_1000": [
+      3.3466,
+      6.6277
+     ],
+     "user_detection_rate": [
+      0.5475,
+      1.0
+     ],
+     "pr_auc": [
+      0.0673,
+      0.1493
+     ],
+     "precision": [
+      0.0993,
+      0.2178
+     ]
+    }
+   },
+   "ueba_alone@10/1000": {
+    "suspicious_days": 180,
+    "tp": 11,
+    "fp": 92,
+    "fn": 169,
+    "precision": 0.10679611650485436,
+    "recall": 0.06111111111111111,
+    "f1": 0.07773851590106007,
+    "pr_auc": 0.03656796836061645,
+    "fpr_normal_users": 0.00972630626555078,
+    "normal_alerts_per_1000": 9.72630626555078,
+    "insider_nonincident_alerts_per_1000": 12.793176972281449,
+    "n_normal_user_days": 8842,
+    "insider_users": 10,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 6.0,
+    "latency_days_mean": 14.444444444444445,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 6
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 5
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@1/1000": {
+    "suspicious_days": 180,
+    "tp": 43,
+    "fp": 8,
+    "fn": 137,
+    "precision": 0.8431372549019608,
+    "recall": 0.2388888888888889,
+    "f1": 0.3722943722943723,
+    "pr_auc": 0.5069865965629898,
+    "fpr_normal_users": 0.0009047726758651889,
+    "normal_alerts_per_1000": 0.9047726758651888,
+    "insider_nonincident_alerts_per_1000": 0.0,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 7,
+    "user_detection_rate": 0.7,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 4.428571428571429,
+    "insiders_with_alert_before_incident": 0,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 3,
+      "days": 32,
+      "days_alerted": 5
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 38
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@5/1000": {
+    "suspicious_days": 180,
+    "tp": 70,
+    "fp": 53,
+    "fn": 110,
+    "precision": 0.5691056910569106,
+    "recall": 0.3888888888888889,
+    "f1": 0.4620462046204621,
+    "pr_auc": 0.5069865965629898,
+    "fpr_normal_users": 0.00486315313277539,
+    "normal_alerts_per_1000": 4.86315313277539,
+    "insider_nonincident_alerts_per_1000": 21.321961620469082,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 1.0,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 8
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 62
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.1939,
+      0.4951
+     ],
+     "normal_alerts_per_1000": [
+      2.5508,
+      7.7903
+     ],
+     "user_detection_rate": [
+      0.5,
+      1.0
+     ],
+     "pr_auc": [
+      0.2753,
+      0.6803
+     ],
+     "precision": [
+      0.2988,
+      0.7356
+     ]
+    }
+   },
+   "max_corroboration_bonus_daily@10/1000": {
+    "suspicious_days": 180,
+    "tp": 70,
+    "fp": 53,
+    "fn": 110,
+    "precision": 0.5691056910569106,
+    "recall": 0.3888888888888889,
+    "f1": 0.4620462046204621,
+    "pr_auc": 0.5069865965629898,
+    "fpr_normal_users": 0.00486315313277539,
+    "normal_alerts_per_1000": 4.86315313277539,
+    "insider_nonincident_alerts_per_1000": 21.321961620469082,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 1.0,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 8
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 62
+     }
+    }
+   },
+   "noisy_or_daily@1/1000": {
+    "suspicious_days": 180,
+    "tp": 36,
+    "fp": 13,
+    "fn": 144,
+    "precision": 0.7346938775510204,
+    "recall": 0.2,
+    "f1": 0.314410480349345,
+    "pr_auc": 0.4627291249085848,
+    "fpr_normal_users": 0.0010178692603483375,
+    "normal_alerts_per_1000": 1.0178692603483375,
+    "insider_nonincident_alerts_per_1000": 8.528784648187633,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.6,
+    "latency_days_median": 0.5,
+    "latency_days_mean": 2.6666666666666665,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 3,
+      "days": 32,
+      "days_alerted": 5
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 3,
+      "days": 146,
+      "days_alerted": 31
+     }
+    }
+   },
+   "noisy_or_daily@5/1000": {
+    "suspicious_days": 180,
+    "tp": 73,
+    "fp": 52,
+    "fn": 107,
+    "precision": 0.584,
+    "recall": 0.40555555555555556,
+    "f1": 0.4786885245901639,
+    "pr_auc": 0.4627291249085848,
+    "fpr_normal_users": 0.0049762497172585385,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "insider_nonincident_alerts_per_1000": 17.057569296375267,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 1.0,
+    "insiders_with_alert_before_incident": 6,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 11
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 62
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2406,
+      0.5054
+     ],
+     "normal_alerts_per_1000": [
+      3.137,
+      7.2848
+     ],
+     "user_detection_rate": [
+      0.7,
+      1.0
+     ],
+     "pr_auc": [
+      0.2383,
+      0.6259
+     ],
+     "precision": [
+      0.3444,
+      0.7312
+     ]
+    }
+   },
+   "noisy_or_daily@10/1000": {
+    "suspicious_days": 180,
+    "tp": 74,
+    "fp": 66,
+    "fn": 106,
+    "precision": 0.5285714285714286,
+    "recall": 0.4111111111111111,
+    "f1": 0.4625,
+    "pr_auc": 0.4627291249085848,
+    "fpr_normal_users": 0.006220312146573173,
+    "normal_alerts_per_1000": 6.220312146573173,
+    "insider_nonincident_alerts_per_1000": 23.454157782515992,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 1.0,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 11
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 63
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@1/1000": {
+    "suspicious_days": 180,
+    "tp": 19,
+    "fp": 14,
+    "fn": 161,
+    "precision": 0.5757575757575758,
+    "recall": 0.10555555555555556,
+    "f1": 0.17840375586854462,
+    "pr_auc": 0.3058280918032335,
+    "fpr_normal_users": 0.0010178692603483375,
+    "normal_alerts_per_1000": 1.0178692603483375,
+    "insider_nonincident_alerts_per_1000": 10.660980810234541,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.6,
+    "latency_days_median": 5.0,
+    "latency_days_mean": 9.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 2,
+      "days": 32,
+      "days_alerted": 3
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 16
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@5/1000": {
+    "suspicious_days": 180,
+    "tp": 71,
+    "fp": 52,
+    "fn": 109,
+    "precision": 0.5772357723577236,
+    "recall": 0.39444444444444443,
+    "f1": 0.4686468646864686,
+    "pr_auc": 0.3058280918032335,
+    "fpr_normal_users": 0.004636959963809093,
+    "normal_alerts_per_1000": 4.636959963809093,
+    "insider_nonincident_alerts_per_1000": 23.454157782515992,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.5,
+    "latency_days_mean": 2.375,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 8
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 63
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2122,
+      0.4976
+     ],
+     "normal_alerts_per_1000": [
+      2.1297,
+      7.6071
+     ],
+     "user_detection_rate": [
+      0.5,
+      1.0
+     ],
+     "pr_auc": [
+      0.1476,
+      0.4519
+     ],
+     "precision": [
+      0.3223,
+      0.7328
+     ]
+    }
+   },
+   "weighted_mean_corroboration_daily@10/1000": {
+    "suspicious_days": 180,
+    "tp": 71,
+    "fp": 52,
+    "fn": 109,
+    "precision": 0.5772357723577236,
+    "recall": 0.39444444444444443,
+    "f1": 0.4686468646864686,
+    "pr_auc": 0.3058280918032335,
+    "fpr_normal_users": 0.004636959963809093,
+    "normal_alerts_per_1000": 4.636959963809093,
+    "insider_nonincident_alerts_per_1000": 23.454157782515992,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.8,
+    "latency_days_median": 0.5,
+    "latency_days_mean": 2.375,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 8
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 63
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@1/1000": {
+    "suspicious_days": 180,
+    "tp": 65,
+    "fp": 20,
+    "fn": 115,
+    "precision": 0.7647058823529411,
+    "recall": 0.3611111111111111,
+    "f1": 0.490566037735849,
+    "pr_auc": 0.5735786524831531,
+    "fpr_normal_users": 0.0009047726758651889,
+    "normal_alerts_per_1000": 0.9047726758651888,
+    "insider_nonincident_alerts_per_1000": 25.586353944562898,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 7,
+    "user_detection_rate": 0.7,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 2.4285714285714284,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 4,
+      "days": 32,
+      "days_alerted": 4
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 3,
+      "days": 146,
+      "days_alerted": 61
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@5/1000": {
+    "suspicious_days": 180,
+    "tp": 88,
+    "fp": 71,
+    "fn": 92,
+    "precision": 0.5534591194968553,
+    "recall": 0.4888888888888889,
+    "f1": 0.5191740412979351,
+    "pr_auc": 0.5735786524831531,
+    "fpr_normal_users": 0.0049762497172585385,
+    "normal_alerts_per_1000": 4.976249717258538,
+    "insider_nonincident_alerts_per_1000": 57.569296375266525,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 2.0,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 8
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 80
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2109,
+      0.6763
+     ],
+     "normal_alerts_per_1000": [
+      1.5863,
+      9.3491
+     ],
+     "user_detection_rate": [
+      0.7,
+      1.0
+     ],
+     "pr_auc": [
+      0.2743,
+      0.7321
+     ],
+     "precision": [
+      0.3067,
+      0.8009
+     ]
+    }
+   },
+   "SELECTED_risk_v1.0@10/1000": {
+    "suspicious_days": 180,
+    "tp": 105,
+    "fp": 126,
+    "fn": 75,
+    "precision": 0.45454545454545453,
+    "recall": 0.5833333333333334,
+    "f1": 0.5109489051094891,
+    "pr_auc": 0.5735786524831531,
+    "fpr_normal_users": 0.009952499434517077,
+    "normal_alerts_per_1000": 9.952499434517076,
+    "insider_nonincident_alerts_per_1000": 81.02345415778252,
+    "n_normal_user_days": 8842,
+    "incomplete_rate": 0.0678537561900748,
+    "not_assessed_rate": 0.0,
+    "insider_users": 10,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.9,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 1.4444444444444444,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "1": {
+      "users": 5,
+      "detected": 5,
+      "days": 32,
+      "days_alerted": 14
+     },
+     "3": {
+      "users": 1,
+      "detected": 0,
+      "days": 2,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 4,
+      "detected": 4,
+      "days": 146,
+      "days_alerted": 91
+     }
+    }
+   }
+  },
+  "heldout": {
+   "xgboost_deployed_threshold_0.9271": {
+    "suspicious_days": 218,
+    "tp": 130,
+    "fp": 193,
+    "fn": 88,
+    "precision": 0.4024767801857585,
+    "recall": 0.5963302752293578,
+    "f1": 0.4805914972273567,
+    "pr_auc": 0.5987106472731151,
+    "fpr_normal_users": 0.01283790836029642,
+    "normal_alerts_per_1000": 12.837908360296419,
+    "insider_nonincident_alerts_per_1000": 142.85714285714286,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3333333333333333,
+    "insiders_with_alert_before_incident": 5,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 126
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2492,
+      0.8506
+     ],
+     "normal_alerts_per_1000": [
+      5.903,
+      23.2172
+     ],
+     "user_detection_rate": [
+      0.2727,
+      0.8182
+     ],
+     "pr_auc": [
+      0.2656,
+      0.7881
+     ],
+     "precision": [
+      0.1686,
+      0.5259
+     ]
+    }
+   },
+   "xgboost_alone@1/1000": {
+    "suspicious_days": 218,
+    "tp": 83,
+    "fp": 4,
+    "fn": 135,
+    "precision": 0.9540229885057471,
+    "recall": 0.38073394495412843,
+    "f1": 0.5442622950819672,
+    "pr_auc": 0.5987106472731151,
+    "fpr_normal_users": 0.00031311971610479075,
+    "normal_alerts_per_1000": 0.3131197161047907,
+    "insider_nonincident_alerts_per_1000": 2.0408163265306123,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3333333333333333,
+    "insiders_with_alert_before_incident": 1,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 79
+     }
+    }
+   },
+   "xgboost_alone@5/1000": {
+    "suspicious_days": 218,
+    "tp": 104,
+    "fp": 34,
+    "fn": 114,
+    "precision": 0.7536231884057971,
+    "recall": 0.47706422018348627,
+    "f1": 0.5842696629213483,
+    "pr_auc": 0.5987106472731151,
+    "fpr_normal_users": 0.0030268239223463105,
+    "normal_alerts_per_1000": 3.0268239223463107,
+    "insider_nonincident_alerts_per_1000": 10.204081632653061,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3333333333333333,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 100
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2093,
+      0.6333
+     ],
+     "normal_alerts_per_1000": [
+      1.3679,
+      5.6676
+     ],
+     "user_detection_rate": [
+      0.2727,
+      0.8182
+     ],
+     "pr_auc": [
+      0.2656,
+      0.7881
+     ],
+     "precision": [
+      0.4051,
+      0.8683
+     ]
+    }
+   },
+   "xgboost_alone@10/1000": {
+    "suspicious_days": 218,
+    "tp": 115,
+    "fp": 124,
+    "fn": 103,
+    "precision": 0.4811715481171548,
+    "recall": 0.5275229357798165,
+    "f1": 0.5032822757111597,
+    "pr_auc": 0.5987106472731151,
+    "fpr_normal_users": 0.009080471767038932,
+    "normal_alerts_per_1000": 9.080471767038931,
+    "insider_nonincident_alerts_per_1000": 75.51020408163265,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3333333333333333,
+    "insiders_with_alert_before_incident": 5,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 111
+     }
+    }
+   },
+   "isolation_forest_alone@1/1000": {
+    "suspicious_days": 218,
+    "tp": 5,
+    "fp": 24,
+    "fn": 213,
+    "precision": 0.1724137931034483,
+    "recall": 0.022935779816513763,
+    "f1": 0.04048582995951417,
+    "pr_auc": 0.1000977967992405,
+    "fpr_normal_users": 0.0,
+    "normal_alerts_per_1000": 0.0,
+    "insider_nonincident_alerts_per_1000": 48.97959183673469,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 2,
+    "user_detection_rate": 0.18181818181818182,
+    "latency_days_median": 7.5,
+    "latency_days_mean": 7.5,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 1
+     },
+     "1": {
+      "users": 2,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 5,
+      "detected": 1,
+      "days": 202,
+      "days_alerted": 4
+     }
+    }
+   },
+   "isolation_forest_alone@5/1000": {
+    "suspicious_days": 218,
+    "tp": 15,
+    "fp": 70,
+    "fn": 203,
+    "precision": 0.17647058823529413,
+    "recall": 0.06880733944954129,
+    "f1": 0.09900990099009901,
+    "pr_auc": 0.1000977967992405,
+    "fpr_normal_users": 0.0,
+    "normal_alerts_per_1000": 0.0,
+    "insider_nonincident_alerts_per_1000": 142.85714285714286,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 3,
+    "user_detection_rate": 0.2727272727272727,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 2.3333333333333335,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 3
+     },
+     "1": {
+      "users": 2,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 5,
+      "detected": 1,
+      "days": 202,
+      "days_alerted": 12
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.0032,
+      0.1985
+     ],
+     "normal_alerts_per_1000": [
+      0.0,
+      0.0
+     ],
+     "user_detection_rate": [
+      0.0909,
+      0.5932
+     ],
+     "pr_auc": [
+      0.0377,
+      0.2431
+     ],
+     "precision": [
+      0.0385,
+      0.4286
+     ]
+    }
+   },
+   "isolation_forest_alone@10/1000": {
+    "suspicious_days": 218,
+    "tp": 25,
+    "fp": 102,
+    "fn": 193,
+    "precision": 0.1968503937007874,
+    "recall": 0.11467889908256881,
+    "f1": 0.14492753623188406,
+    "pr_auc": 0.1000977967992405,
+    "fpr_normal_users": 0.00010437323870159691,
+    "normal_alerts_per_1000": 0.10437323870159691,
+    "insider_nonincident_alerts_per_1000": 206.12244897959184,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 3,
+    "user_detection_rate": 0.2727272727272727,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 1.6666666666666667,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "1": {
+      "users": 2,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "2": {
+      "users": 5,
+      "detected": 1,
+      "days": 202,
+      "days_alerted": 21
+     }
+    }
+   },
+   "ueba_alone@1/1000": {
+    "suspicious_days": 218,
+    "tp": 2,
+    "fp": 6,
+    "fn": 216,
+    "precision": 0.25,
+    "recall": 0.009174311926605505,
+    "f1": 0.017699115044247787,
+    "pr_auc": 0.04065406746519533,
+    "fpr_normal_users": 0.0005218661935079845,
+    "normal_alerts_per_1000": 0.5218661935079846,
+    "insider_nonincident_alerts_per_1000": 2.0408163265306123,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 2,
+    "user_detection_rate": 0.18181818181818182,
+    "latency_days_median": 14.0,
+    "latency_days_mean": 14.0,
+    "insiders_with_alert_before_incident": 1,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 1
+     },
+     "2": {
+      "users": 5,
+      "detected": 1,
+      "days": 202,
+      "days_alerted": 1
+     }
+    }
+   },
+   "ueba_alone@5/1000": {
+    "suspicious_days": 218,
+    "tp": 6,
+    "fp": 70,
+    "fn": 212,
+    "precision": 0.07894736842105263,
+    "recall": 0.027522935779816515,
+    "f1": 0.04081632653061224,
+    "pr_auc": 0.04065406746519533,
+    "fpr_normal_users": 0.006993006993006993,
+    "normal_alerts_per_1000": 6.993006993006993,
+    "insider_nonincident_alerts_per_1000": 6.122448979591836,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 5,
+    "user_detection_rate": 0.45454545454545453,
+    "latency_days_median": 28.0,
+    "latency_days_mean": 23.2,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 1
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 5
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.0118,
+      0.0475
+     ],
+     "normal_alerts_per_1000": [
+      4.7528,
+      9.9513
+     ],
+     "user_detection_rate": [
+      0.1818,
+      0.7273
+     ],
+     "pr_auc": [
+      0.0564,
+      0.1668
+     ],
+     "precision": [
+      0.026,
+      0.1498
+     ]
+    }
+   },
+   "ueba_alone@10/1000": {
+    "suspicious_days": 218,
+    "tp": 8,
+    "fp": 122,
+    "fn": 210,
+    "precision": 0.06153846153846154,
+    "recall": 0.03669724770642202,
+    "f1": 0.04597701149425287,
+    "pr_auc": 0.04065406746519533,
+    "fpr_normal_users": 0.012316042166788435,
+    "normal_alerts_per_1000": 12.316042166788435,
+    "insider_nonincident_alerts_per_1000": 8.16326530612245,
+    "n_normal_user_days": 9581,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 29.5,
+    "latency_days_mean": 24.5,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "2": {
+      "users": 5,
+      "detected": 5,
+      "days": 202,
+      "days_alerted": 6
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@1/1000": {
+    "suspicious_days": 218,
+    "tp": 59,
+    "fp": 3,
+    "fn": 159,
+    "precision": 0.9516129032258065,
+    "recall": 0.2706422018348624,
+    "f1": 0.4214285714285714,
+    "pr_auc": 0.5782144329499389,
+    "fpr_normal_users": 0.00031311971610479075,
+    "normal_alerts_per_1000": 0.3131197161047907,
+    "insider_nonincident_alerts_per_1000": 0.0,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.5,
+    "latency_days_mean": 2.5,
+    "insiders_with_alert_before_incident": 0,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 3
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 56
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@5/1000": {
+    "suspicious_days": 218,
+    "tp": 94,
+    "fp": 53,
+    "fn": 124,
+    "precision": 0.6394557823129252,
+    "recall": 0.43119266055045874,
+    "f1": 0.5150684931506849,
+    "pr_auc": 0.5782144329499389,
+    "fpr_normal_users": 0.004905542218975055,
+    "normal_alerts_per_1000": 4.905542218975055,
+    "insider_nonincident_alerts_per_1000": 12.244897959183673,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.7272727272727273,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 87
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2007,
+      0.5863
+     ],
+     "normal_alerts_per_1000": [
+      2.3246,
+      7.6024
+     ],
+     "user_detection_rate": [
+      0.4545,
+      0.9091
+     ],
+     "pr_auc": [
+      0.2561,
+      0.7747
+     ],
+     "precision": [
+      0.3492,
+      0.7767
+     ]
+    }
+   },
+   "max_corroboration_bonus_daily@10/1000": {
+    "suspicious_days": 218,
+    "tp": 94,
+    "fp": 53,
+    "fn": 124,
+    "precision": 0.6394557823129252,
+    "recall": 0.43119266055045874,
+    "f1": 0.5150684931506849,
+    "pr_auc": 0.5782144329499389,
+    "fpr_normal_users": 0.004905542218975055,
+    "normal_alerts_per_1000": 4.905542218975055,
+    "insider_nonincident_alerts_per_1000": 12.244897959183673,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.7272727272727273,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 87
+     }
+    }
+   },
+   "noisy_or_daily@1/1000": {
+    "suspicious_days": 218,
+    "tp": 51,
+    "fp": 7,
+    "fn": 167,
+    "precision": 0.8793103448275862,
+    "recall": 0.23394495412844038,
+    "f1": 0.3695652173913044,
+    "pr_auc": 0.5119497297655692,
+    "fpr_normal_users": 0.0006262394322095815,
+    "normal_alerts_per_1000": 0.6262394322095814,
+    "insider_nonincident_alerts_per_1000": 2.0408163265306123,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 1.5,
+    "insiders_with_alert_before_incident": 1,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 47
+     }
+    }
+   },
+   "noisy_or_daily@5/1000": {
+    "suspicious_days": 218,
+    "tp": 91,
+    "fp": 58,
+    "fn": 127,
+    "precision": 0.610738255033557,
+    "recall": 0.41743119266055045,
+    "f1": 0.4959128065395096,
+    "pr_auc": 0.5119497297655692,
+    "fpr_normal_users": 0.005427408412483039,
+    "normal_alerts_per_1000": 5.427408412483039,
+    "insider_nonincident_alerts_per_1000": 12.244897959183673,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 7,
+    "user_detection_rate": 0.6363636363636364,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.2857142857142857,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 5,
+      "days": 202,
+      "days_alerted": 86
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.1926,
+      0.5695
+     ],
+     "normal_alerts_per_1000": [
+      2.9521,
+      8.2146
+     ],
+     "user_detection_rate": [
+      0.3636,
+      0.9091
+     ],
+     "pr_auc": [
+      0.2044,
+      0.7122
+     ],
+     "precision": [
+      0.295,
+      0.7557
+     ]
+    }
+   },
+   "noisy_or_daily@10/1000": {
+    "suspicious_days": 218,
+    "tp": 95,
+    "fp": 70,
+    "fn": 123,
+    "precision": 0.5757575757575758,
+    "recall": 0.43577981651376146,
+    "f1": 0.49608355091383816,
+    "pr_auc": 0.5119497297655692,
+    "fpr_normal_users": 0.006575514038200605,
+    "normal_alerts_per_1000": 6.575514038200605,
+    "insider_nonincident_alerts_per_1000": 14.285714285714285,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.8181818181818182,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 5,
+      "days": 202,
+      "days_alerted": 88
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@1/1000": {
+    "suspicious_days": 218,
+    "tp": 20,
+    "fp": 27,
+    "fn": 198,
+    "precision": 0.425531914893617,
+    "recall": 0.09174311926605505,
+    "f1": 0.1509433962264151,
+    "pr_auc": 0.31253842284395167,
+    "fpr_normal_users": 0.002296211251435132,
+    "normal_alerts_per_1000": 2.2962112514351323,
+    "insider_nonincident_alerts_per_1000": 10.204081632653061,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 5,
+    "user_detection_rate": 0.45454545454545453,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 6.0,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 18
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@5/1000": {
+    "suspicious_days": 218,
+    "tp": 94,
+    "fp": 59,
+    "fn": 124,
+    "precision": 0.6143790849673203,
+    "recall": 0.43119266055045874,
+    "f1": 0.5067385444743935,
+    "pr_auc": 0.31253842284395167,
+    "fpr_normal_users": 0.005427408412483039,
+    "normal_alerts_per_1000": 5.427408412483039,
+    "insider_nonincident_alerts_per_1000": 14.285714285714285,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.7272727272727273,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 87
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2007,
+      0.5863
+     ],
+     "normal_alerts_per_1000": [
+      2.4851,
+      8.3926
+     ],
+     "user_detection_rate": [
+      0.4545,
+      0.9091
+     ],
+     "pr_auc": [
+      0.117,
+      0.4805
+     ],
+     "precision": [
+      0.3315,
+      0.7625
+     ]
+    }
+   },
+   "weighted_mean_corroboration_daily@10/1000": {
+    "suspicious_days": 218,
+    "tp": 94,
+    "fp": 59,
+    "fn": 124,
+    "precision": 0.6143790849673203,
+    "recall": 0.43119266055045874,
+    "f1": 0.5067385444743935,
+    "pr_auc": 0.31253842284395167,
+    "fpr_normal_users": 0.005427408412483039,
+    "normal_alerts_per_1000": 5.427408412483039,
+    "insider_nonincident_alerts_per_1000": 14.285714285714285,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 8,
+    "user_detection_rate": 0.7272727272727273,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 87
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@1/1000": {
+    "suspicious_days": 218,
+    "tp": 95,
+    "fp": 11,
+    "fn": 123,
+    "precision": 0.8962264150943396,
+    "recall": 0.43577981651376146,
+    "f1": 0.5864197530864197,
+    "pr_auc": 0.6401911152402582,
+    "fpr_normal_users": 0.0009393591483143722,
+    "normal_alerts_per_1000": 0.9393591483143723,
+    "insider_nonincident_alerts_per_1000": 4.081632653061225,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 5,
+    "user_detection_rate": 0.45454545454545453,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 1.2,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 93
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@5/1000": {
+    "suspicious_days": 218,
+    "tp": 119,
+    "fp": 63,
+    "fn": 99,
+    "precision": 0.6538461538461539,
+    "recall": 0.5458715596330275,
+    "f1": 0.5950000000000001,
+    "pr_auc": 0.6401911152402582,
+    "fpr_normal_users": 0.005009915457676652,
+    "normal_alerts_per_1000": 5.009915457676652,
+    "insider_nonincident_alerts_per_1000": 30.612244897959183,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 5,
+    "user_detection_rate": 0.45454545454545453,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 1.0,
+    "insiders_with_alert_before_incident": 3,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 115
+     }
+    },
+    "bootstrap_95ci": {
+     "recall": [
+      0.2321,
+      0.7322
+     ],
+     "normal_alerts_per_1000": [
+      2.4892,
+      8.5945
+     ],
+     "user_detection_rate": [
+      0.1818,
+      0.7273
+     ],
+     "pr_auc": [
+      0.2699,
+      0.8428
+     ],
+     "precision": [
+      0.3245,
+      0.7844
+     ]
+    }
+   },
+   "SELECTED_risk_v1.0@10/1000": {
+    "suspicious_days": 218,
+    "tp": 135,
+    "fp": 121,
+    "fn": 83,
+    "precision": 0.52734375,
+    "recall": 0.6192660550458715,
+    "f1": 0.569620253164557,
+    "pr_auc": 0.6401911152402582,
+    "fpr_normal_users": 0.009289218244442125,
+    "normal_alerts_per_1000": 9.289218244442125,
+    "insider_nonincident_alerts_per_1000": 65.3061224489796,
+    "n_normal_user_days": 9581,
+    "incomplete_rate": 0.07036641072990572,
+    "not_assessed_rate": 0.0,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "user_detection_rate": 0.5454545454545454,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3333333333333333,
+    "insiders_with_alert_before_incident": 4,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 5
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 130
+     }
+    }
+   }
+  },
+  "in_sample": {
+   "xgboost_deployed_threshold_0.9271": {
+    "suspicious_days": 966,
+    "tp": 677,
+    "fp": 346,
+    "fn": 289,
+    "precision": 0.6617790811339198,
+    "recall": 0.7008281573498965,
+    "f1": 0.6807440925087983,
+    "pr_auc": 0.81844287412824,
+    "fpr_normal_users": 0.005484460694698354,
+    "normal_alerts_per_1000": 5.484460694698354,
+    "insider_nonincident_alerts_per_1000": 145.95062797747943,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 46,
+    "user_detection_rate": 0.9387755102040817,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.10869565217391304,
+    "insiders_with_alert_before_incident": 24,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 615
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 60
+     },
+     "3": {
+      "users": 5,
+      "detected": 2,
+      "days": 10,
+      "days_alerted": 2
+     }
+    }
+   },
+   "xgboost_alone@1/1000": {
+    "suspicious_days": 966,
+    "tp": 422,
+    "fp": 11,
+    "fn": 544,
+    "precision": 0.9745958429561201,
+    "recall": 0.43685300207039335,
+    "f1": 0.6032880629020729,
+    "pr_auc": 0.81844287412824,
+    "fpr_normal_users": 0.0,
+    "normal_alerts_per_1000": 0.0,
+    "insider_nonincident_alerts_per_1000": 4.76396708531832,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 44,
+    "user_detection_rate": 0.8979591836734694,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.75,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 375
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 47
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "xgboost_alone@5/1000": {
+    "suspicious_days": 966,
+    "tp": 530,
+    "fp": 76,
+    "fn": 436,
+    "precision": 0.8745874587458746,
+    "recall": 0.5486542443064182,
+    "f1": 0.6743002544529262,
+    "pr_auc": 0.81844287412824,
+    "fpr_normal_users": 0.001218769043266301,
+    "normal_alerts_per_1000": 1.2187690432663012,
+    "insider_nonincident_alerts_per_1000": 32.04850584668688,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 44,
+    "user_detection_rate": 0.8979591836734694,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.6818181818181818,
+    "insiders_with_alert_before_incident": 16,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 479
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 51
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "xgboost_alone@10/1000": {
+    "suspicious_days": 966,
+    "tp": 625,
+    "fp": 214,
+    "fn": 341,
+    "precision": 0.7449344457687723,
+    "recall": 0.6469979296066253,
+    "f1": 0.6925207756232687,
+    "pr_auc": 0.81844287412824,
+    "fpr_normal_users": 0.0030469226081657527,
+    "normal_alerts_per_1000": 3.0469226081657528,
+    "insider_nonincident_alerts_per_1000": 90.51537462104807,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 45,
+    "user_detection_rate": 0.9183673469387755,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.13333333333333333,
+    "insiders_with_alert_before_incident": 19,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 566
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 58
+     },
+     "3": {
+      "users": 5,
+      "detected": 1,
+      "days": 10,
+      "days_alerted": 1
+     }
+    }
+   },
+   "isolation_forest_alone@1/1000": {
+    "suspicious_days": 966,
+    "tp": 1,
+    "fp": 1,
+    "fn": 965,
+    "precision": 0.5,
+    "recall": 0.0010351966873706005,
+    "f1": 0.002066115702479339,
+    "pr_auc": 0.3033294797950251,
+    "fpr_normal_users": 0.0,
+    "normal_alerts_per_1000": 0.0,
+    "insider_nonincident_alerts_per_1000": 0.43308791684711995,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 1,
+    "user_detection_rate": 0.02040816326530612,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 1.0,
+    "insiders_with_alert_before_incident": 1,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 0,
+      "days": 840,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 23,
+      "detected": 0,
+      "days": 116,
+      "days_alerted": 0
+     },
+     "3": {
+      "users": 5,
+      "detected": 1,
+      "days": 10,
+      "days_alerted": 1
+     }
+    }
+   },
+   "isolation_forest_alone@5/1000": {
+    "suspicious_days": 966,
+    "tp": 3,
+    "fp": 22,
+    "fn": 963,
+    "precision": 0.12,
+    "recall": 0.003105590062111801,
+    "f1": 0.006054490413723511,
+    "pr_auc": 0.3033294797950251,
+    "fpr_normal_users": 0.001218769043266301,
+    "normal_alerts_per_1000": 1.2187690432663012,
+    "insider_nonincident_alerts_per_1000": 8.6617583369424,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 2,
+    "user_detection_rate": 0.04081632653061224,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.0,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 0,
+      "days": 840,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 23,
+      "detected": 1,
+      "days": 116,
+      "days_alerted": 1
+     },
+     "3": {
+      "users": 5,
+      "detected": 1,
+      "days": 10,
+      "days_alerted": 2
+     }
+    }
+   },
+   "isolation_forest_alone@10/1000": {
+    "suspicious_days": 966,
+    "tp": 10,
+    "fp": 59,
+    "fn": 956,
+    "precision": 0.14492753623188406,
+    "recall": 0.010351966873706004,
+    "f1": 0.01932367149758454,
+    "pr_auc": 0.3033294797950251,
+    "fpr_normal_users": 0.008531383302864107,
+    "normal_alerts_per_1000": 8.531383302864107,
+    "insider_nonincident_alerts_per_1000": 19.4889562581204,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 9,
+    "user_detection_rate": 0.1836734693877551,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.4444444444444444,
+    "insiders_with_alert_before_incident": 5,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 0,
+      "days": 840,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 23,
+      "detected": 4,
+      "days": 116,
+      "days_alerted": 4
+     },
+     "3": {
+      "users": 5,
+      "detected": 5,
+      "days": 10,
+      "days_alerted": 6
+     }
+    }
+   },
+   "ueba_alone@1/1000": {
+    "suspicious_days": 966,
+    "tp": 7,
+    "fp": 23,
+    "fn": 959,
+    "precision": 0.23333333333333334,
+    "recall": 0.007246376811594203,
+    "f1": 0.014056224899598393,
+    "pr_auc": 0.24991154150475833,
+    "fpr_normal_users": 0.0006093845216331506,
+    "normal_alerts_per_1000": 0.6093845216331506,
+    "insider_nonincident_alerts_per_1000": 9.52793417063664,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 7,
+    "user_detection_rate": 0.14285714285714285,
+    "latency_days_median": 4.0,
+    "latency_days_mean": 10.0,
+    "insiders_with_alert_before_incident": 17,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 2,
+      "days": 840,
+      "days_alerted": 2
+     },
+     "1": {
+      "users": 23,
+      "detected": 5,
+      "days": 116,
+      "days_alerted": 5
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "ueba_alone@5/1000": {
+    "suspicious_days": 966,
+    "tp": 31,
+    "fp": 55,
+    "fn": 935,
+    "precision": 0.36046511627906974,
+    "recall": 0.032091097308488616,
+    "f1": 0.05893536121673004,
+    "pr_auc": 0.24991154150475833,
+    "fpr_normal_users": 0.0042656916514320535,
+    "normal_alerts_per_1000": 4.2656916514320535,
+    "insider_nonincident_alerts_per_1000": 20.78822000866176,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 21,
+    "user_detection_rate": 0.42857142857142855,
+    "latency_days_median": 10.0,
+    "latency_days_mean": 15.857142857142858,
+    "insiders_with_alert_before_incident": 29,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 11,
+      "days": 840,
+      "days_alerted": 18
+     },
+     "1": {
+      "users": 23,
+      "detected": 10,
+      "days": 116,
+      "days_alerted": 13
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "ueba_alone@10/1000": {
+    "suspicious_days": 966,
+    "tp": 36,
+    "fp": 70,
+    "fn": 930,
+    "precision": 0.33962264150943394,
+    "recall": 0.037267080745341616,
+    "f1": 0.06716417910447761,
+    "pr_auc": 0.24991154150475833,
+    "fpr_normal_users": 0.006703229737964655,
+    "normal_alerts_per_1000": 6.703229737964655,
+    "insider_nonincident_alerts_per_1000": 25.552187093980077,
+    "n_normal_user_days": 1641,
+    "insider_users": 49,
+    "insider_users_detected": 23,
+    "user_detection_rate": 0.46938775510204084,
+    "latency_days_median": 16.0,
+    "latency_days_mean": 17.695652173913043,
+    "insiders_with_alert_before_incident": 32,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 13,
+      "days": 840,
+      "days_alerted": 23
+     },
+     "1": {
+      "users": 23,
+      "detected": 10,
+      "days": 116,
+      "days_alerted": 13
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@1/1000": {
+    "suspicious_days": 966,
+    "tp": 271,
+    "fp": 4,
+    "fn": 695,
+    "precision": 0.9854545454545455,
+    "recall": 0.2805383022774327,
+    "f1": 0.4367445608380338,
+    "pr_auc": 0.8006322099067332,
+    "fpr_normal_users": 0.0,
+    "normal_alerts_per_1000": 0.0,
+    "insider_nonincident_alerts_per_1000": 1.7323516673884798,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 41,
+    "user_detection_rate": 0.8367346938775511,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 2.4146341463414633,
+    "insiders_with_alert_before_incident": 2,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 232
+     },
+     "1": {
+      "users": 23,
+      "detected": 20,
+      "days": 116,
+      "days_alerted": 39
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@5/1000": {
+    "suspicious_days": 966,
+    "tp": 457,
+    "fp": 65,
+    "fn": 509,
+    "precision": 0.8754789272030651,
+    "recall": 0.4730848861283644,
+    "f1": 0.614247311827957,
+    "pr_auc": 0.8006322099067332,
+    "fpr_normal_users": 0.001218769043266301,
+    "normal_alerts_per_1000": 1.2187690432663012,
+    "insider_nonincident_alerts_per_1000": 27.28453876136856,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 47,
+    "user_detection_rate": 0.9591836734693877,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.425531914893617,
+    "insiders_with_alert_before_incident": 25,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 402
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 52
+     },
+     "3": {
+      "users": 5,
+      "detected": 3,
+      "days": 10,
+      "days_alerted": 3
+     }
+    }
+   },
+   "max_corroboration_bonus_daily@10/1000": {
+    "suspicious_days": 966,
+    "tp": 457,
+    "fp": 65,
+    "fn": 509,
+    "precision": 0.8754789272030651,
+    "recall": 0.4730848861283644,
+    "f1": 0.614247311827957,
+    "pr_auc": 0.8006322099067332,
+    "fpr_normal_users": 0.001218769043266301,
+    "normal_alerts_per_1000": 1.2187690432663012,
+    "insider_nonincident_alerts_per_1000": 27.28453876136856,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 47,
+    "user_detection_rate": 0.9591836734693877,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.425531914893617,
+    "insiders_with_alert_before_incident": 25,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 402
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 52
+     },
+     "3": {
+      "users": 5,
+      "detected": 3,
+      "days": 10,
+      "days_alerted": 3
+     }
+    }
+   },
+   "noisy_or_daily@1/1000": {
+    "suspicious_days": 966,
+    "tp": 231,
+    "fp": 22,
+    "fn": 735,
+    "precision": 0.9130434782608695,
+    "recall": 0.2391304347826087,
+    "f1": 0.3789991796554553,
+    "pr_auc": 0.7754917869805354,
+    "fpr_normal_users": 0.0006093845216331506,
+    "normal_alerts_per_1000": 0.6093845216331506,
+    "insider_nonincident_alerts_per_1000": 9.09484625378952,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 39,
+    "user_detection_rate": 0.7959183673469388,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 2.4615384615384617,
+    "insiders_with_alert_before_incident": 13,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 20,
+      "days": 840,
+      "days_alerted": 192
+     },
+     "1": {
+      "users": 23,
+      "detected": 19,
+      "days": 116,
+      "days_alerted": 39
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "noisy_or_daily@5/1000": {
+    "suspicious_days": 966,
+    "tp": 455,
+    "fp": 77,
+    "fn": 511,
+    "precision": 0.8552631578947368,
+    "recall": 0.47101449275362317,
+    "f1": 0.6074766355140186,
+    "pr_auc": 0.7754917869805354,
+    "fpr_normal_users": 0.0030469226081657527,
+    "normal_alerts_per_1000": 3.0469226081657528,
+    "insider_nonincident_alerts_per_1000": 31.182330012992637,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 45,
+    "user_detection_rate": 0.9183673469387755,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.4444444444444444,
+    "insiders_with_alert_before_incident": 34,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 402
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 52
+     },
+     "3": {
+      "users": 5,
+      "detected": 1,
+      "days": 10,
+      "days_alerted": 1
+     }
+    }
+   },
+   "noisy_or_daily@10/1000": {
+    "suspicious_days": 966,
+    "tp": 463,
+    "fp": 89,
+    "fn": 503,
+    "precision": 0.8387681159420289,
+    "recall": 0.47929606625258797,
+    "f1": 0.6100131752305665,
+    "pr_auc": 0.7754917869805354,
+    "fpr_normal_users": 0.003656307129798903,
+    "normal_alerts_per_1000": 3.656307129798903,
+    "insider_nonincident_alerts_per_1000": 35.94629709831096,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 47,
+    "user_detection_rate": 0.9591836734693877,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3829787234042553,
+    "insiders_with_alert_before_incident": 36,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 406
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 54
+     },
+     "3": {
+      "users": 5,
+      "detected": 3,
+      "days": 10,
+      "days_alerted": 3
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@1/1000": {
+    "suspicious_days": 966,
+    "tp": 106,
+    "fp": 39,
+    "fn": 860,
+    "precision": 0.7310344827586207,
+    "recall": 0.10973084886128365,
+    "f1": 0.1908190819081908,
+    "pr_auc": 0.6289567963053314,
+    "fpr_normal_users": 0.001218769043266301,
+    "normal_alerts_per_1000": 1.2187690432663012,
+    "insider_nonincident_alerts_per_1000": 16.02425292334344,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 35,
+    "user_detection_rate": 0.7142857142857143,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 3.942857142857143,
+    "insiders_with_alert_before_incident": 16,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 18,
+      "days": 840,
+      "days_alerted": 84
+     },
+     "1": {
+      "users": 23,
+      "detected": 17,
+      "days": 116,
+      "days_alerted": 22
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@5/1000": {
+    "suspicious_days": 966,
+    "tp": 462,
+    "fp": 71,
+    "fn": 504,
+    "precision": 0.8667917448405253,
+    "recall": 0.4782608695652174,
+    "f1": 0.6164109406270848,
+    "pr_auc": 0.6289567963053314,
+    "fpr_normal_users": 0.002437538086532602,
+    "normal_alerts_per_1000": 2.4375380865326024,
+    "insider_nonincident_alerts_per_1000": 29.016890428757037,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 47,
+    "user_detection_rate": 0.9591836734693877,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3829787234042553,
+    "insiders_with_alert_before_incident": 25,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 406
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 53
+     },
+     "3": {
+      "users": 5,
+      "detected": 3,
+      "days": 10,
+      "days_alerted": 3
+     }
+    }
+   },
+   "weighted_mean_corroboration_daily@10/1000": {
+    "suspicious_days": 966,
+    "tp": 462,
+    "fp": 71,
+    "fn": 504,
+    "precision": 0.8667917448405253,
+    "recall": 0.4782608695652174,
+    "f1": 0.6164109406270848,
+    "pr_auc": 0.6289567963053314,
+    "fpr_normal_users": 0.002437538086532602,
+    "normal_alerts_per_1000": 2.4375380865326024,
+    "insider_nonincident_alerts_per_1000": 29.016890428757037,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 47,
+    "user_detection_rate": 0.9591836734693877,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.3829787234042553,
+    "insiders_with_alert_before_incident": 25,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 406
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 53
+     },
+     "3": {
+      "users": 5,
+      "detected": 3,
+      "days": 10,
+      "days_alerted": 3
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@1/1000": {
+    "suspicious_days": 966,
+    "tp": 461,
+    "fp": 39,
+    "fn": 505,
+    "precision": 0.922,
+    "recall": 0.4772256728778468,
+    "f1": 0.6289222373806276,
+    "pr_auc": 0.846674508330063,
+    "fpr_normal_users": 0.0006093845216331506,
+    "normal_alerts_per_1000": 0.6093845216331506,
+    "insider_nonincident_alerts_per_1000": 16.45734084019056,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 41,
+    "user_detection_rate": 0.8367346938775511,
+    "latency_days_median": 1.0,
+    "latency_days_mean": 1.9268292682926829,
+    "insiders_with_alert_before_incident": 7,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 427
+     },
+     "1": {
+      "users": 23,
+      "detected": 20,
+      "days": 116,
+      "days_alerted": 34
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@5/1000": {
+    "suspicious_days": 966,
+    "tp": 621,
+    "fp": 138,
+    "fn": 345,
+    "precision": 0.8181818181818182,
+    "recall": 0.6428571428571429,
+    "f1": 0.7200000000000001,
+    "pr_auc": 0.846674508330063,
+    "fpr_normal_users": 0.0018281535648994515,
+    "normal_alerts_per_1000": 1.8281535648994516,
+    "insider_nonincident_alerts_per_1000": 58.466868774361195,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 44,
+    "user_detection_rate": 0.8979591836734694,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.7045454545454546,
+    "insiders_with_alert_before_incident": 20,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 565
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 56
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   },
+   "SELECTED_risk_v1.0@10/1000": {
+    "suspicious_days": 966,
+    "tp": 709,
+    "fp": 241,
+    "fn": 257,
+    "precision": 0.7463157894736843,
+    "recall": 0.7339544513457557,
+    "f1": 0.7400835073068894,
+    "pr_auc": 0.846674508330063,
+    "fpr_normal_users": 0.0018281535648994515,
+    "normal_alerts_per_1000": 1.8281535648994516,
+    "insider_nonincident_alerts_per_1000": 103.07492420961455,
+    "n_normal_user_days": 1641,
+    "incomplete_rate": 0.07445077298616762,
+    "not_assessed_rate": 0.0,
+    "insider_users": 49,
+    "insider_users_detected": 44,
+    "user_detection_rate": 0.8979591836734694,
+    "latency_days_median": 0.0,
+    "latency_days_mean": 0.36363636363636365,
+    "insiders_with_alert_before_incident": 29,
+    "per_scenario": {
+     "2": {
+      "users": 21,
+      "detected": 21,
+      "days": 840,
+      "days_alerted": 645
+     },
+     "1": {
+      "users": 23,
+      "detected": 23,
+      "days": 116,
+      "days_alerted": 64
+     },
+     "3": {
+      "users": 5,
+      "detected": 0,
+      "days": 10,
+      "days_alerted": 0
+     }
+    }
+   }
+  }
+ },
+ "missed_by_xgboost": {
+  "tuning": {
+   "suspicious_days_missed_by_xgb_deployed": 85,
+   "of_which_selected_engine_high_band": 9,
+   "suspicious_days_caught_by_xgb_but_not_engine": 16,
+   "normal_user_days_engine_high_not_xgb": 14
+  },
+  "heldout": {
+   "suspicious_days_missed_by_xgb_deployed": 88,
+   "of_which_selected_engine_high_band": 6,
+   "suspicious_days_caught_by_xgb_but_not_engine": 17,
+   "normal_user_days_engine_high_not_xgb": 26
+  }
+ },
+ "examples": {
+  "normal": {
+   "employee": "IWM0816",
+   "activity_date": "2010-08-26",
+   "ground_truth_label_eval_only": 0,
+   "assessment": {
+    "employee_id": "IWM0816",
+    "activity_date": "2010-08-26",
+    "scoring_version": "risk_v1.0",
+    "status": "complete",
+    "daily_score": 38.9825,
+    "accumulated_score": 1.3152,
+    "band": "low",
+    "band_basis": "accumulated",
+    "coverage": 1.0,
+    "contributions": [
+     {
+      "source": "xgboost",
+      "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "status": "ok",
+      "contribution": 0.3898254322716511,
+      "confidence": null,
+      "finding": "XGBoost score 0.4974 (normal at the unchanged threshold 0.927122175693512); percentile 0.9390 among normal tuning days",
+      "evidence_refs": {
+       "shap_top": [
+        {
+         "feature": "usb_connect",
+         "value": 0.0,
+         "shap_value": -0.80718
+        },
+        {
+         "feature": "after_hours_logon",
+         "value": 0.0,
+         "shap_value": 0.43605
+        },
+        {
+         "feature": "http_after_hours",
+         "value": 6.0,
+         "shap_value": 0.42939
+        },
+        {
+         "feature": "usb_disconnect",
+         "value": 0.0,
+         "shap_value": -0.34358
+        },
+        {
+         "feature": "http_cloud_storage",
+         "value": 0.0,
+         "shap_value": 0.24425
+        }
+       ]
+      },
+      "evidence_domains": [
+       "http",
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.49735119938850403,
+       "classification": "normal",
+       "threshold": 0.927122175693512,
+       "percentile": 0.9389825432271651,
+       "note": "percentile among normal days, not a probability of malicious intent"
+      }
+     },
+     {
+      "source": "ueba",
+      "source_version": "ueba_v1.0",
+      "status": "ok",
+      "contribution": 0.0,
+      "confidence": null,
+      "finding": "No notable personal deviations",
+      "evidence_refs": {
+       "notable_metrics": [],
+       "email_evidence": {
+        "emails_sent": 9,
+        "total_recipients": 18,
+        "external_recipient_count": 0,
+        "emails_with_external_recipients": 0,
+        "attachment_count": 2,
+        "total_size_bytes": 308328,
+        "after_hours_email_count": 0,
+        "new_external_domain_count": 0,
+        "email_history_days_before": 234
+       },
+       "file_evidence": {
+        "removable_media_file_copies": 0,
+        "after_hours_file_copies": 0,
+        "extension_counts": {}
+       }
+      },
+      "evidence_domains": [],
+      "data_quality_warnings": [],
+      "details": {
+       "group_deviation": {},
+       "n_scored_metrics": 12
+      }
+     },
+     {
+      "source": "isolation_forest",
+      "source_version": "isolation_forest_v1 (experimental)",
+      "status": "ok",
+      "contribution": 0.0,
+      "confidence": null,
+      "finding": "Experimental anomaly score 0.3471; percentile 0.5037 among normal tuning days",
+      "evidence_refs": {},
+      "evidence_domains": [
+       "device",
+       "http",
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.34709916664764556,
+       "percentile": 0.5037188769173596,
+       "experimental": true
+      }
+     },
+     {
+      "source": "semantic_reviewed",
+      "source_version": "semantic_reviewed_v1",
+      "status": "not_available",
+      "contribution": null,
+      "confidence": null,
+      "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+      "evidence_refs": {},
+      "evidence_domains": [],
+      "data_quality_warnings": [],
+      "details": {}
+     }
+    ],
+    "corroboration": {
+     "corroborated": false,
+     "agreement_on_shared_evidence_only": false,
+     "extreme_single_source": false,
+     "n_sources_above_cutoff": 0,
+     "band_capped_no_corroboration": false,
+     "overlap_rule": "each_unique"
+    },
+    "temporal": {
+     "half_life_days": 3.0,
+     "evidence_floor": 81.474092,
+     "gain": 0.5,
+     "reset": null,
+     "elapsed_days": 1,
+     "evidence_added": 0.0,
+     "decayed_prior": 1.3152
+    },
+    "warnings": [
+     "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)"
+    ],
+    "versions": {
+     "scoring": "risk_v1.0",
+     "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+     "normalization": "risk_norm_v1.0",
+     "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+     "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+     "baseline": "stat_baseline_v1.0",
+     "aggregation_method": "noisy_or"
+    },
+    "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions."
+   }
+  },
+  "unusual_missed_by_xgboost": {
+   "employee": "BTL0226",
+   "activity_date": "2010-10-08",
+   "ground_truth_label_eval_only": 1,
+   "assessment": {
+    "employee_id": "BTL0226",
+    "activity_date": "2010-10-08",
+    "scoring_version": "risk_v1.0",
+    "status": "complete",
+    "daily_score": 98.9572,
+    "accumulated_score": 63.8251,
+    "band": "critical",
+    "band_basis": "accumulated",
+    "coverage": 1.0,
+    "contributions": [
+     {
+      "source": "xgboost",
+      "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "status": "ok",
+      "contribution": 0.7905452003096083,
+      "confidence": null,
+      "finding": "XGBoost score 0.8894 (normal at the unchanged threshold 0.927122175693512); percentile 0.9791 among normal tuning days",
+      "evidence_refs": {
+       "shap_top": [
+        {
+         "feature": "http_visits",
+         "value": 96.0,
+         "shap_value": 1.98464
+        },
+        {
+         "feature": "after_hours_logon",
+         "value": 1.0,
+         "shap_value": -1.35807
+        },
+        {
+         "feature": "logoff_count",
+         "value": 2.0,
+         "shap_value": 0.89541
+        },
+        {
+         "feature": "http_after_hours",
+         "value": 1.0,
+         "shap_value": -0.6377
+        },
+        {
+         "feature": "usb_connect_after_hours",
+         "value": 2.0,
+         "shap_value": 0.4988
+        }
+       ]
+      },
+      "evidence_domains": [
+       "http",
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.8894348740577698,
+       "classification": "normal",
+       "threshold": 0.927122175693512,
+       "percentile": 0.9790545200309608,
+       "note": "percentile among normal days, not a probability of malicious intent"
+      }
+     },
+     {
+      "source": "ueba",
+      "source_version": "ueba_v1.0",
+      "status": "ok",
+      "contribution": 0.950212931632136,
+      "confidence": null,
+      "finding": "Notable increases vs own history in: removable_media (statistical deviation, not evidence of wrongdoing)",
+      "evidence_refs": {
+       "notable_metrics": [
+        "removable_media_file_copies"
+       ],
+       "email_evidence": {
+        "emails_sent": 9,
+        "total_recipients": 22,
+        "external_recipient_count": 19,
+        "emails_with_external_recipients": 8,
+        "attachment_count": 3,
+        "total_size_bytes": 281312,
+        "after_hours_email_count": 0,
+        "new_external_domain_count": 0,
+        "email_history_days_before": 277
+       },
+       "file_evidence": {
+        "removable_media_file_copies": 3,
+        "after_hours_file_copies": 3,
+        "extension_counts": {
+         ".doc": 2,
+         ".jpg": 1
+        }
+       }
+      },
+      "evidence_domains": [
+       "file"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "group_deviation": {
+        "removable_media": 6.0
+       },
+       "n_scored_metrics": 12
+      }
+     },
+     {
+      "source": "isolation_forest",
+      "source_version": "isolation_forest_v1 (experimental)",
+      "status": "ok",
+      "contribution": 0.6935200688799105,
+      "confidence": null,
+      "finding": "Experimental anomaly score 0.5603; percentile 0.9694 among normal tuning days",
+      "evidence_refs": {},
+      "evidence_domains": [
+       "device",
+       "http",
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.560334341423926,
+       "percentile": 0.9693520068879911,
+       "experimental": true
+      }
+     },
+     {
+      "source": "semantic_reviewed",
+      "source_version": "semantic_reviewed_v1",
+      "status": "not_available",
+      "contribution": null,
+      "confidence": null,
+      "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+      "evidence_refs": {},
+      "evidence_domains": [],
+      "data_quality_warnings": [],
+      "details": {}
+     }
+    ],
+    "corroboration": {
+     "corroborated": true,
+     "agreement_on_shared_evidence_only": false,
+     "extreme_single_source": false,
+     "n_sources_above_cutoff": 2,
+     "band_capped_no_corroboration": false,
+     "overlap_rule": "each_unique"
+    },
+    "temporal": {
+     "half_life_days": 3.0,
+     "evidence_floor": 81.474092,
+     "gain": 0.5,
+     "reset": null,
+     "elapsed_days": 1,
+     "evidence_added": 0.471856,
+     "decayed_prior": 31.5057
+    },
+    "warnings": [
+     "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)"
+    ],
+    "versions": {
+     "scoring": "risk_v1.0",
+     "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+     "normalization": "risk_norm_v1.0",
+     "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+     "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+     "baseline": "stat_baseline_v1.0",
+     "aggregation_method": "noisy_or"
+    },
+    "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions."
+   }
+  },
+  "suspicious_missed_by_both": {
+   "employee": "BBS0039",
+   "activity_date": "2010-08-12",
+   "ground_truth_label_eval_only": 1,
+   "assessment": {
+    "employee_id": "BBS0039",
+    "activity_date": "2010-08-12",
+    "scoring_version": "risk_v1.0",
+    "status": "complete",
+    "daily_score": 92.8186,
+    "accumulated_score": 30.618,
+    "band": "medium",
+    "band_basis": "accumulated",
+    "coverage": 1.0,
+    "contributions": [
+     {
+      "source": "xgboost",
+      "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "status": "ok",
+      "contribution": 0.8563727430139048,
+      "confidence": null,
+      "finding": "XGBoost score 0.9178 (normal at the unchanged threshold 0.927122175693512); percentile 0.9856 among normal tuning days",
+      "evidence_refs": {
+       "shap_top": [
+        {
+         "feature": "distinct_pcs",
+         "value": 3.0,
+         "shap_value": -1.60779
+        },
+        {
+         "feature": "http_visits",
+         "value": 117.0,
+         "shap_value": 1.54886
+        },
+        {
+         "feature": "http_after_hours",
+         "value": 14.0,
+         "shap_value": 0.83434
+        },
+        {
+         "feature": "usb_connect",
+         "value": 2.0,
+         "shap_value": 0.773
+        },
+        {
+         "feature": "logon_count",
+         "value": 4.0,
+         "shap_value": -0.58901
+        }
+       ]
+      },
+      "evidence_domains": [
+       "http"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.9177634119987488,
+       "classification": "normal",
+       "threshold": 0.927122175693512,
+       "percentile": 0.9856372743013905,
+       "note": "percentile among normal days, not a probability of malicious intent"
+      }
+     },
+     {
+      "source": "ueba",
+      "source_version": "ueba_v1.0",
+      "status": "ok",
+      "contribution": 0.5,
+      "confidence": null,
+      "finding": "Notable increases vs own history in: usb (statistical deviation, not evidence of wrongdoing)",
+      "evidence_refs": {
+       "notable_metrics": [
+        "usb_connect"
+       ],
+       "email_evidence": {
+        "emails_sent": 13,
+        "total_recipients": 20,
+        "external_recipient_count": 0,
+        "emails_with_external_recipients": 0,
+        "attachment_count": 5,
+        "total_size_bytes": 392719,
+        "after_hours_email_count": 0,
+        "new_external_domain_count": 0,
+        "email_history_days_before": 220
+       },
+       "file_evidence": {
+        "removable_media_file_copies": 1,
+        "after_hours_file_copies": 0,
+        "extension_counts": {
+         ".exe": 1
+        }
+       }
+      },
+      "evidence_domains": [
+       "device"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "group_deviation": {
+        "usb": 4.0
+       },
+       "n_scored_metrics": 12
+      }
+     },
+     {
+      "source": "isolation_forest",
+      "source_version": "isolation_forest_v1 (experimental)",
+      "status": "ok",
+      "contribution": 0.7227746324961349,
+      "confidence": null,
+      "finding": "Experimental anomaly score 0.5681; percentile 0.9723 among normal tuning days",
+      "evidence_refs": {},
+      "evidence_domains": [
+       "device",
+       "http",
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.5681050776978046,
+       "percentile": 0.9722774632496135,
+       "experimental": true
+      }
+     },
+     {
+      "source": "semantic_reviewed",
+      "source_version": "semantic_reviewed_v1",
+      "status": "not_available",
+      "contribution": null,
+      "confidence": null,
+      "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+      "evidence_refs": {},
+      "evidence_domains": [],
+      "data_quality_warnings": [],
+      "details": {}
+     }
+    ],
+    "corroboration": {
+     "corroborated": true,
+     "agreement_on_shared_evidence_only": false,
+     "extreme_single_source": false,
+     "n_sources_above_cutoff": 2,
+     "band_capped_no_corroboration": false,
+     "overlap_rule": "each_unique"
+    },
+    "temporal": {
+     "half_life_days": 3.0,
+     "evidence_floor": 81.474092,
+     "gain": 0.5,
+     "reset": null,
+     "elapsed_days": 1,
+     "evidence_added": 0.30618,
+     "decayed_prior": 0.0
+    },
+    "warnings": [
+     "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)"
+    ],
+    "versions": {
+     "scoring": "risk_v1.0",
+     "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+     "normalization": "risk_norm_v1.0",
+     "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+     "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+     "baseline": "stat_baseline_v1.0",
+     "aggregation_method": "noisy_or"
+    },
+    "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions."
+   }
+  },
+  "incomplete": {
+   "employee": "ADC0391",
+   "activity_date": "2010-12-09",
+   "ground_truth_label_eval_only": 0,
+   "assessment": {
+    "employee_id": "ADC0391",
+    "activity_date": "2010-12-09",
+    "scoring_version": "risk_v1.0",
+    "status": "incomplete",
+    "daily_score": 0.0,
+    "accumulated_score": 0.0,
+    "band": null,
+    "band_basis": "accumulated",
+    "coverage": 0.5,
+    "contributions": [
+     {
+      "source": "xgboost",
+      "source_version": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+      "status": "ok",
+      "contribution": 0.0,
+      "confidence": null,
+      "finding": "XGBoost score 0.0668 (normal at the unchanged threshold 0.927122175693512); percentile 0.6091 among normal tuning days",
+      "evidence_refs": {
+       "shap_top": [
+        {
+         "feature": "usb_connect",
+         "value": 0.0,
+         "shap_value": -1.39381
+        },
+        {
+         "feature": "usb_disconnect",
+         "value": 0.0,
+         "shap_value": -0.66367
+        },
+        {
+         "feature": "http_visits",
+         "value": 95.0,
+         "shap_value": -0.50167
+        },
+        {
+         "feature": "after_hours_logon",
+         "value": 0.0,
+         "shap_value": 0.45166
+        },
+        {
+         "feature": "http_after_hours",
+         "value": 0.0,
+         "shap_value": -0.39779
+        }
+       ]
+      },
+      "evidence_domains": [
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.06679114699363708,
+       "classification": "normal",
+       "threshold": 0.927122175693512,
+       "percentile": 0.6091382040262384,
+       "note": "percentile among normal days, not a probability of malicious intent"
+      }
+     },
+     {
+      "source": "ueba",
+      "source_version": "ueba_v1.0",
+      "status": "insufficient_history",
+      "contribution": null,
+      "confidence": null,
+      "finding": "Cold start: not enough personal history to judge deviations",
+      "evidence_refs": {},
+      "evidence_domains": [],
+      "data_quality_warnings": [
+       "personal baseline unavailable; not treated as normal"
+      ],
+      "details": {}
+     },
+     {
+      "source": "isolation_forest",
+      "source_version": "isolation_forest_v1 (experimental)",
+      "status": "ok",
+      "contribution": 0.0,
+      "confidence": null,
+      "finding": "Experimental anomaly score 0.3297; percentile 0.0309 among normal tuning days",
+      "evidence_refs": {},
+      "evidence_domains": [
+       "device",
+       "http",
+       "logon"
+      ],
+      "data_quality_warnings": [],
+      "details": {
+       "raw_score": 0.32970347053381166,
+       "percentile": 0.03087536756389957,
+       "experimental": true
+      }
+     },
+     {
+      "source": "semantic_reviewed",
+      "source_version": "semantic_reviewed_v1",
+      "status": "not_available",
+      "contribution": null,
+      "confidence": null,
+      "finding": "no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk",
+      "evidence_refs": {},
+      "evidence_domains": [],
+      "data_quality_warnings": [],
+      "details": {}
+     }
+    ],
+    "corroboration": {
+     "corroborated": false,
+     "agreement_on_shared_evidence_only": false,
+     "extreme_single_source": false,
+     "n_sources_above_cutoff": 0,
+     "band_capped_no_corroboration": false,
+     "overlap_rule": "each_unique"
+    },
+    "temporal": {
+     "half_life_days": 3.0,
+     "evidence_floor": 81.474092,
+     "gain": 0.5,
+     "reset": null,
+     "elapsed_days": null,
+     "evidence_added": 0.0,
+     "decayed_prior": 0.0
+    },
+    "warnings": [
+     "required source ueba: insufficient_history (Cold start: not enough personal history to judge deviations)",
+     "ueba: personal baseline unavailable; not treated as normal",
+     "optional source semantic_reviewed: not_available (no confirmed (true_positive) reviewed incident available before the cutoff; absence of reviews is not evidence of low risk)",
+     "Incomplete assessment: a required source is unavailable; no low band is shown for an incomplete assessment."
+    ],
+    "versions": {
+     "scoring": "risk_v1.0",
+     "config_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+     "normalization": "risk_norm_v1.0",
+     "model": "tabular_xgb_v1 (models/tabular/xgboost.json)",
+     "feature_extraction": "raw_cert_r4.2_fx_v1.1_wh07-20",
+     "baseline": "stat_baseline_v1.0",
+     "aggregation_method": "noisy_or"
+    },
+    "disclaimer": "A risk score prioritises human review. It is not a probability of malicious intent, not evidence of wrongdoing, and must not drive employment or disciplinary decisions."
+   }
+  },
+  "temporal_accumulation": {
+   "employee": "EGD0132",
+   "days": [
+    {
+     "date": "2010-08-19",
+     "daily_score": 100.0,
+     "accumulated": 82.11,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-20",
+     "daily_score": 100.0,
+     "accumulated": 82.59,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-23",
+     "daily_score": 100.0,
+     "accumulated": 70.65,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-24",
+     "daily_score": 100.0,
+     "accumulated": 78.04,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-25",
+     "daily_score": 100.0,
+     "accumulated": 80.97,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-26",
+     "daily_score": 100.0,
+     "accumulated": 82.13,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-27",
+     "daily_score": 100.0,
+     "accumulated": 82.59,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-30",
+     "daily_score": 100.0,
+     "accumulated": 70.65,
+     "band": "high",
+     "label_eval_only": 1
+    },
+    {
+     "date": "2010-08-31",
+     "daily_score": 100.0,
+     "accumulated": 78.04,
+     "band": "high",
+     "label_eval_only": 1
+    }
+   ]
+  },
+  "engine_vs_vectorised_max_abs_diff": 4.322716510785085e-05
+ },
+ "runtime": {
+  "total_sec": 74.9,
+  "shap_sec": 13.0,
+  "peak_rss_mb": 785.2
+ },
+ "notes": [
+  "Enriched population: precision and workload are not representative of an organisation.",
+  "Scores are review-priority signals, not probabilities of malicious intent.",
+  "Shared provenance: XGBoost was trained on HF data derived from the same CERT r4.2 release.",
+  "No reviewed incidents exist offline, so the semantic source is not_available (optional)."
+ ]
+}

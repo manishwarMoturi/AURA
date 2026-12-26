@@ -1,0 +1,92 @@
+{
+  "n_employees": 16,
+  "n_daily_rows": 960,
+  "n_baseline_rows": 6720,
+  "n_baseline_ok": 5280,
+  "n_memories": 960,
+  "n_analyzed": 671,
+  "n_xgb_suspicious": 21,
+  "n_alerts": 0,
+  "timings_sec": {
+    "employees": 0.29,
+    "daily_features": 1.74,
+    "baselines": 87.0,
+    "embeddings": 10.89,
+    "minilm_load": 1.11,
+    "analysis": 1231.58
+  },
+  "total_sec": 1331.64,
+  "rss_mb": 167.4,
+  "backend": "supabase",
+  "table_counts_before": {
+    "employees": 0,
+    "daily_activity_features": 0,
+    "behavioral_baselines": 0,
+    "behavioral_memory": 0,
+    "detection_results": 0,
+    "alerts": 0,
+    "analyst_feedback": 0,
+    "audit_logs": 16,
+    "aura_user_access": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "table_counts": {
+        "employees": 16,
+        "daily_activity_features": 960,
+        "behavioral_baselines": 6720,
+        "behavioral_memory": 960,
+        "detection_results": 671,
+        "alerts": 21,
+        "analyst_feedback": 0,
+        "audit_logs": 727,
+        "aura_user_access": 0
+      },
+      "n_new_alerts": 21,
+      "total_sec": 1472.54
+    },
+    {
+      "run": 2,
+      "table_counts": {
+        "employees": 16,
+        "daily_activity_features": 960,
+        "behavioral_baselines": 6720,
+        "behavioral_memory": 960,
+        "detection_results": 671,
+        "alerts": 21,
+        "analyst_feedback": 0,
+        "audit_logs": 730,
+        "aura_user_access": 0
+      },
+      "n_new_alerts": 0,
+      "total_sec": 1331.64
+    }
+  ],
+  "table_counts": {
+    "employees": 16,
+    "daily_activity_features": 960,
+    "behavioral_baselines": 6720,
+    "behavioral_memory": 960,
+    "detection_results": 671,
+    "alerts": 21,
+    "analyst_feedback": 0,
+    "audit_logs": 730,
+    "aura_user_access": 0
+  },
+  "storage": {
+    "method": "pg_total_relation_size via aura_storage_usage()",
+    "tables": {
+      "behavioral_baselines": 32292864,
+      "behavioral_memory": 6750208,
+      "daily_activity_features": 3350528,
+      "detection_results": 2121728,
+      "audit_logs": 483328,
+      "alerts": 114688,
+      "analyst_feedback": 49152,
+      "employees": 49152,
+      "aura_user_access": 16384
+    },
+    "total_bytes": 45228032
+  }
+}

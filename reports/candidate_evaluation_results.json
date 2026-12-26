@@ -1,0 +1,1964 @@
+{
+ "generated": "2026-12-17T12:56:46.965398+00:00",
+ "script": "scripts/run_feedback_experiments.py",
+ "script_sha256": "848622f507a3a41011514d0aaf3e7fe8244739594a8771b2b88f7acdf1eb880c",
+ "seeds": [
+  11,
+  23,
+  37,
+  41,
+  59
+ ],
+ "learning_policy": {
+  "version": "feedback_learning_v1",
+  "eligibility_policy": "feedback_eligibility_v1",
+  "min_eligible": 30,
+  "min_per_class": 10,
+  "reviewer_cap": 0.35,
+  "nonalert_audit_rate": 0.03,
+  "bootstrap_reps": 500,
+  "guard_quantile": 0.05,
+  "min_relative_gain": 0.02,
+  "search_space": {
+   "ueba.k": [
+    1.5,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "sources.ueba.weight": [
+    0.5,
+    1.0,
+    1.5
+   ],
+   "normalization.tail_start.xgboost": [
+    0.85,
+    0.9,
+    0.95
+   ]
+  },
+  "frozen_parameters": [
+   "models",
+   "xgboost_threshold",
+   "aggregation_method",
+   "band_basis",
+   "isolation_forest.weight (stays 0)",
+   "semantic_reviewed contribution (stays disabled)",
+   "corroboration rules",
+   "temporal half-life / gain",
+   "normalization tables"
+  ],
+  "workload_rule": "every configuration is compared at the SAME alert volume: the number of days the frozen baseline alerts on in that cohort (label-free)"
+ },
+ "eligibility_policy": "feedback_eligibility_v1",
+ "frozen_baseline": {
+  "scoring_version": "risk_v1.0",
+  "config_file_sha256": "b171ba1929f968b2a010902103c5f5f9a9c01c66e2d8d048069b9192a9069ab7",
+  "config_content_sha256": "47cb176e7c66b798e6bc7ecec4a5354c3f4df6371bea8ea6bb2ff98808de2970",
+  "canonical_009_sha256": "ea4abfb00075d37bac458a906fab70c1ddc9c7dcfc29d9086e1f5bef73115901",
+  "normalization_sha256": "8f48ffca1193c38fb6b6c3d92999e7ff358982bbb07ee6a10197595458d61b4d",
+  "unchanged_after_run": true
+ },
+ "data": {
+  "signals_sha256": "bfe82f6b3987f949f47d73ca4f9eab96ca1c5d485d6b89a4b7ab3037687ac9f0",
+  "manifest": null,
+  "tuning": {
+   "days": 9491,
+   "users": 141,
+   "insider_users": 10,
+   "suspicious_days": 180
+  },
+  "heldout": {
+   "days": 10289,
+   "users": 145,
+   "insider_users": 11,
+   "suspicious_days": 218
+  },
+  "user_disjoint": true,
+  "in_sample_partition_used": false
+ },
+ "workload": {
+  "tuning_alert_volume": 159,
+  "heldout_alert_volume": 182,
+  "rule": "baseline risk_v1.0 alert count in the cohort (label-free); candidates take their top-N days by their own ranking score"
+ },
+ "baseline_reproduction": {
+  "tuning": {
+   "tp": 88,
+   "fp": 71,
+   "phase6_tp": 88,
+   "phase6_fp": 71
+  },
+  "heldout": {
+   "tp": 119,
+   "fp": 63,
+   "phase6_tp": 119,
+   "phase6_fp": 63
+  },
+  "matches_phase6": true
+ },
+ "heldout_baseline": {
+  "risk_v1.0_as_deployed_bands": {
+   "alerts": 182,
+   "tp": 119,
+   "fp": 63,
+   "fn": 99,
+   "precision": 0.6538461538461539,
+   "recall": 0.5458715596330275,
+   "f1": 0.5950000000000001,
+   "pr_auc": 0.6401911152402582,
+   "roc_auc": 0.9232640910088827,
+   "fpr_normal_users": 0.005009915457676652,
+   "normal_alerts_per_1000": 5.009915457676652,
+   "insider_users": 11,
+   "insider_users_detected": 5,
+   "per_scenario": {
+    "3": {
+     "users": 4,
+     "detected": 0,
+     "days": 8,
+     "days_alerted": 0
+    },
+    "1": {
+     "users": 2,
+     "detected": 1,
+     "days": 8,
+     "days_alerted": 4
+    },
+    "2": {
+     "users": 5,
+     "detected": 4,
+     "days": 202,
+     "days_alerted": 115
+    }
+   }
+  },
+  "risk_v1.0_volume_matched_ranking": {
+   "alerts": 182,
+   "tp": 122,
+   "fp": 60,
+   "fn": 96,
+   "precision": 0.6703296703296703,
+   "recall": 0.5596330275229358,
+   "f1": 0.6100000000000001,
+   "pr_auc": 0.6401911152402582,
+   "roc_auc": 0.9232640910088827,
+   "fpr_normal_users": 0.004070556309362279,
+   "normal_alerts_per_1000": 4.07055630936228,
+   "insider_users": 11,
+   "insider_users_detected": 6,
+   "per_scenario": {
+    "3": {
+     "users": 4,
+     "detected": 0,
+     "days": 8,
+     "days_alerted": 0
+    },
+    "1": {
+     "users": 2,
+     "detected": 2,
+     "days": 8,
+     "days_alerted": 4
+    },
+    "2": {
+     "users": 5,
+     "detected": 4,
+     "days": 202,
+     "days_alerted": 118
+    }
+   }
+  }
+ },
+ "reference_tuning_ground_truth_ceiling": {
+  "note": "NOT a selection path: the grid point with most true suspicious days among tuning alerts at equal volume, computed with ground truth to show what perfect feedback could reach",
+  "params": {
+   "ueba.k": 3.0,
+   "sources.ueba.weight": 1.0,
+   "normalization.tail_start.xgboost": 0.95
+  },
+  "is_baseline": false,
+  "tuning_tp": 98,
+  "baseline_tuning_tp": 89,
+  "heldout_ground_truth": {
+   "alerts": 182,
+   "tp": 129,
+   "fp": 53,
+   "fn": 89,
+   "precision": 0.7087912087912088,
+   "recall": 0.591743119266055,
+   "f1": 0.645,
+   "pr_auc": 0.6777971119395725,
+   "roc_auc": 0.9417757773022548,
+   "fpr_normal_users": 0.004696795741571861,
+   "normal_alerts_per_1000": 4.6967957415718615,
+   "insider_users": 11,
+   "insider_users_detected": 6,
+   "per_scenario": {
+    "3": {
+     "users": 4,
+     "detected": 0,
+     "days": 8,
+     "days_alerted": 0
+    },
+    "1": {
+     "users": 2,
+     "detected": 2,
+     "days": 8,
+     "days_alerted": 6
+    },
+    "2": {
+     "users": 5,
+     "detected": 4,
+     "days": 202,
+     "days_alerted": 123
+    }
+   }
+  }
+ },
+ "operational_feedback": {
+  "source": "no operational analyst decisions exist (migration 009 not deployed; live analyst_feedback rows = 0)",
+  "result": {
+   "status": "insufficient_feedback",
+   "reasons": [
+    "0 eligible samples < 30",
+    "0 positive samples < 10",
+    "0 negative samples < 10"
+   ],
+   "eligible": 0,
+   "positive": 0,
+   "negative": 0,
+   "max_reviewer_weight_share": null,
+   "reviewers": 0
+  }
+ },
+ "summary": [
+  {
+   "noise_type": "symmetric",
+   "noise_level": 0.0,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 412.8,
+   "positive_mean": 85.2,
+   "negative_mean": 327.6,
+   "eligible_label_error_rate_mean": 0.0,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 4,
+    "k=4.0,w=1.5,tail=0.95": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.521,
+    "std": 0.178,
+    "min": 0.165,
+    "max": 0.61
+   },
+   "heldout_sel_precision": {
+    "mean": 0.5725,
+    "std": 0.1956,
+    "min": 0.1813,
+    "max": 0.6703
+   },
+   "heldout_sel_recall": {
+    "mean": 0.478,
+    "std": 0.1633,
+    "min": 0.1514,
+    "max": 0.5596
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.5443,
+    "std": 0.1918,
+    "min": 0.1608,
+    "max": 0.6402
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9142,
+    "std": 0.0181,
+    "min": 0.8781,
+    "max": 0.9233
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 6.158,
+    "std": 4.1749,
+    "min": 4.0706,
+    "max": 14.5079
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.2,
+    "std": 0.4,
+    "min": 6.0,
+    "max": 7.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "symmetric",
+   "noise_level": 0.05,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 404.2,
+   "positive_mean": 84.4,
+   "negative_mean": 319.8,
+   "eligible_label_error_rate_mean": 0.01976,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 2,
+    "k=3.0,w=1.0,tail=0.95": 1,
+    "k=4.0,w=1.5,tail=0.9": 1,
+    "k=2.0,w=0.5,tail=0.95": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.539,
+    "std": 0.1935,
+    "min": 0.155,
+    "max": 0.675
+   },
+   "heldout_sel_precision": {
+    "mean": 0.5923,
+    "std": 0.2127,
+    "min": 0.1703,
+    "max": 0.7418
+   },
+   "heldout_sel_recall": {
+    "mean": 0.4945,
+    "std": 0.1776,
+    "min": 0.1422,
+    "max": 0.6193
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.5612,
+    "std": 0.2089,
+    "min": 0.146,
+    "max": 0.7016
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9063,
+    "std": 0.0291,
+    "min": 0.8702,
+    "max": 0.9418
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 6.3041,
+    "std": 4.2676,
+    "min": 3.8618,
+    "max": 14.821
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.2,
+    "std": 0.4,
+    "min": 6.0,
+    "max": 7.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "symmetric",
+   "noise_level": 0.1,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 408.4,
+   "positive_mean": 83.2,
+   "negative_mean": 325.2,
+   "eligible_label_error_rate_mean": 0.03141999999999999,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 4,
+    "k=2.0,w=1.0,tail=0.95": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.611,
+    "std": 0.002,
+    "min": 0.61,
+    "max": 0.615
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6714,
+    "std": 0.0022,
+    "min": 0.6703,
+    "max": 0.6758
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5606,
+    "std": 0.0018,
+    "min": 0.5596,
+    "max": 0.5642
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.6376,
+    "std": 0.0052,
+    "min": 0.6272,
+    "max": 0.6402
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9222,
+    "std": 0.0022,
+    "min": 0.9178,
+    "max": 0.9233
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 4.3628,
+    "std": 0.5845,
+    "min": 4.0706,
+    "max": 5.5318
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "symmetric",
+   "noise_level": 0.2,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 419.0,
+   "positive_mean": 94.2,
+   "negative_mean": 324.8,
+   "eligible_label_error_rate_mean": 0.11326,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 2,
+    "k=1.5,w=1.0,tail=0.95": 1,
+    "k=1.5,w=1.5,tail=0.9": 1,
+    "k=3.0,w=1.0,tail=0.95": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.508,
+    "std": 0.2146,
+    "min": 0.08,
+    "max": 0.645
+   },
+   "heldout_sel_precision": {
+    "mean": 0.5582,
+    "std": 0.2359,
+    "min": 0.0879,
+    "max": 0.7088
+   },
+   "heldout_sel_recall": {
+    "mean": 0.4661,
+    "std": 0.1969,
+    "min": 0.0734,
+    "max": 0.5917
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.518,
+    "std": 0.2357,
+    "min": 0.0508,
+    "max": 0.6778
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.8841,
+    "std": 0.0788,
+    "min": 0.7282,
+    "max": 0.9418
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 7.0974,
+    "std": 4.8039,
+    "min": 4.0706,
+    "max": 16.5953
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "asymmetric",
+   "noise_level": 0.0,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 398.8,
+   "positive_mean": 87.8,
+   "negative_mean": 311.0,
+   "eligible_label_error_rate_mean": 0.0,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 3,
+    "k=2.0,w=1.0,tail=0.95": 2
+   },
+   "heldout_sel_f1": {
+    "mean": 0.612,
+    "std": 0.0024,
+    "min": 0.61,
+    "max": 0.615
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6725,
+    "std": 0.0027,
+    "min": 0.6703,
+    "max": 0.6758
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5615,
+    "std": 0.0022,
+    "min": 0.5596,
+    "max": 0.5642
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.635,
+    "std": 0.0064,
+    "min": 0.6272,
+    "max": 0.6402
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9211,
+    "std": 0.0027,
+    "min": 0.9178,
+    "max": 0.9233
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 4.655,
+    "std": 0.7159,
+    "min": 4.0706,
+    "max": 5.5318
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "asymmetric",
+   "noise_level": 0.05,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 414.0,
+   "positive_mean": 79.2,
+   "negative_mean": 334.8,
+   "eligible_label_error_rate_mean": 0.01318,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 2,
+    "k=2.0,w=1.0,tail=0.85": 1,
+    "k=2.0,w=0.5,tail=0.95": 1,
+    "k=2.0,w=1.0,tail=0.95": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.624,
+    "std": 0.0256,
+    "min": 0.61,
+    "max": 0.675
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6857,
+    "std": 0.0281,
+    "min": 0.6703,
+    "max": 0.7418
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5725,
+    "std": 0.0235,
+    "min": 0.5596,
+    "max": 0.6193
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.6505,
+    "std": 0.0262,
+    "min": 0.6272,
+    "max": 0.7016
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9136,
+    "std": 0.0206,
+    "min": 0.8732,
+    "max": 0.9305
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 4.1749,
+    "std": 0.7291,
+    "min": 3.3399,
+    "max": 5.5318
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 5.8,
+    "std": 0.4,
+    "min": 5.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "asymmetric",
+   "noise_level": 0.1,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 416.4,
+   "positive_mean": 77.4,
+   "negative_mean": 339.0,
+   "eligible_label_error_rate_mean": 0.024579999999999998,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 3,
+    "k=3.0,w=1.0,tail=0.95": 2
+   },
+   "heldout_sel_f1": {
+    "mean": 0.624,
+    "std": 0.0171,
+    "min": 0.61,
+    "max": 0.645
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6857,
+    "std": 0.0188,
+    "min": 0.6703,
+    "max": 0.7088
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5725,
+    "std": 0.0157,
+    "min": 0.5596,
+    "max": 0.5917
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.6552,
+    "std": 0.0184,
+    "min": 0.6402,
+    "max": 0.6778
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9307,
+    "std": 0.0091,
+    "min": 0.9233,
+    "max": 0.9418
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 4.3211,
+    "std": 0.3068,
+    "min": 4.0706,
+    "max": 4.6968
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "asymmetric",
+   "noise_level": 0.2,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 406.6,
+   "positive_mean": 64.4,
+   "negative_mean": 342.2,
+   "eligible_label_error_rate_mean": 0.055099999999999996,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 3,
+    "k=3.0,w=1.0,tail=0.9": 1,
+    "k=2.0,w=1.0,tail=0.85": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.615,
+    "std": 0.01,
+    "min": 0.61,
+    "max": 0.635
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6758,
+    "std": 0.011,
+    "min": 0.6703,
+    "max": 0.6978
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5642,
+    "std": 0.0092,
+    "min": 0.5596,
+    "max": 0.5826
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.6466,
+    "std": 0.0113,
+    "min": 0.6402,
+    "max": 0.669
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9286,
+    "std": 0.0076,
+    "min": 0.9233,
+    "max": 0.9426
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 3.7783,
+    "std": 0.3579,
+    "min": 3.3399,
+    "max": 4.0706
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 5.8,
+    "std": 0.4,
+    "min": 5.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "reviewer_correlated",
+   "noise_level": 0.0,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 421.8,
+   "positive_mean": 84.8,
+   "negative_mean": 337.0,
+   "eligible_label_error_rate_mean": 0.0,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 3,
+    "k=2.0,w=0.5,tail=0.95": 1,
+    "k=4.0,w=1.5,tail=0.9": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.532,
+    "std": 0.1902,
+    "min": 0.155,
+    "max": 0.675
+   },
+   "heldout_sel_precision": {
+    "mean": 0.5846,
+    "std": 0.209,
+    "min": 0.1703,
+    "max": 0.7418
+   },
+   "heldout_sel_recall": {
+    "mean": 0.4881,
+    "std": 0.1745,
+    "min": 0.1422,
+    "max": 0.6193
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.5536,
+    "std": 0.2052,
+    "min": 0.146,
+    "max": 0.7016
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9026,
+    "std": 0.0253,
+    "min": 0.8702,
+    "max": 0.9233
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 6.1789,
+    "std": 4.3218,
+    "min": 3.8618,
+    "max": 14.821
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.2,
+    "std": 0.4,
+    "min": 6.0,
+    "max": 7.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "reviewer_correlated",
+   "noise_level": 0.05,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 409.4,
+   "positive_mean": 83.2,
+   "negative_mean": 326.2,
+   "eligible_label_error_rate_mean": 0.00842,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 3,
+    "k=2.0,w=1.0,tail=0.85": 1,
+    "k=3.0,w=1.0,tail=0.9": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.615,
+    "std": 0.01,
+    "min": 0.61,
+    "max": 0.635
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6758,
+    "std": 0.011,
+    "min": 0.6703,
+    "max": 0.6978
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5642,
+    "std": 0.0092,
+    "min": 0.5596,
+    "max": 0.5826
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.6466,
+    "std": 0.0113,
+    "min": 0.6402,
+    "max": 0.669
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9286,
+    "std": 0.0076,
+    "min": 0.9233,
+    "max": 0.9426
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 3.7783,
+    "std": 0.3579,
+    "min": 3.3399,
+    "max": 4.0706
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 5.8,
+    "std": 0.4,
+    "min": 5.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "reviewer_correlated",
+   "noise_level": 0.1,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 415.8,
+   "positive_mean": 82.2,
+   "negative_mean": 333.6,
+   "eligible_label_error_rate_mean": 0.02832,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 4,
+    "k=3.0,w=1.0,tail=0.9": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.615,
+    "std": 0.01,
+    "min": 0.61,
+    "max": 0.635
+   },
+   "heldout_sel_precision": {
+    "mean": 0.6758,
+    "std": 0.011,
+    "min": 0.6703,
+    "max": 0.6978
+   },
+   "heldout_sel_recall": {
+    "mean": 0.5642,
+    "std": 0.0092,
+    "min": 0.5596,
+    "max": 0.5826
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.646,
+    "std": 0.0115,
+    "min": 0.6402,
+    "max": 0.669
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9271,
+    "std": 0.0077,
+    "min": 0.9233,
+    "max": 0.9426
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 3.9244,
+    "std": 0.2922,
+    "min": 3.3399,
+    "max": 4.0706
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  },
+  {
+   "noise_type": "reviewer_correlated",
+   "noise_level": 0.2,
+   "runs": 5,
+   "decisions": {
+    "baseline_retained": 5
+   },
+   "eligible_mean": 410.6,
+   "positive_mean": 80.0,
+   "negative_mean": 330.6,
+   "eligible_label_error_rate_mean": 0.08206,
+   "selected_parameter_sets": {
+    "k=2.0,w=1.0,tail=0.9": 3,
+    "k=4.0,w=1.5,tail=0.9": 1,
+    "k=4.0,w=1.5,tail=0.95": 1
+   },
+   "heldout_sel_f1": {
+    "mean": 0.43,
+    "std": 0.2205,
+    "min": 0.155,
+    "max": 0.61
+   },
+   "heldout_sel_precision": {
+    "mean": 0.4725,
+    "std": 0.2423,
+    "min": 0.1703,
+    "max": 0.6703
+   },
+   "heldout_sel_recall": {
+    "mean": 0.3945,
+    "std": 0.2023,
+    "min": 0.1422,
+    "max": 0.5596
+   },
+   "heldout_sel_pr_auc": {
+    "mean": 0.4455,
+    "std": 0.2385,
+    "min": 0.146,
+    "max": 0.6402
+   },
+   "heldout_sel_roc_auc": {
+    "mean": 0.9036,
+    "std": 0.0242,
+    "min": 0.8702,
+    "max": 0.9233
+   },
+   "heldout_sel_normal_alerts_per_1000": {
+    "mean": 8.3081,
+    "std": 5.1909,
+    "min": 4.0706,
+    "max": 14.821
+   },
+   "heldout_sel_insider_users_detected": {
+    "mean": 6.4,
+    "std": 0.4899,
+    "min": 6.0,
+    "max": 7.0
+   },
+   "heldout_eff_f1": {
+    "mean": 0.61,
+    "std": 0.0,
+    "min": 0.61,
+    "max": 0.61
+   },
+   "heldout_eff_precision": {
+    "mean": 0.6703,
+    "std": 0.0,
+    "min": 0.6703,
+    "max": 0.6703
+   },
+   "heldout_eff_recall": {
+    "mean": 0.5596,
+    "std": 0.0,
+    "min": 0.5596,
+    "max": 0.5596
+   },
+   "heldout_eff_pr_auc": {
+    "mean": 0.6402,
+    "std": 0.0,
+    "min": 0.6402,
+    "max": 0.6402
+   },
+   "heldout_eff_roc_auc": {
+    "mean": 0.9233,
+    "std": 0.0,
+    "min": 0.9233,
+    "max": 0.9233
+   },
+   "heldout_eff_normal_alerts_per_1000": {
+    "mean": 4.0706,
+    "std": 0.0,
+    "min": 4.0706,
+    "max": 4.0706
+   },
+   "heldout_eff_insider_users_detected": {
+    "mean": 6.0,
+    "std": 0.0,
+    "min": 6.0,
+    "max": 6.0
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "candidate_version": "cand_sim_35",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "8c04b22a524a0a83fafe904553299e95dc6d074bd1c82745e883db65ab4b64a8",
+   "changes": [
+    {
+     "path": "ueba.k",
+     "from": 2.0,
+     "to": 4.0
+    },
+    {
+     "path": "sources.ueba.weight",
+     "from": 1.0,
+     "to": 1.5
+    },
+    {
+     "path": "normalization.tail_start.xgboost",
+     "from": 0.9,
+     "to": 0.95
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 2,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 33,
+    "fp": 149,
+    "fn": 185,
+    "precision": 0.1813186813186813,
+    "recall": 0.15137614678899083,
+    "f1": 0.165,
+    "pr_auc": 0.16076662983302856,
+    "roc_auc": 0.8780778035580407,
+    "fpr_normal_users": 0.014507880179521971,
+    "normal_alerts_per_1000": 14.50788017952197,
+    "insider_users": 11,
+    "insider_users_detected": 7,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 7
+     },
+     "2": {
+      "users": 5,
+      "detected": 5,
+      "days": 202,
+      "days_alerted": 26
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_23",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "306af1c5f9f5673cea89ca3e40bb2398b8d386468cfd1ca3c357396b9b0f5f25",
+   "changes": [
+    {
+     "path": "ueba.k",
+     "from": 2.0,
+     "to": 3.0
+    },
+    {
+     "path": "normalization.tail_start.xgboost",
+     "from": 0.9,
+     "to": 0.95
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 4,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 129,
+    "fp": 53,
+    "fn": 89,
+    "precision": 0.7087912087912088,
+    "recall": 0.591743119266055,
+    "f1": 0.645,
+    "pr_auc": 0.6777971119395725,
+    "roc_auc": 0.9417757773022548,
+    "fpr_normal_users": 0.004696795741571861,
+    "normal_alerts_per_1000": 4.6967957415718615,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 6
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 123
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_34",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "47b1171738f2134c3f2192e2aaae96a93c033070c2f566229a3d8b5fb7689163",
+   "changes": [
+    {
+     "path": "ueba.k",
+     "from": 2.0,
+     "to": 4.0
+    },
+    {
+     "path": "sources.ueba.weight",
+     "from": 1.0,
+     "to": 1.5
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 3,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 31,
+    "fp": 151,
+    "fn": 187,
+    "precision": 0.17032967032967034,
+    "recall": 0.14220183486238533,
+    "f1": 0.15500000000000003,
+    "pr_auc": 0.14601692040125214,
+    "roc_auc": 0.8701763351762123,
+    "fpr_normal_users": 0.014820999895626762,
+    "normal_alerts_per_1000": 14.82099989562676,
+    "insider_users": 11,
+    "insider_users_detected": 7,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 7
+     },
+     "2": {
+      "users": 5,
+      "detected": 5,
+      "days": 202,
+      "days_alerted": 24
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_11",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "3b9f634124017b995f06a16060e96d937d181d9bbc62abde2477cf0bbfb33ab2",
+   "changes": [
+    {
+     "path": "sources.ueba.weight",
+     "from": 1.0,
+     "to": 0.5
+    },
+    {
+     "path": "normalization.tail_start.xgboost",
+     "from": 0.9,
+     "to": 0.95
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 3,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 135,
+    "fp": 47,
+    "fn": 83,
+    "precision": 0.7417582417582418,
+    "recall": 0.6192660550458715,
+    "f1": 0.6749999999999999,
+    "pr_auc": 0.7016159515567312,
+    "roc_auc": 0.8731866135757226,
+    "fpr_normal_users": 0.0038618098319590857,
+    "normal_alerts_per_1000": 3.8618098319590857,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 6
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 129
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_14",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "b3099acd7a27ce7009cefa48b24a55e54229b580f07ad819d810d50ff185e95a",
+   "changes": [
+    {
+     "path": "normalization.tail_start.xgboost",
+     "from": 0.9,
+     "to": 0.95
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 4,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 123,
+    "fp": 59,
+    "fn": 95,
+    "precision": 0.6758241758241759,
+    "recall": 0.5642201834862385,
+    "f1": 0.615,
+    "pr_auc": 0.6271593898009633,
+    "roc_auc": 0.9177805471063705,
+    "fpr_normal_users": 0.005531781651184636,
+    "normal_alerts_per_1000": 5.5317816511846365,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 6
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 117
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_05",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "a3869cbac46844cdb0247404448e6303b4a7fc28debd5fc83796277aa4caa4d8",
+   "changes": [
+    {
+     "path": "ueba.k",
+     "from": 2.0,
+     "to": 1.5
+    },
+    {
+     "path": "normalization.tail_start.xgboost",
+     "from": 0.9,
+     "to": 0.95
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 1,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 119,
+    "fp": 63,
+    "fn": 99,
+    "precision": 0.6538461538461539,
+    "recall": 0.5458715596330275,
+    "f1": 0.5950000000000001,
+    "pr_auc": 0.5809424602493677,
+    "roc_auc": 0.9037904274148955,
+    "fpr_normal_users": 0.006053647844692621,
+    "normal_alerts_per_1000": 6.053647844692621,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 115
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_07",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "5e523a79c240fbaa5ab9d3324b7e5bffadea57375ab854916ea84268064775ab",
+   "changes": [
+    {
+     "path": "ueba.k",
+     "from": 2.0,
+     "to": 1.5
+    },
+    {
+     "path": "sources.ueba.weight",
+     "from": 1.0,
+     "to": 1.5
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 1,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 16,
+    "fp": 166,
+    "fn": 202,
+    "precision": 0.08791208791208792,
+    "recall": 0.07339449541284404,
+    "f1": 0.08,
+    "pr_auc": 0.05075330314891958,
+    "roc_auc": 0.7282272926442442,
+    "fpr_normal_users": 0.016595344953553907,
+    "normal_alerts_per_1000": 16.59534495355391,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 2
+     },
+     "2": {
+      "users": 5,
+      "detected": 5,
+      "days": 202,
+      "days_alerted": 14
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_12",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "5fadd8a56c5cdd2b65c2a94a7591034f6dfd019dd33e1bd3d37c31f645083710",
+   "changes": [
+    {
+     "path": "normalization.tail_start.xgboost",
+     "from": 0.9,
+     "to": 0.85
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 3,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 122,
+    "fp": 60,
+    "fn": 96,
+    "precision": 0.6703296703296703,
+    "recall": 0.5596330275229358,
+    "f1": 0.6100000000000001,
+    "pr_auc": 0.6434890623408854,
+    "roc_auc": 0.9304670782399095,
+    "fpr_normal_users": 0.003339943638451101,
+    "normal_alerts_per_1000": 3.339943638451101,
+    "insider_users": 11,
+    "insider_users_detected": 5,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 1,
+      "days": 8,
+      "days_alerted": 3
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 119
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  },
+  {
+   "candidate_version": "cand_sim_22",
+   "parent_version": "risk_v1.0",
+   "config_sha256": "9fbf09a15f801b04a1ef0596695a0f98fd0805d378ed13dfa32bfac1162e6ec2",
+   "changes": [
+    {
+     "path": "ueba.k",
+     "from": 2.0,
+     "to": 3.0
+    }
+   ],
+   "feedback_source": "simulated_offline",
+   "times_selected": 3,
+   "times_passing_guard": 0,
+   "heldout_ground_truth": {
+    "alerts": 182,
+    "tp": 127,
+    "fp": 55,
+    "fn": 91,
+    "precision": 0.6978021978021978,
+    "recall": 0.5825688073394495,
+    "f1": 0.6349999999999999,
+    "pr_auc": 0.6690177488924024,
+    "roc_auc": 0.9426375486340559,
+    "fpr_normal_users": 0.003339943638451101,
+    "normal_alerts_per_1000": 3.339943638451101,
+    "insider_users": 11,
+    "insider_users_detected": 6,
+    "per_scenario": {
+     "3": {
+      "users": 4,
+      "detected": 0,
+      "days": 8,
+      "days_alerted": 0
+     },
+     "1": {
+      "users": 2,
+      "detected": 2,
+      "days": 8,
+      "days_alerted": 4
+     },
+     "2": {
+      "users": 5,
+      "detected": 4,
+      "days": 202,
+      "days_alerted": 123
+     }
+    }
+   },
+   "recommendation": "research_only",
+   "why": "selected from SIMULATED feedback; simulated candidates are never eligible for operational review (migration 009 rejects approval of feedback_source=simulated_offline)"
+  }
+ ],
+ "runtime": {
+  "elapsed_sec": 23.4,
+  "shap_sec": 12.8,
+  "peak_rss_mb": 780.9
+ },
+ "limitations": [
+  "Feedback is SIMULATED from CERT ground truth with a parametric noise model; it does not represent real analyst behaviour, reviewer expertise, fatigue, or case-dependent difficulty.",
+  "Ground truth shares provenance with the XGBoost training data (CERT r4.2); held-out users are disjoint from tuning users but not an independent external dataset.",
+  "Tuning has 10 insider users and held-out 11: user-level detection differences of one user are within noise; per-scenario counts are very small.",
+  "Candidates are compared by volume-matched ranking; band semantics (corroboration cap, accumulated bands) of a candidate would need re-fitting in a separately approved release.",
+  "Only a 36-point bounded grid over three parameters was searched; models, thresholds, aggregation method, temporal parameters and normalization tables were frozen.",
+  "Nothing was written to Supabase or any operational table; no candidate was inserted, approved or activated."
+ ]
+}

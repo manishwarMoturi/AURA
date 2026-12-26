@@ -1,0 +1,3568 @@
+{
+ "normal_day": {
+  "label": "normal (non-insider) day",
+  "activity_date": "2010-08-12",
+  "xgboost": {
+   "classification": "normal"
+  },
+  "risk_v1.0_context_read_only": {
+   "scoring_version": "risk_v1.0",
+   "risk_assessment_id": "4d0b2dd7-80fe-4463-bf30-1d4c1a4c85ac",
+   "daily_score": 0.0,
+   "accumulated_score": 0.0,
+   "risk_band": "low",
+   "assessment_status": "complete",
+   "coverage": 1.0,
+   "band_basis": "accumulated",
+   "note": "copied read-only from the stored assessment; agents never change it"
+  },
+  "agents": {
+   "behavior": {
+    "status": "ok",
+    "signal_strength": 0.0,
+    "finding": "Logon and web behaviour: no notable deviation from own history across 5 compared measure(s); today: logon count 1, after hours logon 0, distinct pcs 1.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "logon_count",
+      "value": 1.0,
+      "personal_median": 1.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "after_hours_logon",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "deviation",
+      "metric": "distinct_pcs",
+      "value": 1.0,
+      "personal_median": 1.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "http_visits",
+      "value": 95.0,
+      "personal_median": 95.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "http_job_sites",
+      "value": 0.0,
+      "personal_median": 1.0,
+      "history_days": 10,
+      "direction": "decrease",
+      "method": "robust_z"
+     },
+     {
+      "kind": "feature",
+      "metric": "logoff_count",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "weekend_logon",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "http_after_hours",
+      "value": 0.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_after_hours"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_job_sites"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_cloud_storage"
+     }
+    ],
+    "data_quality_warnings": [
+     "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days)",
+     "Partially verified feature mapping: http_job_sites (60.8% exact match on validated raw r4.2 days)",
+     "Partially verified feature mapping: http_cloud_storage (85.4% exact match on validated raw r4.2 days)"
+    ],
+    "missing_information": [],
+    "evidence_refs": {
+     "logon": {
+      "n": 2,
+      "first_ids": [
+       "{G2J2-G9GI93UO-2038QIVC}",
+       "{L7U5-A3FV29DI-4027SBXD}"
+      ]
+     },
+     "http": {
+      "n": 95,
+      "first_ids": [
+       "{L0A7-J9KL07LS-6886ZMWI}",
+       "{F9Z7-O1AK12OO-2140DLRL}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Logon and web behaviour: no measure differs notably from this employee's own history.",
+     "claims": [
+      {
+       "text": "Logons: 1 today, in line with a personal median of 1 over 10 prior days.",
+       "metric": "logon_count",
+       "value": 1.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "After-hours logons: 0 today, in line with a personal median of 0 over 10 prior days.",
+       "metric": "after_hours_logon",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "Distinct computers used: 1 today, in line with a personal median of 1 over 10 prior days.",
+       "metric": "distinct_pcs",
+       "value": 1.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Web page visits: 95 today, in line with a personal median of 95 over 10 prior days.",
+       "metric": "http_visits",
+       "value": 95.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "The http after hours feature mapping is only partially verified.",
+      "The http job sites feature mapping is only partially verified.",
+      "The http cloud storage feature mapping is only partially verified."
+     ]
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 8.3,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "communication": {
+    "status": "ok",
+    "signal_strength": 0.0,
+    "finding": "Email communication: no notable deviation from own history across 4 compared measure(s); today: emails sent 9, external recipient count 2, after hours email count 0.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "emails_sent",
+      "value": 9.0,
+      "personal_median": 9.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "external_recipient_count",
+      "value": 2.0,
+      "personal_median": 6.5,
+      "history_days": 10,
+      "direction": "decrease",
+      "method": "robust_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "after_hours_email_count",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "deviation",
+      "metric": "new_external_domain_count",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "total_recipients",
+      "value": 21.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "emails_with_external_recipients",
+      "value": 2.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "attachment_count",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "email_history_days",
+      "value": 220.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [],
+    "data_quality_warnings": [],
+    "missing_information": [],
+    "evidence_refs": {
+     "email": {
+      "n": 9,
+      "first_ids": [
+       "{L2F2-M5LI18NW-9784ALPC}",
+       "{B7Y3-F5JR55AU-0608KNTD}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Email communication: no measure differs notably from this employee's own history.",
+     "claims": [
+      {
+       "text": "Emails sent: 9 today, in line with a personal median of 9 over 10 prior days.",
+       "metric": "emails_sent",
+       "value": 9.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "External recipients: 2 today, below a personal median of 6.5 over 10 prior days.",
+       "metric": "external_recipient_count",
+       "value": 2.0,
+       "comparison": "vs_personal_median",
+       "direction": "decrease",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "After-hours emails: 0 today, in line with a personal median of 0 over 10 prior days.",
+       "metric": "after_hours_email_count",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Previously unseen external recipient domains: 0 today, in line with a personal median of 0 over 10 prior days.",
+       "metric": "new_external_domain_count",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": []
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 7.71,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "device": {
+    "status": "ok",
+    "signal_strength": 0.0,
+    "finding": "Removable-device activity: no notable deviation from own history across 2 compared measure(s); today: usb connect 0, usb connect after hours 0, usb disconnect 0.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "usb_connect",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "deviation",
+      "metric": "usb_connect_after_hours",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "feature",
+      "metric": "usb_disconnect",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "shap",
+      "metric": "usb_connect",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "shap",
+      "metric": "usb_disconnect",
+      "value": 0.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [],
+    "data_quality_warnings": [],
+    "missing_information": [],
+    "evidence_refs": {
+     "device": {
+      "n": 0,
+      "first_ids": []
+     }
+    },
+    "narrative": {
+     "summary": "Removable-device activity: no measure differs notably from this employee's own history.",
+     "claims": [
+      {
+       "text": "USB connections: 0 today, in line with a personal median of 0 over 10 prior days.",
+       "metric": "usb_connect",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "After-hours USB connections: 0 today, in line with a personal median of 0 over 10 prior days.",
+       "metric": "usb_connect_after_hours",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "USB disconnections: 0 recorded today.",
+       "metric": "usb_disconnect",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E3"
+       ]
+      }
+     ],
+     "data_gaps": []
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 3.27,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "file_access": {
+    "status": "ok",
+    "signal_strength": 0.0,
+    "finding": "Removable-media file activity: no notable deviation from own history across 1 compared measure(s); today: removable media file copies 0.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "removable_media_file_copies",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 10,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "after_hours_file_copies",
+      "value": 0.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [],
+    "data_quality_warnings": [],
+    "missing_information": [],
+    "evidence_refs": {
+     "file": {
+      "n": 0,
+      "first_ids": []
+     }
+    },
+    "narrative": {
+     "summary": "Removable-media file activity: no measure differs notably from this employee's own history.",
+     "claims": [
+      {
+       "text": "Files copied to removable media: 0 today, in line with a personal median of 0 over 10 prior days.",
+       "metric": "removable_media_file_copies",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "After-hours file copies: 0 recorded today.",
+       "metric": "after_hours_file_copies",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E2"
+       ]
+      }
+     ],
+     "data_gaps": []
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 2.33,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   }
+  },
+  "consensus": {
+   "finding": "4 agent(s) assessed this day; none reports activity notably above the employee's own history. risk_v1.0 context (unchanged): band low, status complete.",
+   "domains_with_findings": [],
+   "shared_domains": [],
+   "disagreements": [
+    "none"
+   ],
+   "missing": {},
+   "failed_agents": [],
+   "uncertainty": [
+    "three HTTP features (after-hours, job-site, cloud-storage) are only partially verified",
+    "Isolation Forest is experimental (weight 0) and is not interpreted by any agent",
+    "raw CERT r4.2 shares provenance with the model's training data"
+   ],
+   "corroboration_note": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is based on non-duplicated evidence domains and is reported in the assessment's contributions.",
+   "no_verdict": "The consensus makes no determination about the employee; a human analyst reviews the evidence."
+  },
+  "case_summary": {
+   "narrative": {
+    "summary": "No assessing agent found activity that differs notably from this employee's own history. This is decision support for an analyst, not a finding about the employee.",
+    "key_points": [],
+    "data_gaps": [
+     "The http after hours feature mapping is only partially verified.",
+     "The http job sites feature mapping is only partially verified.",
+     "The http cloud storage feature mapping is only partially verified."
+    ]
+   },
+   "provenance": {
+    "provider": "template",
+    "status": "policy_blocked",
+    "grounding_passed": true
+   }
+  },
+  "timings_ms": {
+   "load_context_ms": 0.51,
+   "behavior_ms": 8.3,
+   "communication_ms": 7.71,
+   "device_ms": 3.27,
+   "file_access_ms": 2.33,
+   "consensus_ms": 0.19,
+   "case_summary_ms": 9.28,
+   "total_ms": 53.53
+  }
+ },
+ "insider_day": {
+  "label": "known insider day (offline label)",
+  "activity_date": "2010-07-30",
+  "xgboost": {
+   "classification": "normal"
+  },
+  "risk_v1.0_context_read_only": {
+   "scoring_version": "risk_v1.0",
+   "risk_assessment_id": "32b56411-9a30-4458-8c34-e7d762626c2a",
+   "daily_score": 99.9998,
+   "accumulated_score": 50.0453,
+   "risk_band": "medium",
+   "assessment_status": "complete",
+   "coverage": 1.0,
+   "band_basis": "accumulated",
+   "note": "copied read-only from the stored assessment; agents never change it"
+  },
+  "agents": {
+   "behavior": {
+    "status": "ok",
+    "signal_strength": 0.9502,
+    "finding": "Logon and web behaviour: notable increase vs own history in 2 measure(s): logon count 3 vs personal median 1 (22 prior days); after hours logon 1 vs personal median 0 (22 prior days). Working late, weekend work and job-site browsing have ordinary explanations and are not evidence of wrongdoing.",
+    "notable_metrics": [
+     "logon_count",
+     "after_hours_logon"
+    ],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "logon_count",
+      "value": 3.0,
+      "personal_median": 1.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "after_hours_logon",
+      "value": 1.0,
+      "personal_median": 0.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "novel_vs_constant_history"
+     },
+     {
+      "kind": "deviation",
+      "metric": "distinct_pcs",
+      "value": 1.0,
+      "personal_median": 1.0,
+      "history_days": 22,
+      "direction": "none",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "http_visits",
+      "value": 170.0,
+      "personal_median": 162.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "http_job_sites",
+      "value": 15.0,
+      "personal_median": 12.5,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "robust_z"
+     },
+     {
+      "kind": "feature",
+      "metric": "logoff_count",
+      "value": 3.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "weekend_logon",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "http_after_hours",
+      "value": 61.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_after_hours"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_job_sites"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_cloud_storage"
+     }
+    ],
+    "data_quality_warnings": [
+     "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days)",
+     "Partially verified feature mapping: http_job_sites (60.8% exact match on validated raw r4.2 days)",
+     "Partially verified feature mapping: http_cloud_storage (85.4% exact match on validated raw r4.2 days)"
+    ],
+    "missing_information": [],
+    "evidence_refs": {
+     "logon": {
+      "n": 6,
+      "first_ids": [
+       "{V0D0-T6IT16IA-1346XAMX}",
+       "{E5Z8-M5ZP32BX-6662OQQQ}"
+      ]
+     },
+     "http": {
+      "n": 170,
+      "first_ids": [
+       "{K2D0-Z3HX14RH-8796POMM}",
+       "{N2C7-X0FP12FH-5398TXYG}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Logon and web behaviour: Several measures are notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+     "claims": [
+      {
+       "text": "Logons: 3 today, above a personal median of 1 over 22 prior days.",
+       "metric": "logon_count",
+       "value": 3.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "After-hours logons: 1 today, above a personal median of 0 over 22 prior days.",
+       "metric": "after_hours_logon",
+       "value": 1.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "Distinct computers used: 1 today, in line with a personal median of 1 over 22 prior days.",
+       "metric": "distinct_pcs",
+       "value": 1.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Web page visits: 170 today, above a personal median of 162 over 22 prior days.",
+       "metric": "http_visits",
+       "value": 170.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "The http after hours feature mapping is only partially verified.",
+      "The http job sites feature mapping is only partially verified.",
+      "The http cloud storage feature mapping is only partially verified."
+     ]
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 8.05,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "communication": {
+    "status": "ok",
+    "signal_strength": 0.0,
+    "finding": "Email communication: no notable deviation from own history across 4 compared measure(s); today: emails sent 15, external recipient count 22, after hours email count 0.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "emails_sent",
+      "value": 15.0,
+      "personal_median": 15.0,
+      "history_days": 22,
+      "direction": "none",
+      "method": "standard_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "external_recipient_count",
+      "value": 22.0,
+      "personal_median": 12.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "robust_z"
+     },
+     {
+      "kind": "deviation",
+      "metric": "after_hours_email_count",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 22,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "deviation",
+      "metric": "new_external_domain_count",
+      "value": 0.0,
+      "personal_median": 0.0,
+      "history_days": 22,
+      "direction": "none",
+      "method": "constant_history"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "total_recipients",
+      "value": 30.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "emails_with_external_recipients",
+      "value": 10.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "attachment_count",
+      "value": 4.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "email_history_days",
+      "value": 207.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [],
+    "data_quality_warnings": [],
+    "missing_information": [],
+    "evidence_refs": {
+     "email": {
+      "n": 15,
+      "first_ids": [
+       "{H9O9-G8FE68ET-1219BFSA}",
+       "{A6N9-Y3YJ05RK-9041IBRN}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Email communication: no measure differs notably from this employee's own history.",
+     "claims": [
+      {
+       "text": "Emails sent: 15 today, in line with a personal median of 15 over 22 prior days.",
+       "metric": "emails_sent",
+       "value": 15.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "External recipients: 22 today, above a personal median of 12 over 22 prior days.",
+       "metric": "external_recipient_count",
+       "value": 22.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "After-hours emails: 0 today, in line with a personal median of 0 over 22 prior days.",
+       "metric": "after_hours_email_count",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Previously unseen external recipient domains: 0 today, in line with a personal median of 0 over 22 prior days.",
+       "metric": "new_external_domain_count",
+       "value": 0.0,
+       "comparison": "vs_personal_median",
+       "direction": "none",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": []
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 4.73,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "device": {
+    "status": "ok",
+    "signal_strength": 0.5,
+    "finding": "Removable-device activity: notable increase vs own history in 2 measure(s): usb connect 6 vs personal median 0 (22 prior days); usb connect after hours 6 vs personal median 0 (22 prior days). USB storage is often used legitimately (backups, presentations, approved transfers).",
+    "notable_metrics": [
+     "usb_connect",
+     "usb_connect_after_hours"
+    ],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "usb_connect",
+      "value": 6.0,
+      "personal_median": 0.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "novel_vs_constant_history"
+     },
+     {
+      "kind": "deviation",
+      "metric": "usb_connect_after_hours",
+      "value": 6.0,
+      "personal_median": 0.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "novel_vs_constant_history"
+     },
+     {
+      "kind": "feature",
+      "metric": "usb_disconnect",
+      "value": 6.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [],
+    "data_quality_warnings": [],
+    "missing_information": [],
+    "evidence_refs": {
+     "device": {
+      "n": 12,
+      "first_ids": [
+       "{C0O2-U8QV79FP-3878TWBS}",
+       "{Z4J5-I2PP00QZ-1877AVVJ}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Removable-device activity: Several measures are notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+     "claims": [
+      {
+       "text": "USB connections: 6 today, above a personal median of 0 over 22 prior days.",
+       "metric": "usb_connect",
+       "value": 6.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "After-hours USB connections: 6 today, above a personal median of 0 over 22 prior days.",
+       "metric": "usb_connect_after_hours",
+       "value": 6.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "USB disconnections: 6 recorded today.",
+       "metric": "usb_disconnect",
+       "value": 6.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E3"
+       ]
+      }
+     ],
+     "data_gaps": []
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 4.01,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "file_access": {
+    "status": "ok",
+    "signal_strength": 0.9933,
+    "finding": "Removable-media file activity: notable increase vs own history in 1 measure(s): removable media file copies 15 vs personal median 0 (22 prior days). Copying files to removable media can be part of normal work; file contents and sensitivity are not observed.",
+    "notable_metrics": [
+     "removable_media_file_copies"
+    ],
+    "facts": [
+     {
+      "kind": "deviation",
+      "metric": "removable_media_file_copies",
+      "value": 15.0,
+      "personal_median": 0.0,
+      "history_days": 22,
+      "direction": "increase",
+      "method": "novel_vs_constant_history"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "after_hours_file_copies",
+      "value": 15.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "extension_class",
+      "metric": "files_archive",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "extension_class",
+      "metric": "files_document",
+      "value": 12.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "extension_class",
+      "metric": "files_image",
+      "value": 2.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [],
+    "data_quality_warnings": [],
+    "missing_information": [],
+    "evidence_refs": {
+     "file": {
+      "n": 15,
+      "first_ids": [
+       "{E3N1-N1YC79IB-8214XHJC}",
+       "{Q1G0-D8DN43LP-5764CRGG}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Removable-media file activity: 1 measure(s) are notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+     "claims": [
+      {
+       "text": "Files copied to removable media: 15 today, above a personal median of 0 over 22 prior days.",
+       "metric": "removable_media_file_copies",
+       "value": 15.0,
+       "comparison": "vs_personal_median",
+       "direction": "increase",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "After-hours file copies: 15 recorded today.",
+       "metric": "after_hours_file_copies",
+       "value": 15.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "Archive files: 1 recorded today.",
+       "metric": "files_archive",
+       "value": 1.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Document files: 12 recorded today.",
+       "metric": "files_document",
+       "value": 12.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": []
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 5.6,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   }
+  },
+  "consensus": {
+   "finding": "3 agent(s) report activity above the employee's own history, in 3 evidence domain(s): device, file, logon. Model/agent disagreement: agent finding without model flag. The risk engine's corroborating evidence also cites http, where no agent found a change from personal history. risk_v1.0 context (unchanged): band medium, status complete.",
+   "domains_with_findings": [
+    "device",
+    "file",
+    "logon"
+   ],
+   "shared_domains": [],
+   "disagreements": [
+    "agent_finding_without_model_flag"
+   ],
+   "missing": {},
+   "failed_agents": [],
+   "uncertainty": [
+    "three HTTP features (after-hours, job-site, cloud-storage) are only partially verified",
+    "Isolation Forest is experimental (weight 0) and is not interpreted by any agent",
+    "raw CERT r4.2 shares provenance with the model's training data"
+   ],
+   "corroboration_note": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is based on non-duplicated evidence domains and is reported in the assessment's contributions.",
+   "no_verdict": "The consensus makes no determination about the employee; a human analyst reviews the evidence."
+  },
+  "case_summary": {
+   "narrative": {
+    "summary": "Notable differences from personal history were found in: device, file, logon. Agent agreement on shared evidence is not independent corroboration. This is decision support for an analyst, not a finding about the employee.",
+    "key_points": [
+     {
+      "agent": "behavior",
+      "text": "Logons: 3 today, above a personal median of 1 over 22 prior days.",
+      "evidence": [
+       "E1"
+      ]
+     },
+     {
+      "agent": "device",
+      "text": "USB connections: 6 today, above a personal median of 0 over 22 prior days.",
+      "evidence": [
+       "E11"
+      ]
+     },
+     {
+      "agent": "file_access",
+      "text": "Files copied to removable media: 15 today, above a personal median of 0 over 22 prior days.",
+      "evidence": [
+       "E14"
+      ]
+     }
+    ],
+    "data_gaps": [
+     "The http after hours feature mapping is only partially verified.",
+     "The http job sites feature mapping is only partially verified.",
+     "The http cloud storage feature mapping is only partially verified."
+    ]
+   },
+   "provenance": {
+    "provider": "template",
+    "status": "policy_blocked",
+    "grounding_passed": true
+   }
+  },
+  "timings_ms": {
+   "load_context_ms": 0.51,
+   "behavior_ms": 8.05,
+   "communication_ms": 4.73,
+   "device_ms": 4.01,
+   "file_access_ms": 5.6,
+   "consensus_ms": 0.63,
+   "case_summary_ms": 10.34,
+   "total_ms": 43.42
+  }
+ },
+ "incomplete_cold_start_day": {
+  "label": "first ingested day (cold start)",
+  "activity_date": "2010-08-02",
+  "xgboost": {
+   "classification": "normal"
+  },
+  "risk_v1.0_context_read_only": {
+   "scoring_version": "risk_v1.0",
+   "risk_assessment_id": "78d00c3d-432f-4589-a9d8-1d7db47940bb",
+   "daily_score": 0.0,
+   "accumulated_score": 0.0,
+   "risk_band": null,
+   "assessment_status": "incomplete",
+   "coverage": 0.5,
+   "band_basis": "accumulated",
+   "note": "copied read-only from the stored assessment; agents never change it"
+  },
+  "agents": {
+   "behavior": {
+    "status": "insufficient_history",
+    "signal_strength": null,
+    "finding": "Logon and web behaviour: not enough personal history to compare today's activity with a baseline (cold start); today: logon count 1, logoff count 1, after hours logon 0. No deviation is claimed.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "feature",
+      "metric": "logon_count",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "logoff_count",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "after_hours_logon",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "weekend_logon",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "distinct_pcs",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "http_visits",
+      "value": 95.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "http_after_hours",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "http_job_sites",
+      "value": 1.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [
+     {
+      "code": "no_personal_baseline",
+      "metric": "logon_count"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "after_hours_logon"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "distinct_pcs"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "http_visits"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "http_job_sites"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_after_hours"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_job_sites"
+     },
+     {
+      "code": "imperfect_feature_mapping",
+      "metric": "http_cloud_storage"
+     }
+    ],
+    "data_quality_warnings": [
+     "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days)",
+     "Partially verified feature mapping: http_job_sites (60.8% exact match on validated raw r4.2 days)",
+     "Partially verified feature mapping: http_cloud_storage (85.4% exact match on validated raw r4.2 days)"
+    ],
+    "missing_information": [
+     "no personal baseline yet for logons",
+     "no personal baseline yet for after-hours logons",
+     "no personal baseline yet for distinct computers used",
+     "no personal baseline yet for web page visits",
+     "no personal baseline yet for job-site keyword visits"
+    ],
+    "evidence_refs": {
+     "logon": {
+      "n": 2,
+      "first_ids": [
+       "{D0R7-L9WL32CX-8978AZDY}",
+       "{Z1O5-S4JV27VN-6459LMEI}"
+      ]
+     },
+     "http": {
+      "n": 95,
+      "first_ids": [
+       "{J6T9-D8UC98NH-0571JBBK}",
+       "{P7N1-U1UK23TC-0531CLMU}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Logon and web behaviour: findings are limited (insufficient history).",
+     "claims": [
+      {
+       "text": "Logons: 1 recorded today.",
+       "metric": "logon_count",
+       "value": 1.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "Logoffs: 1 recorded today.",
+       "metric": "logoff_count",
+       "value": 1.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "After-hours logons: 0 recorded today.",
+       "metric": "after_hours_logon",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Weekend logons: 0 recorded today.",
+       "metric": "weekend_logon",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "There is not yet enough personal history to compare logon count with a baseline.",
+      "There is not yet enough personal history to compare after hours logon with a baseline.",
+      "There is not yet enough personal history to compare distinct pcs with a baseline.",
+      "There is not yet enough personal history to compare http visits with a baseline.",
+      "There is not yet enough personal history to compare http job sites with a baseline."
+     ]
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 6.1,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "communication": {
+    "status": "insufficient_history",
+    "signal_strength": null,
+    "finding": "Email communication: not enough personal history to compare today's activity with a baseline (cold start); no measures recorded. No deviation is claimed.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "evidence_count",
+      "metric": "total_recipients",
+      "value": 16.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "emails_with_external_recipients",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "attachment_count",
+      "value": 1.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "email_history_days",
+      "value": 210.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "evidence_count",
+      "metric": "attachment_total_kb",
+      "value": 262.1,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [
+     {
+      "code": "no_personal_baseline",
+      "metric": "emails_sent"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "external_recipient_count"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "after_hours_email_count"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "new_external_domain_count"
+     }
+    ],
+    "data_quality_warnings": [],
+    "missing_information": [
+     "no personal baseline yet for emails sent",
+     "no personal baseline yet for external recipients",
+     "no personal baseline yet for after-hours emails",
+     "no personal baseline yet for previously unseen external recipient domains"
+    ],
+    "evidence_refs": {
+     "email": {
+      "n": 9,
+      "first_ids": [
+       "{E6M7-F8AN72UP-1148NOTA}"
+      ]
+     }
+    },
+    "narrative": {
+     "summary": "Email communication: findings are limited (insufficient history).",
+     "claims": [
+      {
+       "text": "Email recipients: 16 recorded today.",
+       "metric": "total_recipients",
+       "value": 16.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "Emails with external recipients: 1 recorded today.",
+       "metric": "emails_with_external_recipients",
+       "value": 1.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "Attachments: 1 recorded today.",
+       "metric": "attachment_count",
+       "value": 1.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E3"
+       ]
+      },
+      {
+       "text": "Days of prior email history: 210 recorded today.",
+       "metric": "email_history_days",
+       "value": 210.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E4"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "There is not yet enough personal history to compare emails sent with a baseline.",
+      "There is not yet enough personal history to compare external recipient count with a baseline.",
+      "There is not yet enough personal history to compare after hours email count with a baseline.",
+      "There is not yet enough personal history to compare new external domain count with a baseline."
+     ]
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 3.25,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "device": {
+    "status": "insufficient_history",
+    "signal_strength": null,
+    "finding": "Removable-device activity: not enough personal history to compare today's activity with a baseline (cold start); today: usb connect 0, usb disconnect 0, usb connect after hours 0. No deviation is claimed.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "feature",
+      "metric": "usb_connect",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "usb_disconnect",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "feature",
+      "metric": "usb_connect_after_hours",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "shap",
+      "metric": "usb_connect",
+      "value": 0.0,
+      "direction": "not_compared"
+     },
+     {
+      "kind": "shap",
+      "metric": "usb_disconnect",
+      "value": 0.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [
+     {
+      "code": "no_personal_baseline",
+      "metric": "usb_connect"
+     },
+     {
+      "code": "no_personal_baseline",
+      "metric": "usb_connect_after_hours"
+     }
+    ],
+    "data_quality_warnings": [],
+    "missing_information": [
+     "no personal baseline yet for USB connections",
+     "no personal baseline yet for after-hours USB connections"
+    ],
+    "evidence_refs": {
+     "device": {
+      "n": 0,
+      "first_ids": []
+     }
+    },
+    "narrative": {
+     "summary": "Removable-device activity: findings are limited (insufficient history).",
+     "claims": [
+      {
+       "text": "USB connections: 0 recorded today.",
+       "metric": "usb_connect",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E1"
+       ]
+      },
+      {
+       "text": "USB disconnections: 0 recorded today.",
+       "metric": "usb_disconnect",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E2"
+       ]
+      },
+      {
+       "text": "After-hours USB connections: 0 recorded today.",
+       "metric": "usb_connect_after_hours",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E3"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "There is not yet enough personal history to compare usb connect with a baseline.",
+      "There is not yet enough personal history to compare usb connect after hours with a baseline."
+     ]
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 3.72,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   },
+   "file_access": {
+    "status": "insufficient_history",
+    "signal_strength": null,
+    "finding": "Removable-media file activity: not enough personal history to compare today's activity with a baseline (cold start); no measures recorded. No deviation is claimed.",
+    "notable_metrics": [],
+    "facts": [
+     {
+      "kind": "evidence_count",
+      "metric": "after_hours_file_copies",
+      "value": 0.0,
+      "direction": "not_compared"
+     }
+    ],
+    "data_gaps": [
+     {
+      "code": "no_personal_baseline",
+      "metric": "removable_media_file_copies"
+     }
+    ],
+    "data_quality_warnings": [],
+    "missing_information": [
+     "no personal baseline yet for files copied to removable media"
+    ],
+    "evidence_refs": {
+     "file": {
+      "n": 0,
+      "first_ids": []
+     }
+    },
+    "narrative": {
+     "summary": "Removable-media file activity: findings are limited (insufficient history).",
+     "claims": [
+      {
+       "text": "After-hours file copies: 0 recorded today.",
+       "metric": "after_hours_file_copies",
+       "value": 0.0,
+       "comparison": "absolute",
+       "direction": "not_compared",
+       "evidence": [
+        "E1"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "There is not yet enough personal history to compare removable media file copies with a baseline."
+     ]
+    },
+    "narrative_provenance": {
+     "provider": "template",
+     "model": "template_v1.2",
+     "status": "policy_blocked",
+     "attempts": 0,
+     "error_classes": [],
+     "grounding_passed": true
+    },
+    "latency_ms": 1.23,
+    "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+   }
+  },
+  "consensus": {
+   "finding": "No agent could assess this day (insufficient personal history or missing data); no finding is made either way. risk_v1.0 context (unchanged): band withheld, status incomplete.",
+   "domains_with_findings": [],
+   "shared_domains": [],
+   "disagreements": [
+    "none"
+   ],
+   "missing": {
+    "behavior": "insufficient_history",
+    "communication": "insufficient_history",
+    "device": "insufficient_history",
+    "file_access": "insufficient_history"
+   },
+   "failed_agents": [],
+   "uncertainty": [
+    "agents without a finding because data or history is missing: behavior (insufficient_history), communication (insufficient_history), device (insufficient_history), file_access (insufficient_history)",
+    "Isolation Forest is experimental (weight 0) and is not interpreted by any agent",
+    "raw CERT r4.2 shares provenance with the model's training data"
+   ],
+   "corroboration_note": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is based on non-duplicated evidence domains and is reported in the assessment's contributions.",
+   "no_verdict": "The consensus makes no determination about the employee; a human analyst reviews the evidence."
+  },
+  "case_summary": {
+   "narrative": {
+    "summary": "No agent could assess this day (insufficient personal history, missing data or failure), so no finding is made either way. This is decision support for an analyst, not a finding about the employee.",
+    "key_points": [],
+    "data_gaps": [
+     "There is not yet enough personal history to compare logon count with a baseline.",
+     "There is not yet enough personal history to compare after hours logon with a baseline.",
+     "There is not yet enough personal history to compare distinct pcs with a baseline.",
+     "There is not yet enough personal history to compare http visits with a baseline.",
+     "There is not yet enough personal history to compare http job sites with a baseline.",
+     "The http after hours feature mapping is only partially verified."
+    ]
+   },
+   "provenance": {
+    "provider": "template",
+    "status": "policy_blocked",
+    "grounding_passed": true
+   }
+  },
+  "timings_ms": {
+   "load_context_ms": 0.24,
+   "behavior_ms": 6.1,
+   "communication_ms": 3.25,
+   "device_ms": 3.72,
+   "file_access_ms": 1.23,
+   "consensus_ms": 0.16,
+   "case_summary_ms": 7.39,
+   "total_ms": 30.78
+  }
+ },
+ "xgboost_missed_review_alert_days": [
+  {
+   "label": "risk-engine review alert on a day XGBoost classified normal",
+   "activity_date": "2010-08-03",
+   "xgboost": {
+    "classification": "normal"
+   },
+   "risk_v1.0_context_read_only": {
+    "scoring_version": "risk_v1.0",
+    "risk_assessment_id": "198c3114-8744-4427-8688-9abee393d5a4",
+    "daily_score": 99.8094,
+    "accumulated_score": 59.518,
+    "risk_band": "high",
+    "assessment_status": "complete",
+    "coverage": 1.0,
+    "band_basis": "accumulated",
+    "note": "copied read-only from the stored assessment; agents never change it"
+   },
+   "agents": {
+    "behavior": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Logon and web behaviour: no notable deviation from own history across 5 compared measure(s); today: logon count 2, after hours logon 1, distinct pcs 1.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "logon_count",
+       "value": 2.0,
+       "personal_median": 1.0,
+       "history_days": 21,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "after_hours_logon",
+       "value": 1.0,
+       "personal_median": 0.0,
+       "history_days": 21,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "distinct_pcs",
+       "value": 1.0,
+       "personal_median": 1.0,
+       "history_days": 21,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "http_visits",
+       "value": 162.0,
+       "personal_median": 162.0,
+       "history_days": 21,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "http_job_sites",
+       "value": 25.0,
+       "personal_median": 12.0,
+       "history_days": 21,
+       "direction": "increase",
+       "method": "robust_z"
+      },
+      {
+       "kind": "feature",
+       "metric": "logoff_count",
+       "value": 2.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "feature",
+       "metric": "weekend_logon",
+       "value": 0.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "feature",
+       "metric": "http_after_hours",
+       "value": 43.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_after_hours"
+      },
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_job_sites"
+      },
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_cloud_storage"
+      }
+     ],
+     "data_quality_warnings": [
+      "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days)",
+      "Partially verified feature mapping: http_job_sites (60.8% exact match on validated raw r4.2 days)",
+      "Partially verified feature mapping: http_cloud_storage (85.4% exact match on validated raw r4.2 days)"
+     ],
+     "missing_information": [],
+     "evidence_refs": {
+      "logon": {
+       "n": 4,
+       "first_ids": [
+        "{R8Y7-N8XO29FO-7996UWOB}",
+        "{M8G6-W4BL02BL-6283CQZA}"
+       ]
+      },
+      "http": {
+       "n": 162,
+       "first_ids": [
+        "{Q8D8-N8CA76DX-0292KDNR}",
+        "{T5R4-K7OT08XB-5195MRHL}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Logon and web behaviour: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "Logons: 2 today, above a personal median of 1 over 21 prior days.",
+        "metric": "logon_count",
+        "value": 2.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours logons: 1 today, above a personal median of 0 over 21 prior days.",
+        "metric": "after_hours_logon",
+        "value": 1.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Distinct computers used: 1 today, in line with a personal median of 1 over 21 prior days.",
+        "metric": "distinct_pcs",
+        "value": 1.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Web page visits: 162 today, in line with a personal median of 162 over 21 prior days.",
+        "metric": "http_visits",
+        "value": 162.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": [
+       "The http after hours feature mapping is only partially verified.",
+       "The http job sites feature mapping is only partially verified.",
+       "The http cloud storage feature mapping is only partially verified."
+      ]
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 7.16,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "communication": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Email communication: no notable deviation from own history across 4 compared measure(s); today: emails sent 15, external recipient count 5, after hours email count 0.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "emails_sent",
+       "value": 15.0,
+       "personal_median": 15.0,
+       "history_days": 21,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "external_recipient_count",
+       "value": 5.0,
+       "personal_median": 13.0,
+       "history_days": 21,
+       "direction": "decrease",
+       "method": "robust_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "after_hours_email_count",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 21,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "deviation",
+       "metric": "new_external_domain_count",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 21,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "total_recipients",
+       "value": 26.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "emails_with_external_recipients",
+       "value": 3.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "attachment_count",
+       "value": 6.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "email_history_days",
+       "value": 211.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "email": {
+       "n": 15,
+       "first_ids": [
+        "{W4K6-E1QD76EP-7466WYYH}",
+        "{M5J4-D0ZJ37KQ-2053HCPR}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Email communication: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "Emails sent: 15 today, in line with a personal median of 15 over 21 prior days.",
+        "metric": "emails_sent",
+        "value": 15.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "External recipients: 5 today, below a personal median of 13 over 21 prior days.",
+        "metric": "external_recipient_count",
+        "value": 5.0,
+        "comparison": "vs_personal_median",
+        "direction": "decrease",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "After-hours emails: 0 today, in line with a personal median of 0 over 21 prior days.",
+        "metric": "after_hours_email_count",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Previously unseen external recipient domains: 0 today, in line with a personal median of 0 over 21 prior days.",
+        "metric": "new_external_domain_count",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 6.2,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "device": {
+     "status": "ok",
+     "signal_strength": 0.5,
+     "finding": "Removable-device activity: notable increase vs own history in 2 measure(s): usb connect 8 vs personal median 0 (21 prior days); usb connect after hours 8 vs personal median 0 (21 prior days). USB storage is often used legitimately (backups, presentations, approved transfers).",
+     "notable_metrics": [
+      "usb_connect",
+      "usb_connect_after_hours"
+     ],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "usb_connect",
+       "value": 8.0,
+       "personal_median": 0.0,
+       "history_days": 21,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "usb_connect_after_hours",
+       "value": 8.0,
+       "personal_median": 0.0,
+       "history_days": 21,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "feature",
+       "metric": "usb_disconnect",
+       "value": 8.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "shap",
+       "metric": "usb_connect_after_hours",
+       "value": 8.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "device": {
+       "n": 16,
+       "first_ids": [
+        "{X6J1-B3DD67ZV-5866XYTY}",
+        "{J2P8-R2BK90SM-9158YIAG}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Removable-device activity: Several measures are notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+      "claims": [
+       {
+        "text": "USB connections: 8 today, above a personal median of 0 over 21 prior days.",
+        "metric": "usb_connect",
+        "value": 8.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours USB connections: 8 today, above a personal median of 0 over 21 prior days.",
+        "metric": "usb_connect_after_hours",
+        "value": 8.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "USB disconnections: 8 recorded today.",
+        "metric": "usb_disconnect",
+        "value": 8.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E3"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 2.58,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "file_access": {
+     "status": "ok",
+     "signal_strength": 0.9596,
+     "finding": "Removable-media file activity: notable increase vs own history in 1 measure(s): removable media file copies 21 vs personal median 0 (21 prior days). Copying files to removable media can be part of normal work; file contents and sensitivity are not observed.",
+     "notable_metrics": [
+      "removable_media_file_copies"
+     ],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "removable_media_file_copies",
+       "value": 21.0,
+       "personal_median": 0.0,
+       "history_days": 21,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "after_hours_file_copies",
+       "value": 21.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "extension_class",
+       "metric": "files_document",
+       "value": 19.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "extension_class",
+       "metric": "files_image",
+       "value": 2.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "file": {
+       "n": 21,
+       "first_ids": [
+        "{V9W5-Z3RB69PM-2454ICTB}",
+        "{B9T2-F7MG97KY-5379UIOI}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Removable-media file activity: One measure is notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+      "claims": [
+       {
+        "text": "Files copied to removable media: 21 today, above a personal median of 0 over 21 prior days.",
+        "metric": "removable_media_file_copies",
+        "value": 21.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours file copies: 21 recorded today.",
+        "metric": "after_hours_file_copies",
+        "value": 21.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Document files: 19 recorded today.",
+        "metric": "files_document",
+        "value": 19.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Image files: 2 recorded today.",
+        "metric": "files_image",
+        "value": 2.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 3.76,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    }
+   },
+   "consensus": {
+    "finding": "2 agent(s) report activity above the employee's own history, in 2 evidence domain(s): device, file. Model/agent disagreement: agent finding without model flag. The risk engine's corroborating evidence also cites http, logon, where no agent found a change from personal history. risk_v1.0 context (unchanged): band high, status complete.",
+    "domains_with_findings": [
+     "device",
+     "file"
+    ],
+    "shared_domains": [],
+    "disagreements": [
+     "agent_finding_without_model_flag"
+    ],
+    "missing": {},
+    "failed_agents": [],
+    "uncertainty": [
+     "three HTTP features (after-hours, job-site, cloud-storage) are only partially verified",
+     "Isolation Forest is experimental (weight 0) and is not interpreted by any agent",
+     "raw CERT r4.2 shares provenance with the model's training data"
+    ],
+    "corroboration_note": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is based on non-duplicated evidence domains and is reported in the assessment's contributions.",
+    "no_verdict": "The consensus makes no determination about the employee; a human analyst reviews the evidence."
+   },
+   "case_summary": {
+    "narrative": {
+     "summary": "Notable differences from personal history were found in: device, file. Agent agreement on shared evidence is not independent corroboration. This is decision support for an analyst, not a finding about the employee.",
+     "key_points": [
+      {
+       "agent": "device",
+       "text": "USB connections: 8 today, above a personal median of 0 over 21 prior days.",
+       "evidence": [
+        "E11"
+       ]
+      },
+      {
+       "agent": "file_access",
+       "text": "Files copied to removable media: 21 today, above a personal median of 0 over 21 prior days.",
+       "evidence": [
+        "E15"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "The http after hours feature mapping is only partially verified.",
+      "The http job sites feature mapping is only partially verified.",
+      "The http cloud storage feature mapping is only partially verified."
+     ]
+    },
+    "provenance": {
+     "provider": "template",
+     "status": "policy_blocked",
+     "grounding_passed": true
+    }
+   },
+   "timings_ms": {
+    "load_context_ms": 0.38,
+    "behavior_ms": 7.16,
+    "communication_ms": 6.2,
+    "device_ms": 2.58,
+    "file_access_ms": 3.76,
+    "consensus_ms": 0.27,
+    "case_summary_ms": 10.88,
+    "total_ms": 40.23
+   },
+   "employee": "BDV0168",
+   "offline_ground_truth_insider_day": true
+  },
+  {
+   "label": "risk-engine review alert on a day XGBoost classified normal",
+   "activity_date": "2010-10-08",
+   "xgboost": {
+    "classification": "normal"
+   },
+   "risk_v1.0_context_read_only": {
+    "scoring_version": "risk_v1.0",
+    "risk_assessment_id": "30b01493-07ef-4722-9945-cacbff15cfe2",
+    "daily_score": 98.9572,
+    "accumulated_score": 63.8708,
+    "risk_band": "critical",
+    "assessment_status": "complete",
+    "coverage": 1.0,
+    "band_basis": "accumulated",
+    "note": "copied read-only from the stored assessment; agents never change it"
+   },
+   "agents": {
+    "behavior": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Logon and web behaviour: no notable deviation from own history across 5 compared measure(s); today: logon count 3, after hours logon 1, distinct pcs 1.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "logon_count",
+       "value": 3.0,
+       "personal_median": 2.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "after_hours_logon",
+       "value": 1.0,
+       "personal_median": 0.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "distinct_pcs",
+       "value": 1.0,
+       "personal_median": 1.0,
+       "history_days": 22,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "http_visits",
+       "value": 96.0,
+       "personal_median": 95.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "http_job_sites",
+       "value": 0.0,
+       "personal_median": 2.0,
+       "history_days": 22,
+       "direction": "decrease",
+       "method": "robust_z"
+      },
+      {
+       "kind": "feature",
+       "metric": "logoff_count",
+       "value": 2.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "feature",
+       "metric": "weekend_logon",
+       "value": 0.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "feature",
+       "metric": "http_after_hours",
+       "value": 1.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_after_hours"
+      },
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_job_sites"
+      },
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_cloud_storage"
+      }
+     ],
+     "data_quality_warnings": [
+      "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days)",
+      "Partially verified feature mapping: http_job_sites (60.8% exact match on validated raw r4.2 days)",
+      "Partially verified feature mapping: http_cloud_storage (85.4% exact match on validated raw r4.2 days)"
+     ],
+     "missing_information": [],
+     "evidence_refs": {
+      "logon": {
+       "n": 5,
+       "first_ids": [
+        "{L8A3-G5XF16QP-2283QGVC}",
+        "{R8K1-V4TL21KL-6516PEJR}"
+       ]
+      },
+      "http": {
+       "n": 96,
+       "first_ids": [
+        "{R0Y6-K1MO11OY-9750PPAW}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Logon and web behaviour: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "Logons: 3 today, above a personal median of 2 over 22 prior days.",
+        "metric": "logon_count",
+        "value": 3.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours logons: 1 today, above a personal median of 0 over 22 prior days.",
+        "metric": "after_hours_logon",
+        "value": 1.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Distinct computers used: 1 today, in line with a personal median of 1 over 22 prior days.",
+        "metric": "distinct_pcs",
+        "value": 1.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Web page visits: 96 today, above a personal median of 95 over 22 prior days.",
+        "metric": "http_visits",
+        "value": 96.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": [
+       "The http after hours feature mapping is only partially verified.",
+       "The http job sites feature mapping is only partially verified.",
+       "The http cloud storage feature mapping is only partially verified."
+      ]
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 8.67,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "communication": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Email communication: no notable deviation from own history across 4 compared measure(s); today: emails sent 9, external recipient count 19, after hours email count 0.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "emails_sent",
+       "value": 9.0,
+       "personal_median": 9.0,
+       "history_days": 22,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "external_recipient_count",
+       "value": 19.0,
+       "personal_median": 7.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "robust_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "after_hours_email_count",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 22,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "deviation",
+       "metric": "new_external_domain_count",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 22,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "total_recipients",
+       "value": 22.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "emails_with_external_recipients",
+       "value": 8.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "attachment_count",
+       "value": 3.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "email_history_days",
+       "value": 277.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "email": {
+       "n": 9,
+       "first_ids": [
+        "{I5X6-Z1UC22CN-3914KOBZ}",
+        "{K0C1-Y6NY34IP-5715PQIQ}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Email communication: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "Emails sent: 9 today, in line with a personal median of 9 over 22 prior days.",
+        "metric": "emails_sent",
+        "value": 9.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "External recipients: 19 today, above a personal median of 7 over 22 prior days.",
+        "metric": "external_recipient_count",
+        "value": 19.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "After-hours emails: 0 today, in line with a personal median of 0 over 22 prior days.",
+        "metric": "after_hours_email_count",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Previously unseen external recipient domains: 0 today, in line with a personal median of 0 over 22 prior days.",
+        "metric": "new_external_domain_count",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 6.4,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "device": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Removable-device activity: no notable deviation from own history across 2 compared measure(s); today: usb connect 2, usb connect after hours 2, usb disconnect 2.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "usb_connect",
+       "value": 2.0,
+       "personal_median": 0.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "usb_connect_after_hours",
+       "value": 2.0,
+       "personal_median": 0.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "feature",
+       "metric": "usb_disconnect",
+       "value": 2.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "shap",
+       "metric": "usb_connect_after_hours",
+       "value": 2.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "device": {
+       "n": 4,
+       "first_ids": [
+        "{H3M7-S7JQ52ZG-3592TVPD}",
+        "{X6F2-Q4JT74FD-8615DMWA}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Removable-device activity: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "USB connections: 2 today, above a personal median of 0 over 22 prior days.",
+        "metric": "usb_connect",
+        "value": 2.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours USB connections: 2 today, above a personal median of 0 over 22 prior days.",
+        "metric": "usb_connect_after_hours",
+        "value": 2.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "USB disconnections: 2 recorded today.",
+        "metric": "usb_disconnect",
+        "value": 2.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E3"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 2.64,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "file_access": {
+     "status": "ok",
+     "signal_strength": 0.9502,
+     "finding": "Removable-media file activity: notable increase vs own history in 1 measure(s): removable media file copies 3 vs personal median 0 (22 prior days). Copying files to removable media can be part of normal work; file contents and sensitivity are not observed.",
+     "notable_metrics": [
+      "removable_media_file_copies"
+     ],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "removable_media_file_copies",
+       "value": 3.0,
+       "personal_median": 0.0,
+       "history_days": 22,
+       "direction": "increase",
+       "method": "standard_z"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "after_hours_file_copies",
+       "value": 3.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "extension_class",
+       "metric": "files_document",
+       "value": 2.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "extension_class",
+       "metric": "files_image",
+       "value": 1.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "file": {
+       "n": 3,
+       "first_ids": [
+        "{G8W6-U0JA05WD-4285LGAF}",
+        "{Q2Z2-X6IJ14TN-4190PAIZ}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Removable-media file activity: 1 measure(s) are notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+      "claims": [
+       {
+        "text": "Files copied to removable media: 3 today, above a personal median of 0 over 22 prior days.",
+        "metric": "removable_media_file_copies",
+        "value": 3.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours file copies: 3 recorded today.",
+        "metric": "after_hours_file_copies",
+        "value": 3.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Document files: 2 recorded today.",
+        "metric": "files_document",
+        "value": 2.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Image files: 1 recorded today.",
+        "metric": "files_image",
+        "value": 1.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 3.91,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    }
+   },
+   "consensus": {
+    "finding": "1 agent(s) report activity above the employee's own history, in 1 evidence domain(s): file. Model/agent disagreement: agent finding without model flag. The risk engine's corroborating evidence also cites device, http, logon, where no agent found a change from personal history. risk_v1.0 context (unchanged): band critical, status complete.",
+    "domains_with_findings": [
+     "file"
+    ],
+    "shared_domains": [],
+    "disagreements": [
+     "agent_finding_without_model_flag"
+    ],
+    "missing": {},
+    "failed_agents": [],
+    "uncertainty": [
+     "three HTTP features (after-hours, job-site, cloud-storage) are only partially verified",
+     "Isolation Forest is experimental (weight 0) and is not interpreted by any agent",
+     "raw CERT r4.2 shares provenance with the model's training data"
+    ],
+    "corroboration_note": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is based on non-duplicated evidence domains and is reported in the assessment's contributions.",
+    "no_verdict": "The consensus makes no determination about the employee; a human analyst reviews the evidence."
+   },
+   "case_summary": {
+    "narrative": {
+     "summary": "Notable differences from personal history were found in: file. Agent agreement on shared evidence is not independent corroboration. This is decision support for an analyst, not a finding about the employee.",
+     "key_points": [
+      {
+       "agent": "file_access",
+       "text": "Files copied to removable media: 3 today, above a personal median of 0 over 22 prior days.",
+       "evidence": [
+        "E15"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "The http after hours feature mapping is only partially verified.",
+      "The http job sites feature mapping is only partially verified.",
+      "The http cloud storage feature mapping is only partially verified."
+     ]
+    },
+    "provenance": {
+     "provider": "template",
+     "status": "policy_blocked",
+     "grounding_passed": true
+    }
+   },
+   "timings_ms": {
+    "load_context_ms": 0.48,
+    "behavior_ms": 8.67,
+    "communication_ms": 6.4,
+    "device_ms": 2.64,
+    "file_access_ms": 3.91,
+    "consensus_ms": 0.15,
+    "case_summary_ms": 7.39,
+    "total_ms": 37.23
+   },
+   "employee": "BTL0226",
+   "offline_ground_truth_insider_day": true
+  },
+  {
+   "label": "risk-engine review alert on a day XGBoost classified normal",
+   "activity_date": "2010-11-29",
+   "xgboost": {
+    "classification": "normal"
+   },
+   "risk_v1.0_context_read_only": {
+    "scoring_version": "risk_v1.0",
+    "risk_assessment_id": "2d893b4b-d832-4567-8736-26330a24f86b",
+    "daily_score": 97.17,
+    "accumulated_score": 52.9786,
+    "risk_band": "critical",
+    "assessment_status": "complete",
+    "coverage": 1.0,
+    "band_basis": "accumulated",
+    "note": "copied read-only from the stored assessment; agents never change it"
+   },
+   "agents": {
+    "behavior": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Logon and web behaviour: no notable deviation from own history across 5 compared measure(s); today: logon count 1, after hours logon 0, distinct pcs 1.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "logon_count",
+       "value": 1.0,
+       "personal_median": 1.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "after_hours_logon",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "deviation",
+       "metric": "distinct_pcs",
+       "value": 1.0,
+       "personal_median": 1.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "http_visits",
+       "value": 95.0,
+       "personal_median": 95.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "http_job_sites",
+       "value": 0.0,
+       "personal_median": 0.5,
+       "history_days": 10,
+       "direction": "decrease",
+       "method": "robust_z"
+      },
+      {
+       "kind": "feature",
+       "metric": "logoff_count",
+       "value": 1.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "feature",
+       "metric": "weekend_logon",
+       "value": 0.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "feature",
+       "metric": "http_after_hours",
+       "value": 0.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_after_hours"
+      },
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_job_sites"
+      },
+      {
+       "code": "imperfect_feature_mapping",
+       "metric": "http_cloud_storage"
+      }
+     ],
+     "data_quality_warnings": [
+      "Partially verified feature mapping: http_after_hours (73.1% exact match on validated raw r4.2 days)",
+      "Partially verified feature mapping: http_job_sites (60.8% exact match on validated raw r4.2 days)",
+      "Partially verified feature mapping: http_cloud_storage (85.4% exact match on validated raw r4.2 days)"
+     ],
+     "missing_information": [],
+     "evidence_refs": {
+      "logon": {
+       "n": 2,
+       "first_ids": [
+        "{H3R2-E6CK19QA-5639PBXS}",
+        "{E0Y0-X1CQ51XC-2956CNXF}"
+       ]
+      },
+      "http": {
+       "n": 95,
+       "first_ids": []
+      }
+     },
+     "narrative": {
+      "summary": "Logon and web behaviour: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "Logons: 1 today, in line with a personal median of 1 over 10 prior days.",
+        "metric": "logon_count",
+        "value": 1.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours logons: 0 today, in line with a personal median of 0 over 10 prior days.",
+        "metric": "after_hours_logon",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Distinct computers used: 1 today, in line with a personal median of 1 over 10 prior days.",
+        "metric": "distinct_pcs",
+        "value": 1.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Web page visits: 95 today, in line with a personal median of 95 over 10 prior days.",
+        "metric": "http_visits",
+        "value": 95.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": [
+       "The http after hours feature mapping is only partially verified.",
+       "The http job sites feature mapping is only partially verified.",
+       "The http cloud storage feature mapping is only partially verified."
+      ]
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 4.83,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "communication": {
+     "status": "ok",
+     "signal_strength": 0.8435,
+     "finding": "Email communication: notable increase vs own history in 1 measure(s): external recipient count 20 vs personal median 3.5 (10 prior days). External correspondence is routine for many roles.",
+     "notable_metrics": [
+      "external_recipient_count"
+     ],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "emails_sent",
+       "value": 9.0,
+       "personal_median": 9.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "external_recipient_count",
+       "value": 20.0,
+       "personal_median": 3.5,
+       "history_days": 10,
+       "direction": "increase",
+       "method": "robust_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "after_hours_email_count",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "deviation",
+       "metric": "new_external_domain_count",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "total_recipients",
+       "value": 22.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "emails_with_external_recipients",
+       "value": 8.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "attachment_count",
+       "value": 0.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "email_history_days",
+       "value": 329.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "email": {
+       "n": 9,
+       "first_ids": [
+        "{B8X0-P0HS04GC-1950MGKW}",
+        "{S1B4-V1EY03DD-7860ZGXE}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Email communication: One measure is notably higher than this employee's own history. These are statistical observations for human review, not conclusions about intent.",
+      "claims": [
+       {
+        "text": "External recipients: 20 today, above a personal median of 3.5 over 10 prior days.",
+        "metric": "external_recipient_count",
+        "value": 20.0,
+        "comparison": "vs_personal_median",
+        "direction": "increase",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "Emails sent: 9 today, in line with a personal median of 9 over 10 prior days.",
+        "metric": "emails_sent",
+        "value": 9.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "After-hours emails: 0 today, in line with a personal median of 0 over 10 prior days.",
+        "metric": "after_hours_email_count",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E3"
+        ]
+       },
+       {
+        "text": "Previously unseen external recipient domains: 0 today, in line with a personal median of 0 over 10 prior days.",
+        "metric": "new_external_domain_count",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E4"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 4.25,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "device": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Removable-device activity: no notable deviation from own history across 2 compared measure(s); today: usb connect 2, usb connect after hours 0, usb disconnect 2.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "usb_connect",
+       "value": 2.0,
+       "personal_median": 2.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "robust_z"
+      },
+      {
+       "kind": "deviation",
+       "metric": "usb_connect_after_hours",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "constant_history"
+      },
+      {
+       "kind": "feature",
+       "metric": "usb_disconnect",
+       "value": 2.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "shap",
+       "metric": "usb_connect",
+       "value": 2.0,
+       "direction": "not_compared"
+      },
+      {
+       "kind": "shap",
+       "metric": "usb_disconnect",
+       "value": 2.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "device": {
+       "n": 4,
+       "first_ids": [
+        "{H2K2-Y8YJ73LF-3754MKSK}",
+        "{T2X9-U5VY04XV-8941WFDS}"
+       ]
+      }
+     },
+     "narrative": {
+      "summary": "Removable-device activity: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "USB connections: 2 today, in line with a personal median of 2 over 10 prior days.",
+        "metric": "usb_connect",
+        "value": 2.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours USB connections: 0 today, in line with a personal median of 0 over 10 prior days.",
+        "metric": "usb_connect_after_hours",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E2"
+        ]
+       },
+       {
+        "text": "USB disconnections: 2 recorded today.",
+        "metric": "usb_disconnect",
+        "value": 2.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E3"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 2.88,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    },
+    "file_access": {
+     "status": "ok",
+     "signal_strength": 0.0,
+     "finding": "Removable-media file activity: no notable deviation from own history across 1 compared measure(s); today: removable media file copies 0.",
+     "notable_metrics": [],
+     "facts": [
+      {
+       "kind": "deviation",
+       "metric": "removable_media_file_copies",
+       "value": 0.0,
+       "personal_median": 0.0,
+       "history_days": 10,
+       "direction": "none",
+       "method": "standard_z"
+      },
+      {
+       "kind": "evidence_count",
+       "metric": "after_hours_file_copies",
+       "value": 0.0,
+       "direction": "not_compared"
+      }
+     ],
+     "data_gaps": [],
+     "data_quality_warnings": [],
+     "missing_information": [],
+     "evidence_refs": {
+      "file": {
+       "n": 0,
+       "first_ids": []
+      }
+     },
+     "narrative": {
+      "summary": "Removable-media file activity: no measure differs notably from this employee's own history.",
+      "claims": [
+       {
+        "text": "Files copied to removable media: 0 today, in line with a personal median of 0 over 10 prior days.",
+        "metric": "removable_media_file_copies",
+        "value": 0.0,
+        "comparison": "vs_personal_median",
+        "direction": "none",
+        "evidence": [
+         "E1"
+        ]
+       },
+       {
+        "text": "After-hours file copies: 0 recorded today.",
+        "metric": "after_hours_file_copies",
+        "value": 0.0,
+        "comparison": "absolute",
+        "direction": "not_compared",
+        "evidence": [
+         "E2"
+        ]
+       }
+      ],
+      "data_gaps": []
+     },
+     "narrative_provenance": {
+      "provider": "template",
+      "model": "template_v1.2",
+      "status": "policy_blocked",
+      "attempts": 0,
+      "error_classes": [],
+      "grounding_passed": true
+     },
+     "latency_ms": 1.79,
+     "disclaimer": "Decision support for a human analyst. These are statistical observations about recorded activity, not findings of intent or wrongdoing, and they must not be used on their own for employment, disciplinary or legal decisions."
+    }
+   },
+   "consensus": {
+    "finding": "1 agent(s) report activity above the employee's own history, in 1 evidence domain(s): email. Model/agent disagreement: agent finding without model flag. The risk engine's corroborating evidence also cites device, logon, where no agent found a change from personal history. risk_v1.0 context (unchanged): band critical, status complete.",
+    "domains_with_findings": [
+     "email"
+    ],
+    "shared_domains": [],
+    "disagreements": [
+     "agent_finding_without_model_flag"
+    ],
+    "missing": {},
+    "failed_agents": [],
+    "uncertainty": [
+     "three HTTP features (after-hours, job-site, cloud-storage) are only partially verified",
+     "Isolation Forest is experimental (weight 0) and is not interpreted by any agent",
+     "raw CERT r4.2 shares provenance with the model's training data"
+    ],
+    "corroboration_note": "Agent agreement is not counted as corroboration. risk_v1.0 corroboration is based on non-duplicated evidence domains and is reported in the assessment's contributions.",
+    "no_verdict": "The consensus makes no determination about the employee; a human analyst reviews the evidence."
+   },
+   "case_summary": {
+    "narrative": {
+     "summary": "Notable differences from personal history were found in: email. Agent agreement on shared evidence is not independent corroboration. This is decision support for an analyst, not a finding about the employee.",
+     "key_points": [
+      {
+       "agent": "communication",
+       "text": "External recipients: 20 today, above a personal median of 3.5 over 10 prior days.",
+       "evidence": [
+        "E6"
+       ]
+      }
+     ],
+     "data_gaps": [
+      "The http after hours feature mapping is only partially verified.",
+      "The http job sites feature mapping is only partially verified.",
+      "The http cloud storage feature mapping is only partially verified."
+     ]
+    },
+    "provenance": {
+     "provider": "template",
+     "status": "policy_blocked",
+     "grounding_passed": true
+    }
+   },
+   "timings_ms": {
+    "load_context_ms": 0.3,
+    "behavior_ms": 4.83,
+    "communication_ms": 4.25,
+    "device_ms": 2.88,
+    "file_access_ms": 1.79,
+    "consensus_ms": 0.13,
+    "case_summary_ms": 6.88,
+    "total_ms": 29.57
+   },
+   "employee": "CCL0068",
+   "offline_ground_truth_insider_day": false
+  }
+ ],
+ "failure_and_fallback": {
+  "groq_timeout_then_gemini": {
+   "agent_narrative_provenance": {
+    "behavior": {
+     "provider": "gemini",
+     "status": "ok",
+     "attempts": 4,
+     "error_classes": [
+      "groq:timeout",
+      "groq:timeout",
+      "groq:timeout"
+     ]
+    },
+    "communication": {
+     "provider": "gemini",
+     "status": "ok",
+     "attempts": 1,
+     "error_classes": [
+      "groq:circuit_open"
+     ]
+    },
+    "device": {
+     "provider": "gemini",
+     "status": "ok",
+     "attempts": 1,
+     "error_classes": [
+      "groq:circuit_open"
+     ]
+    },
+    "file_access": {
+     "provider": "gemini",
+     "status": "ok",
+     "attempts": 1,
+     "error_classes": [
+      "groq:circuit_open"
+     ]
+    }
+   },
+   "case_summary_provenance": {
+    "provider": "gemini",
+    "status": "ok",
+    "attempts": 1,
+    "error_classes": []
+   },
+   "findings_identical_to_offline": true,
+   "fake_calls": {
+    "groq": 3,
+    "gemini": 5
+   }
+  },
+  "both_rate_limited_to_template": {
+   "agent_narrative_provenance": {
+    "behavior": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 6,
+     "error_classes": [
+      "groq:rate_limited",
+      "groq:rate_limited",
+      "groq:rate_limited",
+      "gemini:rate_limited",
+      "gemini:rate_limited",
+      "gemini:rate_limited"
+     ]
+    },
+    "communication": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 0,
+     "error_classes": [
+      "groq:circuit_open",
+      "gemini:circuit_open"
+     ]
+    },
+    "device": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 0,
+     "error_classes": [
+      "groq:circuit_open",
+      "gemini:circuit_open"
+     ]
+    },
+    "file_access": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 0,
+     "error_classes": [
+      "groq:circuit_open",
+      "gemini:circuit_open"
+     ]
+    }
+   },
+   "case_summary_provenance": {
+    "provider": "template",
+    "status": "fallback_template",
+    "attempts": 0,
+    "error_classes": [
+     "gemini:circuit_open",
+     "groq:circuit_open"
+    ]
+   },
+   "findings_identical_to_offline": true,
+   "fake_calls": {
+    "groq": 3,
+    "gemini": 3
+   }
+  },
+  "ungrounded_output_rejected": {
+   "agent_narrative_provenance": {
+    "behavior": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 2,
+     "error_classes": [
+      "groq:ungrounded",
+      "gemini:schema_invalid"
+     ]
+    },
+    "communication": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 2,
+     "error_classes": [
+      "groq:ungrounded",
+      "gemini:schema_invalid"
+     ]
+    },
+    "device": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 2,
+     "error_classes": [
+      "groq:ungrounded",
+      "gemini:schema_invalid"
+     ]
+    },
+    "file_access": {
+     "provider": "template",
+     "status": "fallback_template",
+     "attempts": 0,
+     "error_classes": [
+      "groq:circuit_open",
+      "gemini:circuit_open"
+     ]
+    }
+   },
+   "case_summary_provenance": {
+    "provider": "template",
+    "status": "fallback_template",
+    "attempts": 0,
+    "error_classes": [
+     "gemini:circuit_open",
+     "groq:circuit_open"
+    ]
+   },
+   "findings_identical_to_offline": true,
+   "fake_calls": {
+    "groq": 3,
+    "gemini": 3
+   }
+  }
+ },
+ "network_attempts": 0,
+ "external_llm_calls": 0,
+ "peak_rss_mb": 837.2,
+ "elapsed_sec": 58.8,
+ "note": "Local demonstration on the in-memory CERT snapshot. Scores/bands are copied read-only from risk_v1.0 assessments recomputed exactly as the live seeding. Not independent validation."
+}

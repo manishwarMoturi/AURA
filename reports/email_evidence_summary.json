@@ -1,0 +1,6 @@
+{
+  "n_user_days": 258,
+  "n_email_events": 470,
+  "internal_domain_assumption": "dtaa.com",
+  "note": "Extracted only from the 70 known-insider observable files (same limitation as Task 4): sparse, flagged-event excerpts, not complete daily email logs. Not passed to the 15-feature classification models."
+}

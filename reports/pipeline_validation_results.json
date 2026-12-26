@@ -1,0 +1,44 @@
+{
+  "findings": [
+    {
+      "test": "real_suspicious_user_day_has_ground_truth",
+      "passed": true,
+      "detail": "user=AAF0535, date=2010-06-28, scenario=2"
+    },
+    {
+      "test": "normal_record_runs_without_error",
+      "passed": true,
+      "detail": "xgboost_score=0.43697"
+    },
+    {
+      "test": "missing_activity_types_handled",
+      "passed": true,
+      "detail": "logon_count=1, usb_connect=0, http_visits=0 (all absent types correctly zero)"
+    },
+    {
+      "test": "invalid_timestamp_rejected_not_crashed",
+      "passed": true,
+      "detail": "1 invalid-timestamp row(s) dropped via coercion, 1 valid row(s) retained, no exception raised"
+    },
+    {
+      "test": "duplicate_event_ids_not_deduplicated",
+      "passed": true,
+      "detail": "2 rows ingested with only 1 unique event_id — pipeline currently counts both occurrences; this is a known gap, not a crash, and should be revisited if real data can contain genuine duplicate event_ids (unverified either way)."
+    },
+    {
+      "test": "hand_computed_feature_aggregation_matches",
+      "passed": true,
+      "detail": "all expected values matched"
+    },
+    {
+      "test": "model_feature_compatibility_unverified_and_confirmed_mismatched",
+      "passed": true,
+      "detail": "9/15 features have mean ratio (extracted/HF-training) outside [0.3, 3.0]: {'logon_count': 0.06993241476294579, 'logoff_count': 0.085265526130086, 'after_hours_logon': 0.23380181510288087, 'weekend_logon': 0.19238878811380516, 'usb_connect_after_hours': 5.404443921807722, 'http_visits': 0.045846681334423156, 'http_after_hours': 0.10876208887221211, 'http_leak_sites': 989.7368452451975, 'http_cloud_storage': 0.0}. Confirms compatibility is NOT just unverified in theory — it is empirically mismatched on the only available raw-ish data."
+    },
+    {
+      "test": "performance_within_cpu_16gb_budget",
+      "passed": true,
+      "detail": "engine load: 1.75s; 100 predictions: 24.98s (249.8ms/prediction); process RSS 313MB -> 334MB; traced Python heap peak 5.8MB"
+    }
+  ]
+}
