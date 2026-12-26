@@ -1,0 +1,42 @@
+{
+  "model": "IsolationForest",
+  "trained_on": "normal-only training records",
+  "trials": [
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_samples": 256,
+        "contamination": "auto"
+      },
+      "fit_time_sec": 1.1029119491577148,
+      "val_average_precision": 0.0021915816777449996
+    },
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_samples": 1024,
+        "contamination": "auto"
+      },
+      "fit_time_sec": 2.544105052947998,
+      "val_average_precision": 0.002279532674397922
+    },
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_samples": 256,
+        "contamination": 0.002
+      },
+      "fit_time_sec": 18.54457664489746,
+      "val_average_precision": 0.0021977309783519795
+    }
+  ],
+  "best_params": {
+    "n_estimators": 200,
+    "max_samples": 1024,
+    "contamination": "auto"
+  },
+  "best_val_average_precision": 0.002279532674397922,
+  "train_n_samples": 720255,
+  "random_seed": 42,
+  "note": "Validation labels were used only to select among candidate hyperparameters, never to fit the model. Anomaly score is -score_samples (higher = more anomalous)."
+}

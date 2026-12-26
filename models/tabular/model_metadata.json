@@ -1,0 +1,137 @@
+{
+  "created": "2026-12-14T19:10:16.171403+00:00",
+  "random_seed": 42,
+  "python_version": "3.11.9",
+  "sklearn_version": "1.9.1",
+  "xgboost_version": "3.2.0",
+  "dataset": "mdhuzaifa12/CERT-SLM-Dataset-v1",
+  "feature_columns_in_order": [
+    "logon_count",
+    "logoff_count",
+    "after_hours_logon",
+    "weekend_logon",
+    "distinct_pcs",
+    "usb_connect",
+    "usb_disconnect",
+    "usb_connect_after_hours",
+    "http_visits",
+    "http_after_hours",
+    "http_job_sites",
+    "http_leak_sites",
+    "http_cloud_storage",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "models": {
+    "random_forest": {
+      "file": "random_forest.joblib",
+      "train_info": {
+        "model": "RandomForestClassifier",
+        "best_params": {
+          "max_depth": 10,
+          "n_estimators": 150
+        },
+        "cv_best_average_precision": 0.1926035861626607,
+        "train_time_sec": 435.8446309566498,
+        "train_n_samples": 721303,
+        "train_positive_rate": 0.0014529261627915038,
+        "feature_importances": {
+          "logon_count": 0.04478068810155214,
+          "logoff_count": 0.016378827004247278,
+          "after_hours_logon": 0.05699940827868301,
+          "weekend_logon": 0.0016527177901308658,
+          "distinct_pcs": 0.00827478275894703,
+          "usb_connect": 0.35350790713769914,
+          "usb_disconnect": 0.2966491967239987,
+          "usb_connect_after_hours": 0.018419043619959993,
+          "http_visits": 0.07176823518406006,
+          "http_after_hours": 0.03700613583161188,
+          "http_job_sites": 0.04558509229686625,
+          "http_leak_sites": 0.015570834765197947,
+          "http_cloud_storage": 0.01817624400933938,
+          "day_of_week": 0.013797619899674969,
+          "is_weekend": 0.001433266598031288
+        },
+        "random_seed": 42
+      }
+    },
+    "xgboost": {
+      "file": "xgboost.json",
+      "train_info": {
+        "model": "XGBClassifier",
+        "best_params": {
+          "max_depth": 4,
+          "n_estimators": 300
+        },
+        "scale_pos_weight": 687.2662213740458,
+        "cv_best_average_precision": 0.4776981548088897,
+        "train_time_sec": 116.85504746437073,
+        "train_n_samples": 721303,
+        "train_positive_rate": 0.0014529261627915038,
+        "feature_importances": {
+          "logon_count": 0.07094373553991318,
+          "logoff_count": 0.041757550090551376,
+          "after_hours_logon": 0.07868332415819168,
+          "weekend_logon": 0.022460874170064926,
+          "distinct_pcs": 0.03355221450328827,
+          "usb_connect": 0.3859257102012634,
+          "usb_disconnect": 0.08242937922477722,
+          "usb_connect_after_hours": 0.03656277060508728,
+          "http_visits": 0.05782793089747429,
+          "http_after_hours": 0.03373342007398605,
+          "http_job_sites": 0.03133206441998482,
+          "http_leak_sites": 0.05764104053378105,
+          "http_cloud_storage": 0.027169672772288322,
+          "day_of_week": 0.017968809232115746,
+          "is_weekend": 0.022011440247297287
+        },
+        "random_seed": 42
+      }
+    },
+    "isolation_forest": {
+      "file": "isolation_forest.joblib",
+      "train_info": {
+        "model": "IsolationForest",
+        "trained_on": "normal-only training records",
+        "trials": [
+          {
+            "params": {
+              "n_estimators": 100,
+              "max_samples": 256,
+              "contamination": "auto"
+            },
+            "fit_time_sec": 1.1029119491577148,
+            "val_average_precision": 0.0021915816777449996
+          },
+          {
+            "params": {
+              "n_estimators": 200,
+              "max_samples": 1024,
+              "contamination": "auto"
+            },
+            "fit_time_sec": 2.544105052947998,
+            "val_average_precision": 0.002279532674397922
+          },
+          {
+            "params": {
+              "n_estimators": 200,
+              "max_samples": 256,
+              "contamination": 0.002
+            },
+            "fit_time_sec": 18.54457664489746,
+            "val_average_precision": 0.0021977309783519795
+          }
+        ],
+        "best_params": {
+          "n_estimators": 200,
+          "max_samples": 1024,
+          "contamination": "auto"
+        },
+        "best_val_average_precision": 0.002279532674397922,
+        "train_n_samples": 720255,
+        "random_seed": 42,
+        "note": "Validation labels were used only to select among candidate hyperparameters, never to fit the model. Anomaly score is -score_samples (higher = more anomalous)."
+      }
+    }
+  }
+}

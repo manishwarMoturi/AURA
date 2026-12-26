@@ -1,0 +1,31 @@
+{
+  "feature_columns_in_order": [
+    "logon_count",
+    "logoff_count",
+    "after_hours_logon",
+    "weekend_logon",
+    "distinct_pcs",
+    "usb_connect",
+    "usb_disconnect",
+    "usb_connect_after_hours",
+    "http_visits",
+    "http_after_hours",
+    "http_job_sites",
+    "http_leak_sites",
+    "http_cloud_storage",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "label_column": "label",
+  "label_meaning": {
+    "0": "normal",
+    "1": "suspicious"
+  },
+  "excluded_columns": [
+    "user",
+    "date",
+    "scenario"
+  ],
+  "excluded_columns_reason": "Metadata / identifiers retained separately for traceability and scenario breakdown, excluded from model input to prevent leakage and overfitting to user identity.",
+  "dataset": "mdhuzaifa12/CERT-SLM-Dataset-v1"
+}

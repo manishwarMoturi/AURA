@@ -1,0 +1,30 @@
+{
+  "model": "XGBClassifier",
+  "best_params": {
+    "max_depth": 4,
+    "n_estimators": 300
+  },
+  "scale_pos_weight": 687.2662213740458,
+  "cv_best_average_precision": 0.4776981548088897,
+  "train_time_sec": 116.85504746437073,
+  "train_n_samples": 721303,
+  "train_positive_rate": 0.0014529261627915038,
+  "feature_importances": {
+    "logon_count": 0.07094373553991318,
+    "logoff_count": 0.041757550090551376,
+    "after_hours_logon": 0.07868332415819168,
+    "weekend_logon": 0.022460874170064926,
+    "distinct_pcs": 0.03355221450328827,
+    "usb_connect": 0.3859257102012634,
+    "usb_disconnect": 0.08242937922477722,
+    "usb_connect_after_hours": 0.03656277060508728,
+    "http_visits": 0.05782793089747429,
+    "http_after_hours": 0.03373342007398605,
+    "http_job_sites": 0.03133206441998482,
+    "http_leak_sites": 0.05764104053378105,
+    "http_cloud_storage": 0.027169672772288322,
+    "day_of_week": 0.017968809232115746,
+    "is_weekend": 0.022011440247297287
+  },
+  "random_seed": 42
+}

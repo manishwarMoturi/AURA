@@ -1,0 +1,29 @@
+{
+  "model": "RandomForestClassifier",
+  "best_params": {
+    "max_depth": 10,
+    "n_estimators": 150
+  },
+  "cv_best_average_precision": 0.1926035861626607,
+  "train_time_sec": 435.8446309566498,
+  "train_n_samples": 721303,
+  "train_positive_rate": 0.0014529261627915038,
+  "feature_importances": {
+    "logon_count": 0.04478068810155214,
+    "logoff_count": 0.016378827004247278,
+    "after_hours_logon": 0.05699940827868301,
+    "weekend_logon": 0.0016527177901308658,
+    "distinct_pcs": 0.00827478275894703,
+    "usb_connect": 0.35350790713769914,
+    "usb_disconnect": 0.2966491967239987,
+    "usb_connect_after_hours": 0.018419043619959993,
+    "http_visits": 0.07176823518406006,
+    "http_after_hours": 0.03700613583161188,
+    "http_job_sites": 0.04558509229686625,
+    "http_leak_sites": 0.015570834765197947,
+    "http_cloud_storage": 0.01817624400933938,
+    "day_of_week": 0.013797619899674969,
+    "is_weekend": 0.001433266598031288
+  },
+  "random_seed": 42
+}

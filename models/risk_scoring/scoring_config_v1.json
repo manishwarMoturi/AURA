@@ -1,0 +1,98 @@
+{
+  "scoring_version": "risk_v1.0",
+  "aggregation_method": "noisy_or",
+  "sources": {
+    "xgboost": {
+      "weight": 1.0,
+      "required": true,
+      "cutoff": 0.5
+    },
+    "ueba": {
+      "weight": 1.0,
+      "required": true,
+      "cutoff": 0.5
+    },
+    "isolation_forest": {
+      "weight": 0.0,
+      "required": false,
+      "cutoff": 0.5
+    },
+    "semantic_reviewed": {
+      "weight": 0.5,
+      "required": false,
+      "cutoff": 0.5
+    }
+  },
+  "normalization": {
+    "artifact": "models/risk_scoring/normalization_tables.json",
+    "version": "risk_norm_v1.0",
+    "sha256": "8f48ffca1193c38fb6b6c3d92999e7ff358982bbb07ee6a10197595458d61b4d",
+    "tail_start": {
+      "xgboost": 0.9,
+      "isolation_forest": 0.9
+    },
+    "semantic_similarity_floor": 0.9
+  },
+  "ueba": {
+    "group_weights": {
+      "logon_volume": 1.0,
+      "after_hours_logon": 1.0,
+      "weekend_activity": 1.0,
+      "distinct_pcs": 1.0,
+      "usb": 1.0,
+      "web_volume": 0.5,
+      "job_sites": 0.5,
+      "email_volume": 1.0,
+      "external_email": 1.0,
+      "removable_media": 1.0
+    },
+    "k": 2.0,
+    "ordinary_groups": [
+      "after_hours_logon",
+      "weekend_activity",
+      "usb",
+      "job_sites"
+    ],
+    "ordinary_only_cap": 0.5
+  },
+  "corroboration": {
+    "require_for_high": true,
+    "extreme_single_source": 0.99,
+    "overlap_rule": "each_unique",
+    "corroborating_sources": [
+      "xgboost",
+      "ueba",
+      "isolation_forest",
+      "semantic_reviewed"
+    ],
+    "max_bonus": 0.5
+  },
+  "coverage": {
+    "min_required_coverage": 0.5
+  },
+  "bands": {
+    "medium": 81.474092,
+    "high": 94.993442,
+    "critical": 96.933339
+  },
+  "band_basis": "accumulated",
+  "temporal": {
+    "half_life_days": 3.0,
+    "evidence_floor": 81.474092,
+    "gain": 0.5,
+    "max_gap_days": 30
+  },
+  "bands_accumulated": {
+    "medium": 26.325923,
+    "high": 58.645834
+  },
+  "provenance": {
+    "selected_on": "tuning partition (HF-validation users) only",
+    "selection_objective": "suspicious-day recall at <= 5 high-band days per 1,000 normal employee-days (+ user detection for temporal)",
+    "band_threshold_rule": "workload budgets on tuning normal days: medium 50, high 5, critical 1 per 1,000",
+    "frozen_before_heldout": true,
+    "seed": 42,
+    "created_by_script": "scripts/evaluate_risk_scoring.py",
+    "feedback_driven_changes": "none (analyst feedback never changes a configuration automatically)"
+  }
+}

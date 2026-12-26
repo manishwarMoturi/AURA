@@ -25,7 +25,8 @@ frontend/dist/
 *.tsbuildinfo
 
 # Not for GitHub: model weights (too large), processed CERT-derived data, logs, project documents
-models/
+models/CERT-SLM-v1/
+models/all-MiniLM-L6-v2/
 data/processed/
 data/live/
 *.log
